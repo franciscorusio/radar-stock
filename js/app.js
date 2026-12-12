@@ -68,12 +68,23 @@ function emptyState(title, text, btn = true) {
 function header(title, sub, actions = '') {
   return `<div class="topbar"><div><h1>${title}</h1><div class="sub">${sub}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap">${actions}</div></div>`;
 }
-function exportXlsx(rows, name) {
+// Guarda un archivo: dentro de claude.ai usa la capacidad "downloads"; en cualquier otro sitio, descarga normal.
+async function saveFile(filename, data) {
+  const dl = window.claude?.use ? await window.claude.use('downloads').catch(() => null) : null;
+  if (dl) {
+    try { await dl.save({ filename, data }); return true; } catch (e) { if (e?.code !== 'declined') toast('No se pudo descargar en esta vista.'); return false; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = filename;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  return true;
+}
+async function exportXlsx(rows, name) {
   const ws = window.XLSX.utils.json_to_sheet(rows);
   const wb = window.XLSX.utils.book_new();
   window.XLSX.utils.book_append_sheet(wb, ws, name.slice(0, 30));
-  window.XLSX.writeFile(wb, `stockradar-${name}-${new Date().toISOString().slice(0, 10)}.xlsx`);
-  log('descarga', `Descargó ${name}.xlsx`);
+  const buf = window.XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
+  const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  if (await saveFile(`stockradar-${name}-${today}.xlsx`, new Blob([buf]))) log('descarga', `Descargó ${name}.xlsx`);
 }
 const dataSourceNote = () => {
   const v = state.meta.ventas, s = state.meta.stock;
@@ -292,7 +303,7 @@ const VIEWS = {
     };
     return header('Cargar datos', 'Tus planillas son la única fuente de las cifras del panel') +
       `<div class="banner info">Exporta tus ventas desde tu sistema, caja o tienda online a Excel/CSV. Los nombres de columna pueden variar (ej. <code>codigo</code> en vez de <code>sku</code>); los reconocemos automáticamente. Las filas con errores se muestran y no se usan.
-      <br>Plantillas: ventas (<a href="data/plantilla-ventas.xlsx" download>Excel</a> · <a href="data/plantilla-ventas.csv" download>CSV</a>) · stock (<a href="data/plantilla-stock.xlsx" download>Excel</a> · <a href="data/plantilla-stock.csv" download>CSV</a>)</div>
+      <br>Plantillas (se abren en Excel): <a href="data/plantilla-ventas.csv" data-tpl="data/plantilla-ventas.csv">ventas</a> · <a href="data/plantilla-stock.csv" data-tpl="data/plantilla-stock.csv">stock</a></div>
       <div class="grid g2">${card('ventas')}${card('stock')}</div>`;
   },
   'datos:after'() {
@@ -386,6 +397,8 @@ document.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]');
   if (go) { e.preventDefault(); render(go.dataset.go); return; }
   if (e.target.closest('[data-export]') && state._export) state._export();
+  const tpl = e.target.closest('[data-tpl]');
+  if (tpl) { e.preventDefault(); fetch(tpl.dataset.tpl).then((r) => r.blob()).then((b) => saveFile(tpl.dataset.tpl.split('/').pop(), b)); }
 });
 window.addEventListener('hashchange', () => render(location.hash.slice(1)));
 $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
