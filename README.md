@@ -1,5 +1,7 @@
 # StockRadar
 
+**Página:** https://franciscorusio.github.io/radar-stock/
+
 Página web para analizar ventas y stock de un negocio en Chile: compra óptima por mes, productos para dejar de pedir, pronóstico de ventas, contabilidad, registro de actividad y tendencias de mercado (zona, Chile, mundo).
 
 **Datos reales:** todas las cifras salen de las planillas que sube el usuario o de fuentes públicas oficiales (Google Trends, Mercado Libre). Si falta un dato, la página lo dice en vez de inventarlo.
