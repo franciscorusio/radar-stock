@@ -1,0 +1,9 @@
+{
+ "updatedAt": null,
+ "sources": {
+  "google_cl": {"label": "Google Trends · Chile", "url": "https://trends.google.com/trending?geo=CL", "items": [], "note": "Pendiente: la primera actualización se ejecuta automáticamente al publicar la página en GitHub (Actions → Actualizar tendencias)."},
+  "google_world": {"label": "Google Trends · Mundo", "url": "https://trends.google.com/trending", "items": [], "note": "Pendiente: la primera actualización se ejecuta automáticamente al publicar la página en GitHub (Actions → Actualizar tendencias)."},
+  "ml_cl": {"label": "Mercado Libre Chile", "url": "https://tendencias.mercadolibre.cl", "items": [], "note": "Para ver tendencias de Mercado Libre Chile, agrega los secretos ML_CLIENT_ID y ML_CLIENT_SECRET al repositorio (ver README)."}
+ },
+ "errors": []
+}
