@@ -1,178 +1,178 @@
 {
- "updatedAt": "2026-12-13T11:35:43+00:00",
+ "updatedAt": "2026-12-14T12:04:48+00:00",
  "sources": {
   "google_cl": {
    "label": "Google Trends · Chile",
    "url": "https://trends.google.com/trending?geo=CL",
-   "fetchedAt": "2026-12-13T11:35:41+00:00",
+   "fetchedAt": "2026-12-14T12:04:47+00:00",
    "items": [
     {
-     "title": "lazio - roma",
+     "title": "caída instagram",
+     "traffic": "2000+",
+     "url": "https://www.dw.com/es/instagram-whatsapp-y-facebook-fallan-en-todo-el-mundo/a-80215481",
+     "news": [
+      {
+       "title": "Meta sufre interrupciones masivas: WhatsApp, Instagram y Facebook fallan en casi 100 países",
+       "url": "https://www.dw.com/es/instagram-whatsapp-y-facebook-fallan-en-todo-el-mundo/a-80215481",
+       "source": "DW.com"
+      },
+      {
+       "title": "Falla de Meta apagó WhatsApp, Instagram y Facebook en la madrugada: volvió, pero sigue sin explicación",
+       "url": "https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/pc-e-internet/2026/12/14/falla-de-meta-apago-whatsapp-instagram-y-facebook-en-la-madrugada-volvio-pero-sigue-sin-explicacion.shtml",
+       "source": "BioBioChile"
+      }
+     ]
+    },
+    {
+     "title": "embargo",
      "traffic": "200+",
-     "url": "https://www.virgilio.it/sport/dirette/live/serie-a/13-12-2026/lazio-roma/2638267/",
+     "url": "https://www.tvn.cl/actualidad-y-tendencias/tendencias/pato-laguna-enfrenta-orden-de-embargo-por-millonaria-deuda-de-zapatillas",
      "news": [
       {
-       "title": "Lazio-Roma: Formazioni ufficiali e Cronaca in diretta",
-       "url": "https://www.virgilio.it/sport/dirette/live/serie-a/13-12-2026/lazio-roma/2638267/",
-       "source": "Virgilio"
+       "title": "Pato Laguna enfrenta orden de embargo por millonaria deuda de zapatillas tras demanda de su \"examigo\"",
+       "url": "https://www.tvn.cl/actualidad-y-tendencias/tendencias/pato-laguna-enfrenta-orden-de-embargo-por-millonaria-deuda-de-zapatillas",
+       "source": "TVN"
       },
       {
-       "title": "Gasperini “Derby speciale al di là della classifica, Dybala sta bene”",
-       "url": "https://www.ilmoderatore.it/gasperini-derby-speciale-al-di-la-della-classifica-dybala-sta-bene/",
-       "source": "Il Moderatore"
-      }
-     ]
-    },
-    {
-     "title": "radio bio bio",
-     "traffic": "100+",
-     "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/13/saborear-la-cultura-de-las-vides-la-apuesta-de-los-vinedos-por-el-enoturismo-ante-la-crisis-del-vino.shtml",
-     "news": [
-      {
-       "title": "Saborear la cultura de las vides: la apuesta de los viñedos por el enoturismo ante la crisis del vino",
-       "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/13/saborear-la-cultura-de-las-vides-la-apuesta-de-los-vinedos-por-el-enoturismo-ante-la-crisis-del-vino.shtml",
-       "source": "BioBioChile"
-      },
-      {
-       "title": "Perú lucha contra una ola de contagios: \"Personas con dengue van a llegar a Chile sin duda\"",
-       "url": "https://www.biobiochile.cl/noticias/internacional/america-latina/2026/12/13/peru-lucha-contra-una-ola-de-contagios-personas-con-dengue-van-a-llegar-a-chile-sin-duda.shtml",
+       "title": "’Pato’ Laguna enfrenta orden de embargo tras millonaria demanda de examigo",
+       "url": "https://www.biobiochile.cl/noticias/dopamina/2026/12/12/pato-laguna-enfrenta-orden-de-embargo-tras-millonaria-demanda-de-examigo.shtml",
        "source": "BioBioChile"
       }
      ]
     },
     {
-     "title": "marcos bolados",
+     "title": "loto",
      "traffic": "100+",
-     "url": "https://www.emol.com/noticias/Deportes/2026/12/11/1219727/copa-chile-final-ruedadeprensa.html",
+     "url": "https://duplos.cl/dato-util/resultados-loto-5515-jueves-10-diciembre-2026-numeros-ganadores-premios/292915/2026/12/10/",
      "news": [
       {
-       "title": "Ortiz se lanza contra la ANFP y Gago responde sobre si perder la Copa Chile es un fracaso",
-       "url": "https://www.emol.com/noticias/Deportes/2026/12/11/1219727/copa-chile-final-ruedadeprensa.html",
-       "source": "Emol"
-      },
-      {
-       "title": "Fernando Gago golpea la mesa de cara a la final entre la U y Colo Colo por la Copa Chile: “Ya lo dije 20 veces”",
-       "url": "https://www.latercera.com/el-deportivo/noticia/fernando-gago-golpea-la-mesa-de-cara-a-la-final-entre-la-u-y-colo-colo-por-la-copa-chile-ya-lo-dije-20-veces/",
-       "source": "La Tercera"
-      }
-     ]
-    },
-    {
-     "title": "caldera",
-     "traffic": "200+",
-     "url": "https://www.latercera.com/servicios/noticia/temblor-hoy-domingo-13-diciembre-en-chile-consulta-epicentro-y-magnitud/",
-     "news": [
-      {
-       "title": "Temblor hoy, domingo 13 diciembre en Chile: consulta epicentro y magnitud",
-       "url": "https://www.latercera.com/servicios/noticia/temblor-hoy-domingo-13-diciembre-en-chile-consulta-epicentro-y-magnitud/",
-       "source": "La Tercera"
-      },
-      {
-       "title": "Sismo de ligera magnitud se registra en la región de Atacama",
-       "url": "https://www.biobiochile.cl/noticias/nacional/region-de-atacama/2026/12/12/sismo-de-ligera-magnitud-se-registra-en-la-region-de-atacama-8.shtml",
-       "source": "BioBioChile"
-      }
-     ]
-    },
-    {
-     "title": "jazz - nuggets",
-     "traffic": "100+",
-     "url": "https://karlobag.eu/en/sports/denver-defeat-utah-137-123-as-nurkic-shoots-perfectly-from-the-field-and-jokic-r-t9dh7/",
-     "news": [
-      {
-       "title": "Denver beat Utah as Nurkić and Jokić lead the story",
-       "url": "https://karlobag.eu/en/sports/denver-defeat-utah-137-123-as-nurkic-shoots-perfectly-from-the-field-and-jokic-r-t9dh7/",
-       "source": "KarloBag.eu"
-      },
-      {
-       "title": "Nuggets coach David Adelman ejected in Utah",
-       "url": "https://www.hoopshype.com/story/sports/nba/rumors/2026/12/12/nuggets-coach-david-adelman-ejected-in-utah/93214040007/",
-       "source": "HoopsHype"
-      }
-     ]
-    },
-    {
-     "title": "geminidas",
-     "traffic": "100+",
-     "url": "https://www.meganoticias.cl/nacional/538570-cuando-y-como-ver-lluvia-meteoros-geminidas-en-chile-dcv-12-12-2026.html",
-     "news": [
-      {
-       "title": "Lluvia de Gemínidas en Chile: ¿Cuándo y cómo ver el fenómeno que tendrá hasta 150 meteoros por hora?",
-       "url": "https://www.meganoticias.cl/nacional/538570-cuando-y-como-ver-lluvia-meteoros-geminidas-en-chile-dcv-12-12-2026.html",
-       "source": "Meganoticias"
-      },
-      {
-       "title": "Las Gemínidas 2026 se verán muy bien hoy noche de estrellas fugaces",
-       "url": "https://es.euronews.com/2026/12/13/las-geminidas-2026-la-lluvia-de-meteoros-se-ve-muy-bien-en-diciembre",
-       "source": "Euronews.com"
-      }
-     ]
-    },
-    {
-     "title": "atacama",
-     "traffic": "100+",
-     "url": "https://www.emol.com/noticias/Nacional/2026/12/12/1219823/balance-senapred-lluvias.html",
-     "news": [
-      {
-       "title": "Balance Senapred: Más de 30 mil clientes sin luz, cortes de rutas y un vehículo arrastrado por río",
-       "url": "https://www.emol.com/noticias/Nacional/2026/12/12/1219823/balance-senapred-lluvias.html",
-       "source": "Emol"
-      },
-      {
-       "title": "Senapred actualiza balance por sistema frontal de Atacama a Bío Bío: RM concentra cortes de luz",
-       "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/12/senapred-actualiza-balance-por-sistema-frontal-de-atacama-a-bio-bio-rm-concentra-cortes-de-luz.shtml",
-       "source": "BioBioChile"
-      }
-     ]
-    },
-    {
-     "title": "andres pozo",
-     "traffic": "500+",
-     "url": "https://www.biobiochile.cl/noticias/espectaculos-y-tv/tv/2026/12/13/andres-pozo-el-primer-humorista-confirmado-de-vina-2027-soy-un-comediante-cuantico.shtml",
-     "news": [
-      {
-       "title": "Andrés Pozo, el primer humorista confirmado de Viña 2027: \"Soy un comediante cuántico\"",
-       "url": "https://www.biobiochile.cl/noticias/espectaculos-y-tv/tv/2026/12/13/andres-pozo-el-primer-humorista-confirmado-de-vina-2027-soy-un-comediante-cuantico.shtml",
-       "source": "BioBioChile"
-      },
-      {
-       "title": "Final de Coliseo 2026: horario, finalistas y dónde ver en Mega",
-       "url": "https://duplos.cl/entretenimiento/final-coliseo-quienes-son-finalistas-horario-mega-cupo-humor-vina-2027/293064/2026/12/11/",
+       "title": "Resultados Loto sorteo 5515: un boleto ganó $216 millones",
+       "url": "https://duplos.cl/dato-util/resultados-loto-5515-jueves-10-diciembre-2026-numeros-ganadores-premios/292915/2026/12/10/",
        "source": "DUPLOS.CL"
+      },
+      {
+       "title": "Loto EN VIVO: $4.800 millones en premios y un nuevo sorteo este martes 8 de diciembre en Chile.",
+       "url": "https://www.elrancahuaso.cl/noticia/sociedad/loto-en-vivo-4800-millones-en-premios-y-un-nuevo-sorteo-este-martes-8-de-diciembre-",
+       "source": "El Rancahuaso"
+      }
+     ]
+    },
+    {
+     "title": "carabineros",
+     "traffic": "100+",
+     "url": "https://www.emol.com/noticias/Nacional/2026/12/14/1219882/carabinero-accidente-conductor-ebrio-agustinas.html",
+     "news": [
+      {
+       "title": "Conductor ebrio protagoniza choque y volcamiento que deja a carabinero herido en Santiago",
+       "url": "https://www.emol.com/noticias/Nacional/2026/12/14/1219882/carabinero-accidente-conductor-ebrio-agustinas.html",
+       "source": "Emol"
+      },
+      {
+       "title": "Tres lesionados deja colisión de alta energía en pleno centro de Santiago: uno de ellos es carabinero",
+       "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/14/tres-lesionados-deja-accidente-de-alta-energia-en-pleno-centro-de-santiago-uno-de-ellos-es-carabinero.shtml",
+       "source": "BioBioChile"
+      }
+     ]
+    },
+    {
+     "title": "el mostrador",
+     "traffic": "100+",
+     "url": "https://www.emol.com/noticias/Nacional/2026/12/13/1219867/cadem-kast-gabinete.html",
+     "news": [
+      {
+       "title": "Cadem: A un año de ganar la elección, Kast cae a su menor aprobación y el gabinete registra su peor evaluación",
+       "url": "https://www.emol.com/noticias/Nacional/2026/12/13/1219867/cadem-kast-gabinete.html",
+       "source": "Emol"
+      },
+      {
+       "title": "Kast cae al 19 % de aprobación y Mirosevic acusa al Presidente de faltar a la verdad",
+       "url": "https://www.elmostrador.cl/noticias/pais/2026/12/14/kast-cae-al-19-de-aprobacion-y-mirosevic-acusa-al-presidente-de-faltar-a-la-verdad/",
+       "source": "El Mostrador"
+      }
+     ]
+    },
+    {
+     "title": "tiempo santiago",
+     "traffic": "200+",
+     "url": "https://www.emol.com/noticias/Nacional/2026/12/12/1219787/lluvia-rm-clima-meteorologia-pronostico.html",
+     "news": [
+      {
+       "title": "Vuelven este sábado: Cuándo inician las lluvias en la RM y cuánta agua caería",
+       "url": "https://www.emol.com/noticias/Nacional/2026/12/12/1219787/lluvia-rm-clima-meteorologia-pronostico.html",
+       "source": "Emol"
+      },
+      {
+       "title": "Previo a regreso de los 30°C: pronostican hasta 15 mm de lluvia y tormentas para este domingo en la RM",
+       "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/12/previo-a-regreso-de-los-30c-pronostican-hasta-15-mm-de-lluvia-y-tormentas-para-este-domingo-en-la-rm.shtml",
+       "source": "BioBioChile"
+      }
+     ]
+    },
+    {
+     "title": "contraloría",
+     "traffic": "1000+",
+     "url": "https://www.adnradio.cl/2026/12/11/contraloria-detecta-estudiantes-con-gratuidad-cuyos-padres-ganan-mas-de-6-millones-al-mes-auditaran-mas-de-100-mil-casos/",
+     "news": [
+      {
+       "title": "Contraloría detecta estudiantes con gratuidad cuyos padres ganan más de $6 millones al mes: auditarán más de 100 mil casos",
+       "url": "https://www.adnradio.cl/2026/12/11/contraloria-detecta-estudiantes-con-gratuidad-cuyos-padres-ganan-mas-de-6-millones-al-mes-auditaran-mas-de-100-mil-casos/",
+       "source": "ADN Radio"
+      },
+      {
+       "title": "Tras reporte RADAR: Contraloría anuncia auditoría tras detectar anomalías en evaluación de la gratuidad",
+       "url": "https://www.tvn.cl/noticias/tras-reporte-radar-contraloria-anuncia-auditoria-tras-detectar-anomalias",
+       "source": "TVN"
       }
      ]
     },
     {
      "title": "hola",
-     "traffic": "500+",
-     "url": "https://www.hola.com/actualidad/20261213940386/eugenia-osborne-sincera-propositos-2027-embarazo-claudia-memorias-gabriela-guillen/",
+     "traffic": "200+",
+     "url": "https://www.hola.com/actualidad/20261214940653/sara-carbonero-jota-cabrera-besos-aeropuerto-amor/",
      "news": [
       {
-       "title": "Eugenia Osborne, más sincera que nunca en ¡HOLA!Xmas House: sus propósitos para 2027, el embarazo de su hermana Claudia y las memorias de Gabriela Guillén",
-       "url": "https://www.hola.com/actualidad/20261213940386/eugenia-osborne-sincera-propositos-2027-embarazo-claudia-memorias-gabriela-guillen/",
+       "title": "Besos en el aeropuerto y planes en familia: Sara Carbonero y Jota Cabrera, más unidos que nunca tras un año muy difícil",
+       "url": "https://www.hola.com/actualidad/20261214940653/sara-carbonero-jota-cabrera-besos-aeropuerto-amor/",
        "source": "HOLA"
       },
       {
-       "title": "La foto más tierna de Fernando Verdasco con Martín, su hijo pequeño: el abrazo que lo dice todo",
-       "url": "https://www.hola.com/actualidad/20261213940587/fernando-verdasco-enternece/",
-       "source": "HOLA"
+       "title": "El gesto más romántico de Sara Carbonero y José Luis Cabrera al poner fin a su plan de fin de semana",
+       "url": "https://www.diezminutos.es/famosos-corazon/famosos-espanoles/a74688121/romantica-despedida-sara-carbonero-jose-luis-cabrera/",
+       "source": "Diez Minutos ES"
       }
      ]
     },
     {
-     "title": "carabineros de chile",
-     "traffic": "200+",
-     "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/12/12/muere-leonardo-osses-excapitan-de-carabineros-condenado-a-10-anos-por-caso-operacion-huracan.shtml",
+     "title": "instagram",
+     "traffic": "2000+",
+     "url": "https://www.wsj.com/tech/microsoft-azure-outage-disrupts-cloud-storage-prompts-flight-cancellations-b78b512a",
      "news": [
       {
-       "title": "Muere Leonardo Osses, excapitán de Carabineros condenado a 10 años por caso Operación Huracán",
-       "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/12/12/muere-leonardo-osses-excapitan-de-carabineros-condenado-a-10-anos-por-caso-operacion-huracan.shtml",
-       "source": "BioBioChile"
+       "title": "Meta, Microsoft Suffer Outages Across Services",
+       "url": "https://www.wsj.com/tech/microsoft-azure-outage-disrupts-cloud-storage-prompts-flight-cancellations-b78b512a",
+       "source": "WSJ"
       },
       {
-       "title": "Muere Leonardo Osses, excapitán de Carabineros condenado a 10 años por el caso Operación Huracán",
-       "url": "https://www.24horas.cl/actualidad/nacional/muere-leonardo-osses-excapitan-carabineros-condenado-operacion-huracan",
-       "source": "24horas"
+       "title": "Meta's Instagram, Facebook, WhatsApp recover after outage hits thousands of users",
+       "url": "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/",
+       "source": "Reuters"
+      }
+     ]
+    },
+    {
+     "title": "china",
+     "traffic": "1000+",
+     "url": "https://www.cnn.com/2026/12/14/china/china-earthquake-scores-killed-intl-hnk",
+     "news": [
+      {
+       "title": "Scores killed by earthquake in China, dozens trapped in freezing conditions",
+       "url": "https://www.cnn.com/2026/12/14/china/china-earthquake-scores-killed-intl-hnk",
+       "source": "CNN"
+      },
+      {
+       "title": "Gansu earthquake kills at least 61 leaving homes shattered across China",
+       "url": "https://www.usatoday.com/picture-gallery/news/world/2026/12/14/gansu-earthquake-photos/93227347007/",
+       "source": "USA Today"
       }
      ]
     }
@@ -181,727 +181,705 @@
   "google_world": {
    "label": "Google Trends · EE.UU., México, España, Brasil, Argentina, Reino Unido",
    "url": "https://trends.google.com/trending",
-   "fetchedAt": "2026-12-13T11:35:43+00:00",
+   "fetchedAt": "2026-12-14T12:04:48+00:00",
    "items": [
     {
-     "title": "posiciones de vancouver whitecaps contra st. louis city sc",
-     "traffic": "5000+",
-     "url": "https://www.espn.com/soccer/story/_/id/50766182/vancouver-whitecaps-st-louis-city-mls-western-conference-final",
+     "title": "fallas whatsapp business",
+     "traffic": "50000+",
+     "url": "https://www.nmas.com.mx/ciencia-tecnologia/se-cayo-whatsapp-e-instagram-hoy-fallas-apps-meta-13-diciembre-2026-ultimas-noticias/",
      "news": [
       {
-       "title": "White fires Vancouver Whitecaps back to MLS Cup final, to take on New England",
-       "url": "https://www.espn.com/soccer/story/_/id/50766182/vancouver-whitecaps-st-louis-city-mls-western-conference-final",
-       "source": "ESPN"
+       "title": "¿Se Cayeron WhatsApp e Instagram? Reportan Fallas en Apps de Meta Hoy 13 de Diciembre 2026",
+       "url": "https://www.nmas.com.mx/ciencia-tecnologia/se-cayo-whatsapp-e-instagram-hoy-fallas-apps-meta-13-diciembre-2026-ultimas-noticias/",
+       "source": "N+"
       },
       {
-       "title": "Vancouver Whitecaps to host MLS Cup againstNew England as relocation rumors swirl",
-       "url": "https://www.theguardian.com/football/2026/dec/12/mls-playoffs-new-england-revolution-charlotte-fc-vancouver-whitecaps-st-louis",
-       "source": "The Guardian"
+       "title": "Usuarios reportan problemas en WhatsApp este 13 de diciembre",
+       "url": "https://www.eluniversal.com.mx/techbit/usuarios-reportan-problemas-en-whatsapp-este-13-de-diciembre/",
+       "source": "El Universal"
       }
      ],
      "geo": "México"
-    },
-    {
-     "title": "nicolás otamendi",
-     "traffic": "5000+",
-     "url": "https://www.clarin.com/deportes/angel-di-maria-gesto-empano-gran-final-jugo-central-evito-saludar-presidente-river-premiacion_0_hdsy0eUqY2.html",
-     "news": [
-      {
-       "title": "Ángel Di María y un gesto que empañó la gran final que jugó Central: evitó saludar al presidente de River en la premiación",
-       "url": "https://www.clarin.com/deportes/angel-di-maria-gesto-empano-gran-final-jugo-central-evito-saludar-presidente-river-premiacion_0_hdsy0eUqY2.html",
-       "source": "Clarin.com"
-      },
-      {
-       "title": "Nicolás Otamendi no saludó a Chiqui Tapia en la premiación de River y Di María esquivó a Stefano Di Carlo",
-       "url": "https://www.lanacion.com.ar/deportes/nicolas-otamendi-no-saludo-a-chiqui-tapia-en-la-premiacion-de-river-y-el-dirigente-recibio-silbidos-nid13122026/",
-       "source": "La Nación"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "partido chivas vs cruz azul",
-     "traffic": "2000+",
-     "url": "https://www.espn.com.mx/futbol/mexico/nota/_/id/17630187/chivas-historial-resultados-finales-liga-mx-derrota-ida",
-     "news": [
-      {
-       "title": "¿Cómo le va a Chivas cuando pierde la ida en la Final?",
-       "url": "https://www.espn.com.mx/futbol/mexico/nota/_/id/17630187/chivas-historial-resultados-finales-liga-mx-derrota-ida",
-       "source": "ESPN México"
-      },
-      {
-       "title": "Chivas recibe a Cruz Azul con la misión de remontar y levantar el título de la Liga MX",
-       "url": "https://cnnespanol.cnn.com/2026/12/12/deportes/video/chivas-cruz-azul-final-liga-mx",
-       "source": "CNN en Español"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "joan laporta",
-     "traffic": "2000+",
-     "url": "https://www.sport.es/es/noticias/barca/laporta-detalla-negociaciones-haaland-2022-137436112",
-     "news": [
-      {
-       "title": "Laporta detalla las negociaciones por Haaland en 2022: \"Los dos queríamos que viniera al Barça\"",
-       "url": "https://www.sport.es/es/noticias/barca/laporta-detalla-negociaciones-haaland-2022-137436112",
-       "source": "SPORT"
-      },
-      {
-       "title": "Laporta: “Sí, intentamos fichar a Haaland”",
-       "url": "https://as.com/futbol/primera/laporta-si-intentamos-fichar-a-haaland-f202612-n/",
-       "source": "Diario AS"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "major",
-     "traffic": "2000+",
-     "url": "https://www.dust2.com.br/noticias/80941/navi-alcanca-7-final-de-major-retrospecto-em-decisao-e-negativo",
-     "news": [
-      {
-       "title": "NAVI alcança 7ª final de Major; retrospecto em decisão é negativo",
-       "url": "https://www.dust2.com.br/noticias/80941/navi-alcanca-7-final-de-major-retrospecto-em-decisao-e-negativo",
-       "source": "Dust2"
-      },
-      {
-       "title": "PGL Major Singapore 2026: NAVI vence G2 e chega à final",
-       "url": "https://www.spacemoney.com.br/esportes/navi-vence-g2-final-pgl-major-singapore-2026/",
-       "source": "SpaceMoney"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "hawks vs wizards",
-     "traffic": "1000+",
-     "url": "https://bleacherreport.com/articles/25543987-new-anthony-davis-trade-rumors-reveal-mystery-teams-lurking-wizards-talks-amid-hawks-buzz",
-     "news": [
-      {
-       "title": "New Anthony Davis Trade Rumors Reveal Mystery Teams 'Lurking' in Wizards Talks amid Hawks Buzz",
-       "url": "https://bleacherreport.com/articles/25543987-new-anthony-davis-trade-rumors-reveal-mystery-teams-lurking-wizards-talks-amid-hawks-buzz",
-       "source": "Bleacher Report"
-      },
-      {
-       "title": "Windhorst/MacMahon’s Latest: Davis, Herro, Randle, Sabonis, Powell",
-       "url": "https://www.hoopsrumors.com/2026/12/windhorst-macmahons-latest-davis-herro-randle-sabonis-powell.html",
-       "source": "Hoops Rumors"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "ana belén",
-     "traffic": "1000+",
-     "url": "https://www.abc.es/gente/ana-belen-anos-sobre-patrimonio-victor-manuel-20261213093000-nt.html",
-     "news": [
-      {
-       "title": "Ana Belén, 75 años, sobre su patrimonio y el de Víctor Manuel: «Tenemos cuentas separadas. Él cobra derechos de autor de más de 600 canciones»",
-       "url": "https://www.abc.es/gente/ana-belen-anos-sobre-patrimonio-victor-manuel-20261213093000-nt.html",
-       "source": "ABC"
-      },
-      {
-       "title": "Ana Belén rejuvenece con los pantalones chinos de moda: 3 diseños de Massimo Dutti para llevar con deportivas y chaqueta",
-       "url": "https://www.lecturas.com/moda/ana-belen-rejuvenece-pantalones-chinos-moda-3-disenos-massimo-dutti-para-llevar-deportivas-y-chaqueta_202620",
-       "source": "Lecturas"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "terremoto",
-     "traffic": "1000+",
-     "url": "https://www.abc.es/espana/andalucia/granada/terremoto-magnitud-despierta-madrugada-vecinos-churriana-vega-20261213101039-nts.html",
-     "news": [
-      {
-       "title": "Un terremoto de magnitud 1,5 despierta de madrugada a vecinos de Churriana de la Vega en Granada",
-       "url": "https://www.abc.es/espana/andalucia/granada/terremoto-magnitud-despierta-madrugada-vecinos-churriana-vega-20261213101039-nts.html",
-       "source": "ABC"
-      },
-      {
-       "title": "Registrado un terremoto de magnitud 1,5 con epicentro en Las Gabias",
-       "url": "https://www.granadahoy.com/provincia/registrado-terremoto-magnitud-1-5-las-gabias_0_2008727567.html",
-       "source": "Granada Hoy"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "lazio - roma",
-     "traffic": "1000+",
-     "url": "https://www.gazzetta.it/Calcio/Serie-A/Lazio/13-12-2026/lazio-roma-live-risultato-e-gol-in-diretta-serie-a.shtml",
-     "news": [
-      {
-       "title": "LIVE Alle 12.30 Lazio-Roma, le formazioni ufficiali: Gasp punta su Dybala e Soulè, Gattuso ritrova Taylor",
-       "url": "https://www.gazzetta.it/Calcio/Serie-A/Lazio/13-12-2026/lazio-roma-live-risultato-e-gol-in-diretta-serie-a.shtml",
-       "source": "La Gazzetta dello Sport"
-      },
-      {
-       "title": "Un derby di Roma come non se ne vedevano da tempo",
-       "url": "https://www.ilpost.it/2026/12/13/lazio-roma-derby-serie-a-primo-posto-favorita/",
-       "source": "Il Post"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "granada cf - athletic club",
-     "traffic": "1000+",
-     "url": "https://www.granadacf.es/noticias/el-granada-cf-pone-a-la-venta-las-entradas-para-recibir-al-athletic-club-con-prioridad-para-los-abonados",
-     "news": [
-      {
-       "title": "El Granada CF pone a la venta las entradas para recibir al Athletic Club con prioridad para los abonados",
-       "url": "https://www.granadacf.es/noticias/el-granada-cf-pone-a-la-venta-las-entradas-para-recibir-al-athletic-club-con-prioridad-para-los-abonados",
-       "source": "Granada CF"
-      },
-      {
-       "title": "El Granada establece precios populares para sus abonados en las entradas de Copa del Rey",
-       "url": "https://www.granadahoy.com/granadacf/granada-establece-precios-populares-abonados-copa-rey_0_2008715008.html",
-       "source": "Granada Hoy"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "psv x telstar",
-     "traffic": "1000+",
-     "url": "https://www.vi.nl/video/telstar-kan-psv-weer-verrassen-met-ingestudeerde-variant",
-     "news": [
-      {
-       "title": "'Telstar kan PSV weer verrassen met ingestudeerde variant'",
-       "url": "https://www.vi.nl/video/telstar-kan-psv-weer-verrassen-met-ingestudeerde-variant",
-       "source": "Voetbal International"
-      },
-      {
-       "title": "LIVE | Geen Obispo in de basiself: dit is de volledige opstelling van PSV tegen Telstar",
-       "url": "https://www.ad.nl/regiosport-eindhoven/live-geen-obispo-in-de-basiself-dit-is-de-volledige-opstelling-van-psv-tegen-telstar~ace37639/",
-       "source": "AD.nl"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "clima rosario",
-     "traffic": "1000+",
-     "url": "https://www.lacapital.com.ar/la-ciudad/se-renovo-el-alerta-amarillo-tormentas-y-seguira-vigente-casi-todo-el-domingo-n10297250.html",
-     "news": [
-      {
-       "title": "Se renovó el alerta amarillo por tormentas y seguirá vigente casi todo el domingo",
-       "url": "https://www.lacapital.com.ar/la-ciudad/se-renovo-el-alerta-amarillo-tormentas-y-seguira-vigente-casi-todo-el-domingo-n10297250.html",
-       "source": "La Capital"
-      },
-      {
-       "title": "Fin de semana inestable: rige un alerta amarillo por tormentas para Rosario",
-       "url": "https://www.conclusion.com.ar/la-ciudad/fin-de-semana-inestable-rige-un-alerta-amarillo-por-tormentas-para-rosario/12/2026/",
-       "source": "Diario Digital Conclusión"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "lazio vs roma",
-     "traffic": "1000+",
-     "url": "https://betting.betfair.com/football/european-football-tips/football-betting-tips-weekend-football-bets-from-kevin-hatchard-1-111226-140.html",
-     "news": [
-      {
-       "title": "Kevin Hatchard's European Tips: Back tempers to flare in 13/1 derby wager",
-       "url": "https://betting.betfair.com/football/european-football-tips/football-betting-tips-weekend-football-bets-from-kevin-hatchard-1-111226-140.html",
-       "source": "Betfair"
-      },
-      {
-       "title": "Lazio vs Roma prediction and betting tips",
-       "url": "https://footballgroundguide.com/mrfixitstips/football/previews/lazio-vs-roma-prediction-and-betting-tips.html",
-       "source": "Football Ground Guide"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "immigration",
-     "traffic": "1000+",
-     "url": "https://www.nhsemployers.org/articles/immigration-salary-list-closure-transitional-arrangements-extended",
-     "news": [
-      {
-       "title": "Immigration Salary List closure: transitional arrangements extended",
-       "url": "https://www.nhsemployers.org/articles/immigration-salary-list-closure-transitional-arrangements-extended",
-       "source": "NHS Employers"
-      },
-      {
-       "title": "Justice for Skilled Workers – Keep the Promise, Protect Our Future",
-       "url": "https://www.crowdjustice.com/case/keep-the-promise/",
-       "source": "CrowdJustice"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "rangers v hibs",
-     "traffic": "1000+",
-     "url": "https://www.bbc.co.uk/sport/football/articles/ck0jx5ejden8o",
-     "news": [
-      {
-       "title": "What does league meeting tell us about Hibs v Rangers final?",
-       "url": "https://www.bbc.co.uk/sport/football/articles/ck0jx5ejden8o",
-       "source": "BBC"
-      },
-      {
-       "title": "Hibernian vs Rangers: Who will win the League Cup final at Hampden Park as first silverware of season up for grabs?",
-       "url": "https://www.skysports.com/football/news/13621543/hibernian-vs-rangers-who-will-win-the-league-cup-final-at-hampden-park-as-first-silverware-of-season-up-for-grabs",
-       "source": "Sky Sports"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "lazio - roma",
-     "traffic": "500+",
-     "url": "https://www.virgilio.it/sport/dirette/live/serie-a/13-12-2026/lazio-roma/2638267/",
-     "news": [
-      {
-       "title": "Lazio-Roma: Formazioni ufficiali e Cronaca in diretta",
-       "url": "https://www.virgilio.it/sport/dirette/live/serie-a/13-12-2026/lazio-roma/2638267/",
-       "source": "Virgilio"
-      },
-      {
-       "title": "Serie A, alle 12.30 all’Olimpico si gioca il derby: Lazio-Roma vale la vetta",
-       "url": "https://tg24.sky.it/sport/2026/12/13/serie-a-partite-oggi-risultati-gol-highlights-video",
-       "source": "Sky TG24"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "leyma coruña - baskonia",
-     "traffic": "500+",
-     "url": "https://www.lavozdegalicia.es/noticia/basquetcoruna/2026/12/12/leyma-coruna-baskoniaarmarse-paciencia-encontrar-ventajas/00031797097118955506797.htm",
-     "news": [
-      {
-       "title": "Leyma Coruña-Baskonia: armarse de paciencia y encontrar ventajas",
-       "url": "https://www.lavozdegalicia.es/noticia/basquetcoruna/2026/12/12/leyma-coruna-baskoniaarmarse-paciencia-encontrar-ventajas/00031797097118955506797.htm",
-       "source": "La Voz de Galicia"
-      },
-      {
-       "title": "Leyma Coruña vs Real Madrid 8 dic 2026",
-       "url": "https://live.acb.com/es/partidos/leyma-coruna-vs-real-madrid-105467/estadisticas",
-       "source": "ACB"
-      }
-     ],
-     "geo": "España"
     },
     {
      "title": "silvia intxaurrondo",
-     "traffic": "500+",
-     "url": "https://www.elmundo.es/television/2026/12/12/6b1cec1ce4d4d8235f8b45ba.html",
+     "traffic": "5000+",
+     "url": "https://www.elmundo.es/television/2026/12/14/6b1fb92ee4d4d8563f8b4594.html",
      "news": [
       {
-       "title": "Silvia Intxaurrondo responde a su segundo expediente de la JEC: \"Me recuerda al aparato censor franquista\"",
-       "url": "https://www.elmundo.es/television/2026/12/12/6b1cec1ce4d4d8235f8b45ba.html",
+       "title": "Silvia Intxaurrondo pone en la diana a cuatro miembros de la Junta Electoral y desprecia sus expedientes sancionadores",
+       "url": "https://www.elmundo.es/television/2026/12/14/6b1fb92ee4d4d8563f8b4594.html",
        "source": "El Mundo"
       },
       {
-       "title": "Caza al periodista",
-       "url": "https://www.publico.es/opinion/columnas/caza-periodista-2.html",
-       "source": "Diario Público"
+       "title": "Silvia Intxaurrondo expone en RTVE los vínculos de la Junta Electoral con el PP y advierte: \"No van a condicionar mi manera de ejercer el periodismo\"",
+       "url": "https://www.eldiario.es/vertele/noticias/silvia-intxaurrondo-expone-rtve-vinculos-junta-electoral-pp-advierte-no-condicionar-manera-ejercer-periodismo_1_13733984.html",
+       "source": "elDiario.es"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "daniel vorcaro",
-     "traffic": "500+",
-     "url": "https://www.metropoles.com/colunas/manoela-alcantara/justica-nega-pedido-de-vorcaro-para-barrar-cobranca-de-cartoes-do-bradesco",
+     "title": "idealista",
+     "traffic": "2000+",
+     "url": "https://www.idealista.com/news/inmobiliario/vivienda/2026/12/14/928227-radiografia-del-alquiler-que-vuela-en-menos-de-un-dia-850-euros-dos-habitaciones-y",
      "news": [
       {
-       "title": "Justiça nega pedido de Vorcaro para barrar cobrança de cartões do Bradesco",
-       "url": "https://www.metropoles.com/colunas/manoela-alcantara/justica-nega-pedido-de-vorcaro-para-barrar-cobranca-de-cartoes-do-bradesco",
-       "source": "Metrópoles"
+       "title": "Radiografía del alquiler que vuela en menos de un día: 850 euros, dos habitaciones y 73 m2 de media",
+       "url": "https://www.idealista.com/news/inmobiliario/vivienda/2026/12/14/928227-radiografia-del-alquiler-que-vuela-en-menos-de-un-dia-850-euros-dos-habitaciones-y",
+       "source": "Idealista"
       },
       {
-       "title": "Justiça impõe nova derrota a Vorcaro e mantém cobrança de quase R$ 900 mil por cartões de luxo",
-       "url": "https://www.bnews.com.br/noticias/crime-e-justica-bahia/justica-impoe-nova-derrota-a-vorcaro-e-mantem-cobranca-de-quase-r-900-mil-por-cartoes-de-luxo.html",
-       "source": "Bnews"
+       "title": "El 20% de los alquileres en Baleares se cierran en menos de 24 horas por 1.100 euros de media, según idealista",
+       "url": "https://forbes.es/baleares/actualidad-baleares/1087585/el-20-de-los-alquileres-en-baleares-se-cierran-en-menos-de-24-horas-por-1-100-euros-de-media-segun-idealista/",
+       "source": "Forbes España"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "max shulga",
+     "traffic": "1000+",
+     "url": "https://as.com/baloncesto/acb/shulga-es-la-cuenta-pendiente-f202612-n/",
+     "news": [
+      {
+       "title": "Shulga es la cuenta pendiente",
+       "url": "https://as.com/baloncesto/acb/shulga-es-la-cuenta-pendiente-f202612-n/",
+       "source": "Diario AS"
+      },
+      {
+       "title": "Max Shulga sale cedido al Laguna Tenerife; Sarr y Smith, dos salidas más que estudia el Real Madrid",
+       "url": "https://encestando.es/max-shulga-sale-cedido-al-laguna-tenerife-sarr-y-smith-dos-salidas-mas-que-estudia-el-real-madrid/",
+       "source": "Encestando"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "passaporte",
+     "traffic": "1000+",
+     "url": "https://www.cnnbrasil.com.br/nacional/brasil/pf-fara-novas-exigencias-para-emissao-de-passaporte-a-partir-de-hoje-veja/",
+     "news": [
+      {
+       "title": "PF fará novas exigências para emissão de passaporte a partir de hoje; veja",
+       "url": "https://www.cnnbrasil.com.br/nacional/brasil/pf-fara-novas-exigencias-para-emissao-de-passaporte-a-partir-de-hoje-veja/",
+       "source": "CNN Brasil"
+      },
+      {
+       "title": "Polícia Federal exigirá conta no gov.br para emissão de passaporte para adultos e crianças; veja a partir de quando",
+       "url": "https://oglobo.globo.com/economia/noticia/2026/12/11/policia-federal-exigira-conta-no-govbr-para-emissao-de-passaporte-para-adultos-e-criancas-veja-a-partir-de-quando.ghtml",
+       "source": "O GLOBO"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "lazio - roma",
-     "traffic": "500+",
-     "url": "https://www.virgilio.it/sport/dirette/live/serie-a/13-12-2026/lazio-roma/2638267/",
+     "title": "new nissan skyline",
+     "traffic": "1000+",
+     "url": "https://www.topgear.com/car-news/first-look/twin-turbo-v6-six-speed-manual-rear-drive-welcome-new-nissan-skyline",
      "news": [
       {
-       "title": "Lazio-Roma: Formazioni ufficiali e Cronaca in diretta",
-       "url": "https://www.virgilio.it/sport/dirette/live/serie-a/13-12-2026/lazio-roma/2638267/",
-       "source": "Virgilio"
+       "title": "Twin-turbo V6, six-speed manual, rear-drive: welcome to the new Nissan Skyline",
+       "url": "https://www.topgear.com/car-news/first-look/twin-turbo-v6-six-speed-manual-rear-drive-welcome-new-nissan-skyline",
+       "source": "Top Gear"
       },
       {
-       "title": "Serie A, alle 12.30 all’Olimpico si gioca il derby: Lazio-Roma vale la vetta",
-       "url": "https://tg24.sky.it/sport/2026/12/13/serie-a-partite-oggi-risultati-gol-highlights-video",
-       "source": "Sky TG24"
+       "title": "Nissan Skyline returns with V6, rear-drive, manual",
+       "url": "https://www.pistonheads.com/news/ph-japanesecars/nissan-skyline-returns-with-v6-rear-drive-manual/52020",
+       "source": "PistonHeads"
       }
      ],
-     "geo": "Argentina"
+     "geo": "Reino Unido"
     },
     {
-     "title": "miguel fontes",
-     "traffic": "500+",
-     "url": "https://www.clarin.com/espectaculos/murio-miguel-fontes-rey-enanos-actor-cine-television-junto-grandes-comicos-icono-nave-jungla_0_xZDSHCVNzM.html",
+     "title": "willie johnston",
+     "traffic": "1000+",
+     "url": "https://demokratis.co.id/en/rangers-willie-johnston-dies",
      "news": [
       {
-       "title": "Murió Miguel Fontes, \"el Rey de los Enanos\": actor de cine y televisión junto a grandes cómicos e ícono de Nave Jungla",
-       "url": "https://www.clarin.com/espectaculos/murio-miguel-fontes-rey-enanos-actor-cine-television-junto-grandes-comicos-icono-nave-jungla_0_xZDSHCVNzM.html",
-       "source": "Clarin.com"
+       "title": "Rangers Legend Willie Johnston Dies Aged 79 After Cup Win",
+       "url": "https://demokratis.co.id/en/rangers-willie-johnston-dies",
+       "source": "Demokratis.co.id"
       },
       {
-       "title": "Murió Miguel Fontes: trabajó en cine, teatro y televisión, y fue una figura clave en un icónico local nocturno de los 90",
-       "url": "https://www.lanacion.com.ar/espectaculos/personajes/murio-miguel-fontes-trabajo-en-cine-teatro-y-television-y-fue-una-figura-clave-en-un-iconico-local-nid12122026/",
-       "source": "La Nación"
+       "title": "West Brom legend dies aged 79",
+       "url": "https://www.expressandstar.com/sport/football/west-bromwich-albion/west-brom-legend-dies-aged-79-9504079",
+       "source": "Express and Star"
       }
      ],
-     "geo": "Argentina"
+     "geo": "Reino Unido"
     },
     {
-     "title": "weather",
-     "traffic": "500+",
-     "url": "https://www.wtvm.com/2026/12/06/strong-severe-storms-possible-today-tonight/",
+     "title": "howard foster",
+     "traffic": "1000+",
+     "url": "https://www.theguardian.com/sport/2026/dec/14/anthony-joshua-tyson-fury-boxing-referee-howard-foster-cardiff",
      "news": [
       {
-       "title": "Strong-to-severe storms possible Sunday, early Monday morning",
-       "url": "https://www.wtvm.com/2026/12/06/strong-severe-storms-possible-today-tonight/",
-       "source": "WTVM.com"
-      },
-      {
-       "title": "Georgia weather: Showers and possible localized flooding",
-       "url": "https://cobbcountycourier.com/2026/12/georgia-weather-showers-and-possible-localized-flooding/",
-       "source": "Cobb Courier"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "desert island discs today",
-     "traffic": "500+",
-     "url": "https://www.theguardian.com/tv-and-radio/2026/dec/11/who-will-be-the-next-desert-island-discs-host",
-     "news": [
-      {
-       "title": "‘One of the most coveted seats in broadcasting’: who will be the next Desert Island Discs host?",
-       "url": "https://www.theguardian.com/tv-and-radio/2026/dec/11/who-will-be-the-next-desert-island-discs-host",
+       "title": "Joshua-Fury delivered a sham fight but boxers recognised limitations to put safety first",
+       "url": "https://www.theguardian.com/sport/2026/dec/14/anthony-joshua-tyson-fury-boxing-referee-howard-foster-cardiff",
        "source": "The Guardian"
       },
       {
-       "title": "Lauren Laverne to step down as Desert Island Discs host",
-       "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o",
+       "title": "Boxing latest: Anthony Joshua's Eddie Hearn suggest boxer broke jaw in win over Tyson Fury",
+       "url": "https://news.sky.com/story/anthony-joshua-beats-tyson-fury-by-majority-decision-to-become-three-time-world-champion-13621661",
+       "source": "Sky News"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "날씨",
+     "traffic": "500+",
+     "url": "https://www.koreadaily.com/article/20261214023845839",
+     "news": [
+      {
+       "title": "강원 산간 1m 넘는 폭설…안반데기서 비바크하던 40대 남녀 구조",
+       "url": "https://www.koreadaily.com/article/20261214023845839",
+       "source": "미주중앙일보"
+      },
+      {
+       "title": "‘패딩 못 입는’ 12월 날씨…겨울 장마 아직 안 끝났다",
+       "url": "https://news.jtbc.co.kr/article/NB12332918",
+       "source": "JTBC"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "mark zuckerberg",
+     "traffic": "500+",
+     "url": "https://www.bbc.com/news/articles/cr0qjxl5dkwdo",
+     "news": [
+      {
+       "title": "Anthropic boss says 'we don't know how' AI models work",
+       "url": "https://www.bbc.com/news/articles/cr0qjxl5dkwdo",
+       "source": "BBC"
+      },
+      {
+       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+       "url": "https://www.anthropic.com/news/risk-report-updates",
+       "source": "Anthropic"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "ramón arcusa",
+     "traffic": "500+",
+     "url": "https://www.lecturas.com/actualidad/ramon-arcusa-duo-dinamico_202808",
+     "news": [
+      {
+       "title": "La historia de superación de Ramón Arcusa y Manuel de la Calva, el 'Dúo Dinámico': \"Fuimos los primeros en tener éxito a nivel nacional, éxito que llegó a Sudamérica\"",
+       "url": "https://www.lecturas.com/actualidad/ramon-arcusa-duo-dinamico_202808",
+       "source": "Lecturas"
+      },
+      {
+       "title": "Ramón Arcusa, del Dúo Dinámico, cumple 90 años: las imágenes de su celebración junto a su gran amor, Shura Hall",
+       "url": "https://www.hola.com/actualidad/20261211940357/ramon-arcusa-del-duo-dinamico-cumple-90-anos-las-imagenes-de-su-celebracion-junto-a-su-gran-amor-shura-hall/",
+       "source": "HOLA"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "recesso",
+     "traffic": "500+",
+     "url": "https://oglobo.globo.com/economia/noticia/2026/12/14/apos-aprovar-ajuste-fiscal-congresso-pode-restabelecer-reajustes-a-servidores-do-judiciario-e-legislativo-antes-do-recesso.ghtml",
+     "news": [
+      {
+       "title": "Após aprovar ajuste fiscal, Congresso pode restabelecer reajustes a servidores do Judiciário e Legislativo antes do recesso",
+       "url": "https://oglobo.globo.com/economia/noticia/2026/12/14/apos-aprovar-ajuste-fiscal-congresso-pode-restabelecer-reajustes-a-servidores-do-judiciario-e-legislativo-antes-do-recesso.ghtml",
+       "source": "O GLOBO"
+      },
+      {
+       "title": "Congresso analisa vetos sobre carreiras públicas, segurança privada e transporte",
+       "url": "https://veja.abril.com.br/brasil/congresso-analisa-vetos-sobre-carreiras-publicas-transporte-e-protecao-de-criancas-na-internet/",
+       "source": "VEJA"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "detran rs",
+     "traffic": "500+",
+     "url": "https://www.detran.rs.gov.br/detranrs-alerta-para-sites-falsos-de-pagamento-do-ipva-e-do-licenciamento",
+     "news": [
+      {
+       "title": "DetranRS alerta para sites falsos de pagamento do IPVA e do licenciamento",
+       "url": "https://www.detran.rs.gov.br/detranrs-alerta-para-sites-falsos-de-pagamento-do-ipva-e-do-licenciamento",
+       "source": "DetranRS"
+      },
+      {
+       "title": "Golpe do IPVA: Delegado explica como identificar sites falsos e evitar prejuízos",
+       "url": "https://noticias.r7.com/rio-grande-do-sul/golpe-do-ipva-delegado-explica-como-identificar-sites-falsos-e-evitar-prejuizos-11122026/",
+       "source": "R7"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "abc",
+     "traffic": "500+",
+     "url": "https://www.cnn.com/2026/12/14/politics/howard-lutnick-trump-nvidia-jensen-huang",
+     "news": [
+      {
+       "title": "A critical week opens for Trump as Lutnick faces Nvidia firestorm",
+       "url": "https://www.cnn.com/2026/12/14/politics/howard-lutnick-trump-nvidia-jensen-huang",
+       "source": "CNN"
+      },
+      {
+       "title": "Senators will call on Lutnick to launch Nvidia chip export crackdown",
+       "url": "https://www.washingtonpost.com/technology/2026/12/14/senators-will-demand-lutnick-launch-crackdown-nvidia-chip-exports/",
+       "source": "The Washington Post"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "new look christmas orders halted",
+     "traffic": "500+",
+     "url": "https://www.theguardian.com/business/2026/dec/11/bq-wickes-travis-perkins-websites-cyber-attack-hack",
+     "news": [
+      {
+       "title": "B&Q, Wickes and Travis Perkins websites shut in apparent cyber-attack",
+       "url": "https://www.theguardian.com/business/2026/dec/11/bq-wickes-travis-perkins-websites-cyber-attack-hack",
+       "source": "The Guardian"
+      },
+      {
+       "title": "Northampton builders merchant Travis Perkins hit by cyber-attack",
+       "url": "https://www.bbc.co.uk/news/articles/c95y1znl3k70o",
        "source": "BBC"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "psv vs telstar",
-     "traffic": "200+",
-     "url": "https://www.bbc.com/sport/football/live/c9n70p6z2eydt",
+     "title": "a63 crash",
+     "traffic": "500+",
+     "url": "https://www.bbc.co.uk/news/articles/c58j4dwg9p3xo",
      "news": [
       {
-       "title": "PSV vs Telstar: Dutch Eredivisie stats & head-to-head",
-       "url": "https://www.bbc.com/sport/football/live/c9n70p6z2eydt",
+       "title": "Crash causes delays for drivers getting into Hull",
+       "url": "https://www.bbc.co.uk/news/articles/c58j4dwg9p3xo",
        "source": "BBC"
       },
       {
-       "title": "PSV vs Telstar Prediction, Betting Tips, Lineups & Odds | 13 Dec 2026",
-       "url": "https://www.sportsgambler.com/betting-tips/football/psv-vs-sc-telstar-prediction-lineups-odds-2026-12-13/",
-       "source": "Sportsgambler"
+       "title": "Multi-vehicle crash closes major Yorkshire road with four-mile congestion reported",
+       "url": "https://www.yorkpress.co.uk/news/26814739.crash-causing-severe-delays-a63-near-humber-bridge/",
+       "source": "The York Press"
       }
      ],
-     "geo": "EE.UU."
+     "geo": "Reino Unido"
     },
     {
-     "title": "alarm",
+     "title": "sandy hook",
      "traffic": "200+",
-     "url": "https://www.wcvb.com/article/two-alarm-fire-in-methuen/74686646",
+     "url": "https://www.wtnh.com/news/sandy-hook/remembering-the-victims-of-the-sandy-hook-shooting-14-years-later/",
      "news": [
       {
-       "title": "Two-alarm fire in Methuen",
-       "url": "https://www.wcvb.com/article/two-alarm-fire-in-methuen/74686646",
+       "title": "Remembering the victims of the Sandy Hook shooting, 14 years later",
+       "url": "https://www.wtnh.com/news/sandy-hook/remembering-the-victims-of-the-sandy-hook-shooting-14-years-later/",
+       "source": "WTNH.com"
+      },
+      {
+       "title": "Today marks 14 years since Sandy Hook Elementary School shooting",
+       "url": "https://www.wcvb.com/article/monday-marks-14-years-since-sandy-hook-elementary-school-shooting-in-newtown-connecticut/74693120",
        "source": "WCVB"
-      },
-      {
-       "title": "Boston 25 News. . Dramatic drone video shows the devastating aftermath of a massive gas explosion that ripped apart a home in Methuen, Massachusetts.",
-       "url": "https://www.facebook.com/Boston25News/videos/dramatic-drone-video-shows-the-devastating-aftermath-of-a-massive-gas-explosion/1806242584010355/",
-       "source": "Facebook"
       }
      ],
      "geo": "EE.UU."
     },
     {
-     "title": "arsenal vs bournemouth",
+     "title": "dave keuning wife",
      "traffic": "200+",
-     "url": "https://www.arsenal.com/news/go-inside-training-before-we-host-bournemouth-aQE0t9r5kHxR",
+     "url": "https://abc7.com/post/burglars-break-brentwood-home-woman-baby-are-inside-bel-air-residence-targeted/20152628/",
      "news": [
       {
-       "title": "Go Inside Training before we host Bournemouth",
-       "url": "https://www.arsenal.com/news/go-inside-training-before-we-host-bournemouth-aQE0t9r5kHxR",
-       "source": "Arsenal.com"
+       "title": "The Killers' Dave Keuning's wife jumps out 2nd floor window with baby during Brentwood home burglary",
+       "url": "https://abc7.com/post/burglars-break-brentwood-home-woman-baby-are-inside-bel-air-residence-targeted/20152628/",
+       "source": "ABC7 Los Angeles"
       },
       {
-       "title": "Arteta: “That’s the monster we have created” and backs Gyokeres",
-       "url": "https://www.tufutbolero.com/en/news/arteta-that-s-the-monster-we-have-created-and-backs-gyokeres-64156b",
+       "title": "L.A. home of The Killers guitarist hit by burglars while wife, baby were inside: \"I jumped out of a window with her to escape\"",
+       "url": "https://www.cbsnews.com/losangeles/news/brentwood-los-angeles-the-killers-dave-keuning-wife-baby-home-burglary/",
+       "source": "CBS News"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "clima chihuahua",
+     "traffic": "200+",
+     "url": "https://www.nmas.com.mx/chihuahua/clima/pronostico-del-tiempo/clima-en-el-estado-de-chihuahua-pronostico-viernes-11-de-diciembre-de-2026-video/",
+     "news": [
+      {
+       "title": "Clima en Chihuahua: Así Estará el tiempo en los Municipios del Estado",
+       "url": "https://www.nmas.com.mx/chihuahua/clima/pronostico-del-tiempo/clima-en-el-estado-de-chihuahua-pronostico-viernes-11-de-diciembre-de-2026-video/",
+       "source": "N+"
+      },
+      {
+       "title": "Clima en el Estado de Chihuahua: Conoce las Temperaturas y Condiciones del Día",
+       "url": "https://www.nmas.com.mx/chihuahua/clima/pronostico-del-tiempo/clima-en-el-estado-de-chihuahua-pronostico-jueves-3-de-diciembre-de-2026/",
+       "source": "N+"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "mexico city news",
+     "traffic": "200+",
+     "url": "https://www.whitehouse.gov/briefings-statements/2026/12/presidential-message-on-the-feast-of-our-lady-of-guadalupe/",
+     "news": [
+      {
+       "title": "Presidential Message on the Feast of Our Lady of Guadalupe",
+       "url": "https://www.whitehouse.gov/briefings-statements/2026/12/presidential-message-on-the-feast-of-our-lady-of-guadalupe/",
+       "source": "The White House (.gov)"
+      },
+      {
+       "title": "Millions of pilgrims converge on Mexico City’s Basilica of Guadalupe for the Virgin’s feast day",
+       "url": "https://mexiconewsdaily.com/news/day-irgin-guadalupe-imexico-city-millions-pilgrims-thousands-security-workers/",
+       "source": "Mexico News Daily"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "atalanta vs genoa",
+     "traffic": "200+",
+     "url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-genoa-prediction-team-news-lineups_611064.html",
+     "news": [
+      {
+       "title": "Preview: Atalanta BC vs Genoa - prediction, team news, lineups",
+       "url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-genoa-prediction-team-news-lineups_611064.html",
+       "source": "Sports Mole"
+      },
+      {
+       "title": "Atalanta-Genoa on Monday: Atalanta arrive with three absentees",
+       "url": "https://www.tufutbolero.com/en/news/atalanta-genoa-on-monday-atalanta-arrive-with-three-45d1bc",
        "source": "Tu Futbolero"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "jennifer connelly",
+     "title": "quien elimino al america en la liga mx 2026",
      "traffic": "200+",
-     "url": "https://www.cleveland.com/entertainment/2026/12/todays-famous-birthdays-list-for-december-12-2026-includes-celebrities-jennifer-connelly-sky-katz.html",
-     "news": [
-      {
-       "title": "Today’s famous birthdays list for December 12, 2026 includes celebrities Jennifer Connelly, Sky Katz",
-       "url": "https://www.cleveland.com/entertainment/2026/12/todays-famous-birthdays-list-for-december-12-2026-includes-celebrities-jennifer-connelly-sky-katz.html",
-       "source": "Cleveland.com"
-      },
-      {
-       "title": "Famous birthdays for Dec. 12: Mayim Bialik, Sheila E.",
-       "url": "https://www.yahoo.com/entertainment/celebrity/articles/famous-birthdays-dec-12-mayim-080007205.html",
-       "source": "Yahoo"
-      }
-     ],
+     "url": "https://trends.google.com/trending?geo=MX",
+     "news": [],
      "geo": "México"
     },
     {
-     "title": "poncho de nigris",
+     "title": "sergi mayans",
      "traffic": "200+",
-     "url": "https://www.elfinanciero.com.mx/espectaculos/2026/12/12/poncho-de-nigris-narra-como-sobrevivio-a-dos-balaceras-en-nuevo-leon/",
+     "url": "https://www.sport.es/es/noticias/barca/sergi-mayans-mejor-central-mundial-137457389",
      "news": [
       {
-       "title": "Poncho de Nigris narra cómo sobrevivió a dos balaceras en Nuevo León: ‘Le dispararon al chófer’",
-       "url": "https://www.elfinanciero.com.mx/espectaculos/2026/12/12/poncho-de-nigris-narra-como-sobrevivio-a-dos-balaceras-en-nuevo-leon/",
-       "source": "El Financiero"
+       "title": "Sergi Mayans, el mejor central del Mundial está en casa",
+       "url": "https://www.sport.es/es/noticias/barca/sergi-mayans-mejor-central-mundial-137457389",
+       "source": "SPORT"
       },
       {
-       "title": "Poncho de Nigris recuerda dos balaceras a las que sobrevivió en Nuevo León hace años",
-       "url": "https://superchannel12.com/espectaculos/poncho-de-nigris-recuerda-dos-balaceras-a-las-que-sobrevivio-en-nuevo-leon-hace-712988",
-       "source": "Super Channel 12"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "martín zubimendi",
-     "traffic": "200+",
-     "url": "https://as.com/futbol/internacional/zubimendi-mas-necesario-que-nunca-f202612-n/",
-     "news": [
-      {
-       "title": "Zubimendi, más necesario que nunca",
-       "url": "https://as.com/futbol/internacional/zubimendi-mas-necesario-que-nunca-f202612-n/",
-       "source": "Diario AS"
-      },
-      {
-       "title": "Arteta recupera a Zubimendi",
-       "url": "https://www.marca.com/futbol/premier-league/2026/12/11/arteta-recupera-zubimendi.html",
-       "source": "MARCA"
+       "title": "Holmes Júnior y Mayans se quedan a las puertas de la gloria mundial",
+       "url": "https://www.diaridetarragona.com/deportes/futbol/278169/holmes-junior-mayans-quedan-puertas-gloria-mundial.html",
+       "source": "Diari de Tarragona"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "reese witherspoon",
+     "title": "estrategias de inversión",
      "traffic": "200+",
-     "url": "https://ew.com/reese-witherspoon-comments-coparenting-14-year-old-son-ex-jim-toth-12356488",
+     "url": "https://www.expansion.com/mercados/2026/12/14/jefferies-desconecta-rally-iberdrola-endesa.html",
      "news": [
       {
-       "title": "Reese Witherspoon makes rare comment about coparenting 14-year-old son with ex Jim Toth",
-       "url": "https://ew.com/reese-witherspoon-comments-coparenting-14-year-old-son-ex-jim-toth-12356488",
-       "source": "Entertainment Weekly"
+       "title": "Jefferies se desconecta del rally de Iberdrola y Endesa",
+       "url": "https://www.expansion.com/mercados/2026/12/14/jefferies-desconecta-rally-iberdrola-endesa.html",
+       "source": "Expansión"
       },
       {
-       "title": "Inside Reese Witherspoon’s 12-Year Marriage to Former Talent Agent Jim Toth and Why They Still Talk Every Day After Divorcing",
-       "url": "https://thoughtcatalog.com/nadia-santiago/2026/12/inside-reese-witherspoons-12-year-marriage-to-former-talent-agent-jim-toth-and-why-they-still-talk-every-day-after-divorcing/",
-       "source": "Thought Catalog"
+       "title": "Iberdrola Vs Endesa: ¿Siguen teniendo margen para subir en Bolsa?",
+       "url": "https://www.estrategiasdeinversion.com/analisis/los-brokers-recomiendan/recomendaciones-espana/iberdrola-vs-endesa-siguen-teniendo-margen-para-n-978333",
+       "source": "Estrategias de Inversión"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "14 de diciembre",
+     "traffic": "200+",
+     "url": "https://www.elmundo.es/yodona/horoscopo/2026/12/14/6b113486fdddffb1778b4587.html",
+     "news": [
+      {
+       "title": "Horóscopo de hoy lunes 14 de diciembre de 2026",
+       "url": "https://www.elmundo.es/yodona/horoscopo/2026/12/14/6b113486fdddffb1778b4587.html",
+       "source": "El Mundo"
+      },
+      {
+       "title": "Consulta el horóscopo de hoy: lunes, 14 de diciembre de 2026",
+       "url": "https://www.heraldo.es/noticias/sociedad/2026/12/14/consulta-horoscopo-hoy-lunes-14-diciembre-2026-2072470.html",
+       "source": "Heraldo de Aragón"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "la cena de los idiotas",
+     "traffic": "200+",
+     "url": "https://trends.google.com/trending?geo=ES",
+     "news": [],
+     "geo": "España"
+    },
+    {
+     "title": "presidente del gobierno de españa",
+     "traffic": "200+",
+     "url": "https://www.elmundo.es/espana/2026/12/14/6b1fcf19fc6c833a408b4594.html",
+     "news": [
+      {
+       "title": "Sánchez y Feijóo se reúnen durante casi dos horas en La Moncloa para trabajar en el traspaso de poderes",
+       "url": "https://www.elmundo.es/espana/2026/12/14/6b1fcf19fc6c833a408b4594.html",
+       "source": "El Mundo"
+      },
+      {
+       "title": "Sánchez y Feijoo se reúnen para el traspaso de poderes",
+       "url": "https://www.lavozdegalicia.es/video/espana/2026/12/14/sanchez-feijoo-reunen-traspaso-poderes/0031_202612ooArjYqE.htm",
+       "source": "La Voz de Galicia"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "expansión",
+     "traffic": "200+",
+     "url": "https://www.elconfidencial.com/empresas/2026-12-14/crep-nova-expansion-andorra-1hms-1svm_4483708/",
+     "news": [
+      {
+       "title": "Crep Nova inicia su expansión internacional con la apertura de su primer restaurante en Andorra",
+       "url": "https://www.elconfidencial.com/empresas/2026-12-14/crep-nova-expansion-andorra-1hms-1svm_4483708/",
+       "source": "El Confidencial"
+      },
+      {
+       "title": "Rioja reforzará su presencia en once mercados internacionales",
+       "url": "https://nuevecuatrouno.com/2026/12/11/rioja-reforzara-su-presencia-en-once-mercados-internacionales/",
+       "source": "NueveCuatroUno"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "midway",
+     "traffic": "200+",
+     "url": "https://mashable.com/entertainment/robert-deniro-storms-off-snl-sketch",
+     "news": [
+      {
+       "title": "Robert DeNiro storms off 'SNL' midway through sketch",
+       "url": "https://mashable.com/entertainment/robert-deniro-storms-off-snl-sketch",
+       "source": "Mashable"
+      },
+      {
+       "title": "Robert De Niro meets his Spotify Audio Twin in 'SNL' sketch",
+       "url": "https://mashable.com/entertainment/snl-robert-de-niro-spotify-audio-twin",
+       "source": "Mashable"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "stock car",
+     "title": "gávea",
      "traffic": "200+",
-     "url": "https://g1.globo.com/to/tocantins/videos-ja-2-edicao-to/video/felipe-fraga-vence-corrida-sprint-em-8o-lugar-e-conquista-tri-da-stock-car-15330889.ghtml",
+     "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/14/monges-rendidos-por-ladroes-em-mosteiro-na-gavea-relatam-momentos-de-terror.ghtml",
      "news": [
       {
-       "title": "Felipe Fraga vence corrida sprint em 8º lugar e conquista tri da Stock Car",
-       "url": "https://g1.globo.com/to/tocantins/videos-ja-2-edicao-to/video/felipe-fraga-vence-corrida-sprint-em-8o-lugar-e-conquista-tri-da-stock-car-15330889.ghtml",
+       "title": "Monges rendidos por ladrões em mosteiro na Gávea relatam momentos de terror: 'Colocou um facão próximo ao meu pescoço'",
+       "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/14/monges-rendidos-por-ladroes-em-mosteiro-na-gavea-relatam-momentos-de-terror.ghtml",
        "source": "G1"
       },
       {
-       "title": "Stock Light: Victor Tieri vence primeira corrida em Interlagos",
-       "url": "https://motorsport.uol.com.br/stock-light/news/stock-light-victor-tieri-vence-primeira-corrida-em-interlagos/10882519/",
-       "source": "Motorsport.com - Fórmula 1, NASCAR, MotoGP, Fórmula Indy"
+       "title": "A tarde de terror de 20 monges e uma freira feitos reféns em mosteiro na Zona Sul do Rio",
+       "url": "https://veja.abril.com.br/brasil/a-tarde-de-terror-de-20-monges-e-uma-freira-feitos-refens-em-mosteiro-na-zona-sul-do-rio/",
+       "source": "VEJA"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "pensión no contributiva",
+     "title": "ingresso copa do mundo feminina",
      "traffic": "200+",
-     "url": "https://www.infobae.com/espana/2026/12/10/el-mito-de-venir-a-espana-a-jubilarse-sin-haber-cotizado-solo-el-11-de-las-pensiones-no-contributivas-de-jubilacion-las-cobra-un-extranjero/",
+     "url": "https://www1.folha.uol.com.br/esporte/2026/12/veja-o-calendario-dos-jogos-da-copa-do-mundo-de-2027-por-cidade-sede.shtml",
      "news": [
       {
-       "title": "El mito de venir a España a jubilarse sin haber cotizado: solo el 11% de las pensiones no contributivas de jubilación las cobra un extranjero",
-       "url": "https://www.infobae.com/espana/2026/12/10/el-mito-de-venir-a-espana-a-jubilarse-sin-haber-cotizado-solo-el-11-de-las-pensiones-no-contributivas-de-jubilacion-las-cobra-un-extranjero/",
-       "source": "Infobae"
+       "title": "Veja o calendário dos jogos da Copa do Mundo de 2027 por cidade-sede",
+       "url": "https://www1.folha.uol.com.br/esporte/2026/12/veja-o-calendario-dos-jogos-da-copa-do-mundo-de-2027-por-cidade-sede.shtml",
+       "source": "Folha de S.Paulo"
       },
       {
-       "title": "Las pensiones no contributivas no son un chollo: son un derecho",
-       "url": "https://www.lavozdeasturias.es/noticia/opinion/2026/12/10/pensiones-contributivas-chollo-derecho/00031796895359741545353.htm",
-       "source": "La Voz de Asturias"
+       "title": "Sucesso da venda de ingressos para Copa do Mundo feminina aumenta a expectativa e a responsabilidade dos organizadores",
+       "url": "https://oglobo.globo.com/esportes/marcelo-barreto/coluna/2026/12/sucesso-da-venda-de-ingressos-para-copa-do-mundo-feminina-aumenta-a-expectativa-e-a-responsabilidade-dos-organizadores.ghtml",
+       "source": "O GLOBO"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "ministério da justiça",
+     "traffic": "200+",
+     "url": "https://oglobo.globo.com/blogs/bela-megale/post/2026/12/favorito-de-lula-para-ministerio-da-justica-provoca-curto-circuito-no-stf.ghtml",
+     "news": [
+      {
+       "title": "Favorito de Lula para Ministério da Justiça provoca curto-circuito no STF",
+       "url": "https://oglobo.globo.com/blogs/bela-megale/post/2026/12/favorito-de-lula-para-ministerio-da-justica-provoca-curto-circuito-no-stf.ghtml",
+       "source": "O GLOBO"
+      },
+      {
+       "title": "Bancadas do PT na Alesp e Câmara de SP manifestam apoio a coordenador do Prerrogativas no Ministério da Justiça",
+       "url": "https://www1.folha.uol.com.br/colunas/painel/2026/12/bancada-do-pt-na-alesp-manifesta-apoio-a-coordenador-do-prerrogativas-no-ministerio-da-justica.shtml",
+       "source": "Folha de S.Paulo"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "diario digital",
+     "traffic": "200+",
+     "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/14/rodovias-continuam-bloqueadas-em-ms-apos-fortes-chuvas-veja-os-trechos.ghtml",
+     "news": [
+      {
+       "title": "Rodovias continuam bloqueadas em MS após fortes chuvas; veja os trechos",
+       "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/14/rodovias-continuam-bloqueadas-em-ms-apos-fortes-chuvas-veja-os-trechos.ghtml",
+       "source": "G1"
+      },
+      {
+       "title": "Motiva Pantanal realiza operação emergencial para recuperar trechos da BR-163/MS atingidos pelas chuvas",
+       "url": "https://rodovias.motiva.com.br/pantanal/noticias/2026/dezembro/motiva-pantanal-realiza-operacao-emergencial-para-recuperar-trec/",
+       "source": "Motiva Rodovias"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "gta vi para pc",
+     "traffic": "200+",
+     "url": "https://www.tudocelular.com/curiosidade/noticias/n269443/gta-6-pc-versao-vazada-xbox-campanha-concluida.html",
+     "news": [
+      {
+       "title": "GTA 6 no PC antes da Rockstar: fã zera o jogo; veja desempenho",
+       "url": "https://www.tudocelular.com/curiosidade/noticias/n269443/gta-6-pc-versao-vazada-xbox-campanha-concluida.html",
+       "source": "TudoCelular.com"
+      },
+      {
+       "title": "GTA 6 no PC: port VODKA-RDNA roda a até 43 FPS na RX 6800 XT",
+       "url": "https://www.gamevicio.com/noticias/2026/12/gta-6-pc-vodka-rdna-rx-6800-xt-43-fps/",
+       "source": "GameVicio"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "propiedad privada",
+     "traffic": "200+",
+     "url": "https://www.clarin.com/politica/gobierno-promulgo-ley-inviolabilidad-propiedad-privada-principales-cambios_0_essTtkKN7P.html",
+     "news": [
+      {
+       "title": "El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: los principales cambios",
+       "url": "https://www.clarin.com/politica/gobierno-promulgo-ley-inviolabilidad-propiedad-privada-principales-cambios_0_essTtkKN7P.html",
+       "source": "Clarín"
+      },
+      {
+       "title": "Ya es ley Propiedad Privada: qué cambia para los dueños de inmuebles, los inquilinos y las empresas",
+       "url": "https://www.cronista.com/economia-politica/ya-es-ley-propiedad-privada-que-cambia-para-los-duenos-de-inmuebles-los-inquilinos-y-las-empresas/",
+       "source": "El Cronista"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "sorteo loto plus",
+     "title": "trambus recorrido",
      "traffic": "200+",
-     "url": "https://www.lavoz.com.ar/servicios/loto-plus-hoy-numeros-ganadores-sorteo-3943-sabado-12-diciembre-2026_0_zfqSwkDh96.html",
+     "url": "https://www.clarin.com/ciudades/manana-empieza-funcionar-trambus-recorrido-tarifas-frecuencias-paradores-combinacion-subtes-trenes_0_gDNyaTcJvb.html",
      "news": [
       {
-       "title": "Loto Plus hoy: los números ganadores del sorteo 3.943 del sábado 12 de diciembre de 2026",
-       "url": "https://www.lavoz.com.ar/servicios/loto-plus-hoy-numeros-ganadores-sorteo-3943-sabado-12-diciembre-2026_0_zfqSwkDh96.html",
-       "source": "La Voz del Interior"
+       "title": "Hoy empieza a funcionar el Trambus: recorrido, tarifas, frecuencias y dónde estarán los paradores de combinación con subtes y trenes",
+       "url": "https://www.clarin.com/ciudades/manana-empieza-funcionar-trambus-recorrido-tarifas-frecuencias-paradores-combinacion-subtes-trenes_0_gDNyaTcJvb.html",
+       "source": "Clarín"
       },
       {
-       "title": "Resultados del Loto Hoy, sábado 12 de diciembre de 2026",
-       "url": "https://radiomitre.cienradios.com/sociedad/loto-los-resultados-de-hoy-sabado-12-de-diciembre-de-2026/",
-       "source": "Radio Mitre"
+       "title": "Empieza hoy a funcionar el trambús, que busca reducir tiempos de viaje entre el norte y el sur de la ciudad: el recorrido",
+       "url": "https://www.lanacion.com.ar/sociedad/empieza-hoy-a-funcionar-el-trambus-que-busca-reducir-tiempos-de-viaje-entre-el-norte-y-el-sur-de-la-nid14122026/",
+       "source": "La Nación"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "lluvia de estrellas gemínidas",
+     "title": "diario de cuyo",
      "traffic": "200+",
-     "url": "https://www.infobae.com/america/agencias/2026/12/12/llega-el-apogeo-de-las-geminidas-una-de-las-mejores-lluvias-de-meteoros-del-ano/",
+     "url": "https://www.diariodecuyo.com.ar/san-juan/un-sismo-magnitud-46-se-registro-san-juan-y-tuvo-epicentro-cerca-mogna-n6591108",
      "news": [
       {
-       "title": "Llega el apogeo de las gemínidas, una de las mejores lluvias de meteoros del año",
-       "url": "https://www.infobae.com/america/agencias/2026/12/12/llega-el-apogeo-de-las-geminidas-una-de-las-mejores-lluvias-de-meteoros-del-ano/",
-       "source": "Infobae"
+       "title": "Un sismo de magnitud 4,6 se registró en San Juan y tuvo epicentro cerca de Mogna",
+       "url": "https://www.diariodecuyo.com.ar/san-juan/un-sismo-magnitud-46-se-registro-san-juan-y-tuvo-epicentro-cerca-mogna-n6591108",
+       "source": "Diario de Cuyo"
       },
       {
-       "title": "Lluvia de estrellas Gemínidas alcanza su punto máximo este domingo: ¿Cómo verla?",
-       "url": "https://www.elespectador.com/ciencia/lluvia-de-estrellas-geminidas-alcanza-su-punto-maximo-este-domingo-como-verla/",
-       "source": "El Espectador"
+       "title": "Sismo de magnitud 5,0 en San Juan a las 5:49: los primeros datos",
+       "url": "https://www.diariohuarpe.com/nota/un-temblor-de-magnitud-5-0-se-sintio-en-san-juan-2026121455756",
+       "source": "Diario Huarpe"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "santa lucia",
+     "title": "clima tandil",
      "traffic": "200+",
-     "url": "https://www.tiempodesanjuan.com/san-juan/todo-listo-en-santa-lucia-estos-son-los-dias-y-horarios-en-que-tocaran-los-artistas-durante-tres-noches_1796867035",
+     "url": "https://www.lanacion.com.ar/clima/buenos-aires/tandil/clima-en-tandil-hoy-cual-es-el-pronostico-del-tiempo-para-el-14-de-diciembre-de-2026-nid13122026/",
      "news": [
       {
-       "title": "Todo listo en Santa Lucía: estos son los días y horarios en que tocarán los artistas durante tres noches",
-       "url": "https://www.tiempodesanjuan.com/san-juan/todo-listo-en-santa-lucia-estos-son-los-dias-y-horarios-en-que-tocaran-los-artistas-durante-tres-noches_1796867035",
-       "source": "Tiempo de San Juan"
+       "title": "Clima en Tandil hoy: cuál es el pronóstico del tiempo para el 14 de diciembre de 2026",
+       "url": "https://www.lanacion.com.ar/clima/buenos-aires/tandil/clima-en-tandil-hoy-cual-es-el-pronostico-del-tiempo-para-el-14-de-diciembre-de-2026-nid13122026/",
+       "source": "La Nación"
       },
       {
-       "title": "Festejos Patronales por la Patrona Santa Lucía – Las últimas noticias de San Pedro",
-       "url": "https://www.laopinionsemanario.com.ar/eventos/festejos-patronales-por-la-patrona-santa-lucia",
-       "source": "La Opinión Semanario"
+       "title": "Clima hoy en Tandil: el pronóstico del tiempo para este 14 diciembre 2026",
+       "url": "https://www.infocampo.com.ar/clima-hoy-en-tandil-el-pronostico-del-tiempo-para-este-14-diciembre-2026/",
+       "source": "Infocampo"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "korona kielce – jagiellonia białystok",
+     "title": "fighter jets vs houthi drones",
      "traffic": "200+",
-     "url": "https://sportowefakty.wp.pl/bukmacherzy/1289080/korona-kielce-jagiellonia-bialystok-transmisja-na-zywo-gdzie-ogladac-w-tv-i-onli",
+     "url": "https://www.telegraph.co.uk/news/2026/12/14/royal-navy-aircraft-carrier-houthi-drone-fighter-jets-f35/",
      "news": [
       {
-       "title": "Korona Kielce - Jagiellonia Białystok: transmisja na żywo. Gdzie oglądać w TV i online? (13.12.2026)",
-       "url": "https://sportowefakty.wp.pl/bukmacherzy/1289080/korona-kielce-jagiellonia-bialystok-transmisja-na-zywo-gdzie-ogladac-w-tv-i-onli",
-       "source": "SportoweFakty"
+       "title": "Our aircraft carrier couldn’t use its fighters against a Houthi drone. Here’s why",
+       "url": "https://www.telegraph.co.uk/news/2026/12/14/royal-navy-aircraft-carrier-houthi-drone-fighter-jets-f35/",
+       "source": "The Telegraph"
       },
       {
-       "title": "Od rana trwały prace na Exbud Arenie, żeby po opadach śniegu przygotować murawę na mecz Korona Kielce - Jagiellonia Białystok w Ekstraklasie",
-       "url": "https://sportowy24.pl/od-rana-trwaly-prace-na-exbud-arenie-zeby-po-opadach-sniegu-przygotowac-murawe-na-mecz-korona-kielce-jagiellonia-bialystok-w-ekstraklasie/ar/c2p2-29608683",
-       "source": "Sportowy24"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "rangers game",
-     "traffic": "200+",
-     "url": "https://www.bbc.co.uk/sport/football/articles/ckz7457pqxw8o",
-     "news": [
-      {
-       "title": "Hibs & Rangers investigated over pyro incidents at Scottish Premiership games",
-       "url": "https://www.bbc.co.uk/sport/football/articles/ckz7457pqxw8o",
+       "title": "RAF Shot Down Drone Near UK’s Biggest Warship",
+       "url": "https://www.bbc.co.uk/iplayer/episode/l00596m2/raf-shot-down-drone-near-uks-biggest-warship",
        "source": "BBC"
-      },
-      {
-       "title": "SPFL Disciplinary Statement",
-       "url": "https://spfl.co.uk/news/spfl-disciplinary-statement",
-       "source": "SPFL"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "mark gatiss",
+     "title": "george russell",
      "traffic": "200+",
-     "url": "https://inews.co.uk/culture/television/mark-gatiss-lavender-marriages-still-common-hollywood-4952062",
+     "url": "https://racingnews365.com/george-russell-urged-to-find-another-f1-home-as-new-position-established",
      "news": [
       {
-       "title": "Mark Gatiss: ‘Lavender marriages are still common in Hollywood’",
-       "url": "https://inews.co.uk/culture/television/mark-gatiss-lavender-marriages-still-common-hollywood-4952062",
-       "source": "The i Paper"
+       "title": "George Russell urged to find another F1 home as 'new position' established",
+       "url": "https://racingnews365.com/george-russell-urged-to-find-another-f1-home-as-new-position-established",
+       "source": "RacingNews365"
       },
       {
-       "title": "Mark Gatiss says lavender marriages still happen in Hollywood",
-       "url": "https://www.attitude.co.uk/culture/mark-gatiss-says-lavender-marriages-still-happen-hollywood-541749/",
-       "source": "attitude.co.uk"
+       "title": "The painful lessons for Russell at the \"bottom of the cycle\"",
+       "url": "https://www.autosport.com/f1/news/the-painful-lessons-for-russell-at-the-bottom-of-the-cycle/10882259/",
+       "source": "Autosport"
       }
      ],
      "geo": "Reino Unido"
-    },
-    {
-     "title": "cártel de sinaloa",
-     "traffic": "100+",
-     "url": "https://www.infobae.com/mexico/2026/12/11/vinculan-a-el-chapo-felix-de-los-mayos-entre-sus-complices-habia-un-menor-de-edad/",
-     "news": [
-      {
-       "title": "Vinculan a “El Chapo Félix” de Los Mayos, entre sus cómplices había un menor de edad",
-       "url": "https://www.infobae.com/mexico/2026/12/11/vinculan-a-el-chapo-felix-de-los-mayos-entre-sus-complices-habia-un-menor-de-edad/",
-       "source": "Infobae"
-      },
-      {
-       "title": "Vinculan a proceso a “El Chapo Félix”, presunto jefe de sicarios de La Mayiza",
-       "url": "https://entornoinformativo.com.mx/vinculan-a-proceso-a-el-chapo-felix-presunto-jefe-de-sicarios-de-la-mayiza/",
-       "source": "Entorno Informativo"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "powerball winner",
-     "traffic": "100+",
-     "url": "https://www.democratandchronicle.com/story/news/2026/12/12/powerball-winning-numbers-saturday-dec-12-2026/93205538007/",
-     "news": [
-      {
-       "title": "Powerball winning numbers for Saturday, Dec. 12, 2026",
-       "url": "https://www.democratandchronicle.com/story/news/2026/12/12/powerball-winning-numbers-saturday-dec-12-2026/93205538007/",
-       "source": "Democrat and Chronicle"
-      },
-      {
-       "title": "Lucky Powerball winner scores $128M jackpot. Where the ticket was sold",
-       "url": "https://www.yahoo.com/news/us/articles/lucky-powerball-winner-scores-128m-163505122.html",
-       "source": "Yahoo"
-      }
-     ],
-     "geo": "EE.UU."
     }
    ]
   },
