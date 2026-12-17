@@ -1,178 +1,178 @@
 {
- "updatedAt": "2026-12-16T10:59:45+00:00",
+ "updatedAt": "2026-12-17T10:54:58+00:00",
  "sources": {
   "google_cl": {
    "label": "Google Trends · Chile",
    "url": "https://trends.google.com/trending?geo=CL",
-   "fetchedAt": "2026-12-16T10:59:43+00:00",
+   "fetchedAt": "2026-12-17T10:54:57+00:00",
    "items": [
     {
-     "title": "abogado",
-     "traffic": "100+",
-     "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2026/12/16/indagan-a-carabineros-por-arrestar-ilegalmente-a-abogado-en-comisaria-de-puerto-montt.shtml",
-     "news": [
-      {
-       "title": "Indagan a carabineros que habrían arrestado ilegalmente a abogado en comisaría de Puerto Montt",
-       "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2026/12/16/indagan-a-carabineros-por-arrestar-ilegalmente-a-abogado-en-comisaria-de-puerto-montt.shtml",
-       "source": "BioBioChile"
-      },
-      {
-       "title": "Corte de Puerto Montt declaró ilegal detención de abogado por falta de respeto a la autoridad",
-       "url": "https://www.soychile.cl/puerto-montt/sociedad/2026/12/15/976238/corte-declaro-ilegal-detencion-abogado.html",
-       "source": "SoyChile.cl"
-      }
-     ]
-    },
-    {
-     "title": "tiempo en puerto montt",
+     "title": "weather",
      "traffic": "200+",
-     "url": "https://www.elrepuertero.cl/noticia/sociedad/pronostico-puerto-montt-este-miercoles-16-de-diciembre-posibles-lluvias-debiles-des",
+     "url": "https://www.yahoo.com/news/weather-news/articles/first-alert-weather-frosty-early-094845814.html",
      "news": [
       {
-       "title": "Pronóstico | Puerto Montt este miércoles 16 de diciembre: posibles lluvias débiles después de una mañana cubierta",
-       "url": "https://www.elrepuertero.cl/noticia/sociedad/pronostico-puerto-montt-este-miercoles-16-de-diciembre-posibles-lluvias-debiles-des",
-       "source": "El Repuertero"
+       "title": "First Alert Weather: Frosty early, increasing clouds and cool",
+       "url": "https://www.yahoo.com/news/weather-news/articles/first-alert-weather-frosty-early-094845814.html",
+       "source": "Yahoo"
       },
       {
-       "title": "Pronóstico | Puerto Montt este martes 15 de diciembre: las nubes ganarán espacio al avanzar la tarde",
-       "url": "https://www.elrepuertero.cl/noticia/sociedad/pronostico-puerto-montt-este-martes-15-de-diciembre-las-nubes-ganaran-espacio-al-av",
+       "title": "Hard freeze coming for inland areas tonight",
+       "url": "https://www.witn.com/2026/12/17/hard-freeze-coming-inland-areas-tonight/",
+       "source": "WITN"
+      }
+     ]
+    },
+    {
+     "title": "tiempo puerto montt",
+     "traffic": "100+",
+     "url": "https://www.vlnradio.cl/noticias/nacional/region-de-los-lagos/2026/12/15/puerto-montt-hoy-pronostico-del-miercoles-16-de-diciembre/",
+     "news": [
+      {
+       "title": "Puerto Montt hoy: pronóstico del miércoles 16 de diciembre",
+       "url": "https://www.vlnradio.cl/noticias/nacional/region-de-los-lagos/2026/12/15/puerto-montt-hoy-pronostico-del-miercoles-16-de-diciembre/",
+       "source": "VLN Radio"
+      },
+      {
+       "title": "Pronóstico | Puerto Montt este jueves 17 de diciembre: posibles tormentas desde la mañana y en varios registros de la tarde",
+       "url": "https://www.elrepuertero.cl/noticia/sociedad/pronostico-puerto-montt-este-jueves-17-de-diciembre-posibles-tormentas-desde-la-man",
        "source": "El Repuertero"
       }
      ]
     },
     {
-     "title": "sector público",
+     "title": "josé antonio neme",
+     "traffic": "100+",
+     "url": "https://www.24horas.cl/tendencias/espectaculos/jose-antonio-neme-logro-acuerdo-reparatorio-con-motociclista-que-atropello",
+     "news": [
+      {
+       "title": "José Antonio Neme logró acuerdo reparatorio con motociclista que atropelló",
+       "url": "https://www.24horas.cl/tendencias/espectaculos/jose-antonio-neme-logro-acuerdo-reparatorio-con-motociclista-que-atropello",
+       "source": "24horas"
+      },
+      {
+       "title": "\"¡Estamos de vuelta!\": El enérgico saludo que marcó el regreso de José Antonio Neme a Mucho Gusto",
+       "url": "https://www.mega.cl/programas/mucho-gusto/mejores-momentos/223754-jose-antonio-neme-regreso-mucho-gusto-vacaciones.html",
+       "source": "Mega.cl"
+      }
+     ]
+    },
+    {
+     "title": "tiempo en santiago",
      "traffic": "2000+",
-     "url": "https://www.emol.com/noticias/Nacional/2026/12/15/1220030/molestia-moneda-rebelion-congreso-empleo.html",
+     "url": "https://www.latercera.com/tendencias/noticia/vuelven-los-chubascos-a-que-hora-llueve-hoy-en-la-region-metropolitana-y-en-que-sectores/",
      "news": [
       {
-       "title": "La molestia de La Moneda con la rebelión del Congreso por empleo y el peligro de nuevos descuelgues oficialistas",
-       "url": "https://www.emol.com/noticias/Nacional/2026/12/15/1220030/molestia-moneda-rebelion-congreso-empleo.html",
-       "source": "Emol"
+       "title": "Vuelven los chubascos: a qué hora llueve hoy en la Región Metropolitana y en qué sectores",
+       "url": "https://www.latercera.com/tendencias/noticia/vuelven-los-chubascos-a-que-hora-llueve-hoy-en-la-region-metropolitana-y-en-que-sectores/",
+       "source": "La Tercera"
       },
       {
-       "title": "Comisión de Hacienda del Senado discute IFE para cesantes: ministro Quiroz llama a rechazar la medida",
-       "url": "https://radio.uchile.cl/2026/12/15/comision-de-hacienda-del-senado-discute-ife-para-cesantes-ministro-quiroz-llama-a-rechazar-la-medida/",
-       "source": "Universidad de Chile"
+       "title": "Más del 90 % de probabilidad de lluvia en sectores de la RM: estas son las comunas más favorecidas este jueves 17",
+       "url": "https://www.meteored.cl/noticias/prediccion/mas-del-90-de-probabilidad-de-lluvia-en-sectores-de-la-rm-estas-son-las-comunas-mas-favorecidas-este-jueves.html",
+       "source": "Meteored Chile"
       }
      ]
     },
     {
-     "title": "radio bio bio",
-     "traffic": "200+",
-     "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/16/habla-militar-indultado-por-delcy-rodriguez-asesinato-de-ronald-ojeda-fue-ordenado-desde-venezuela.shtml",
+     "title": "clima",
+     "traffic": "20000+",
+     "url": "https://www.diariopanorama.com/noticia/576536/tiempo-santiago-estero-para-este-jueves-calor-35-c-posibles-tormentas-aisladas",
      "news": [
       {
-       "title": "Habla militar indultado por Delcy Rodríguez: \"Asesinato de Ronald Ojeda fue ordenado desde Venezuela\"",
-       "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/16/habla-militar-indultado-por-delcy-rodriguez-asesinato-de-ronald-ojeda-fue-ordenado-desde-venezuela.shtml",
-       "source": "BioBioChile"
+       "title": "El tiempo en Santiago del Estero para este jueves: calor de 35 °C y posibles tormentas aisladas",
+       "url": "https://www.diariopanorama.com/noticia/576536/tiempo-santiago-estero-para-este-jueves-calor-35-c-posibles-tormentas-aisladas",
+       "source": "Diario Panorama"
       },
       {
-       "title": "“Chile no se equivoca”: Militar liberado en Venezuela afirma que asesinato de Ronald Ojeda fue ordenado desde ese país",
-       "url": "https://www.cnnchile.com/pais/caso-ronald-ojeda-anyelo-heredia-militar-venezolano-indultado-investigacion-chile/",
-       "source": "CNN Chile"
+       "title": "Clima en ciudad de Santiago del Estero hoy: cuál es el pronóstico del tiempo para el 17 de diciembre de 2026",
+       "url": "https://www.lanacion.com.ar/clima/santiago-del-estero/clima-en-ciudad-de-santiago-del-estero-hoy-cual-es-el-pronostico-del-tiempo-para-el-17-de-diciembre-nid16122026/",
+       "source": "La Nación"
       }
      ]
     },
     {
-     "title": "presupuesto",
-     "traffic": "200+",
-     "url": "https://www.emol.com/noticias/Nacional/2026/12/15/1220089/tc-admite-requerimiento.html",
-     "news": [
-      {
-       "title": "TC declara admisible impugnación de Kast a 25 glosas del Presupuesto 2027",
-       "url": "https://www.emol.com/noticias/Nacional/2026/12/15/1220089/tc-admite-requerimiento.html",
-       "source": "Emol"
-      },
-      {
-       "title": "Tribunal Constitucional admite a trámite requerimiento presidencial por 25 glosas del Presupuesto 2027",
-       "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/15/tribunal-constitucional-admite-a-tramite-requerimiento-presidencial-por-25-glosas-del-presupuesto-2027.shtml",
-       "source": "BioBioChile"
-      }
-     ]
-    },
-    {
-     "title": "pensión",
-     "traffic": "200+",
-     "url": "https://elpais.com/economia/2026-12-15/las-pensiones-subiran-un-35-en-2027-tras-confirmar-el-ine-una-inflacion-del-4-en-noviembre.html",
-     "news": [
-      {
-       "title": "Las pensiones subirán un 3,5% en 2027 tras confirmar el INE una inflación del 4% en noviembre",
-       "url": "https://elpais.com/economia/2026-12-15/las-pensiones-subiran-un-35-en-2027-tras-confirmar-el-ine-una-inflacion-del-4-en-noviembre.html",
-       "source": "EL PAÍS"
-      },
-      {
-       "title": "La ladrona de salarios y pensiones",
-       "url": "https://www.larazon.es/economia/la-ladrona-de-salarios-y-pensiones_202612166b224a98144bf17854db4a41.html",
-       "source": "La Razón"
-      }
-     ]
-    },
-    {
-     "title": "platos preparados jumbo",
-     "traffic": "500+",
-     "url": "https://www.df.cl/empresas/retail/manfred-paulmann-lidera-lanzamiento-de-inedito-servicio-de-platos",
-     "news": [
-      {
-       "title": "Manfred Paulmann lidera lanzamiento de inédito servicio de platos preparados de Jumbo en Latinoamérica: “Estamos muy adelantados con esto”",
-       "url": "https://www.df.cl/empresas/retail/manfred-paulmann-lidera-lanzamiento-de-inedito-servicio-de-platos",
-       "source": "Diario Financiero"
-      },
-      {
-       "title": "Una fábrica artesanal de café, comida a domicilio y catering para eventos: los tres nuevos modelos de negocios que Cencosud suma a Jumbo",
-       "url": "https://www.theclinic.cl/2026/12/15/una-fabrica-artesanal-de-cafe-comida-a-domicilio-y-catering-para-eventos-los-tres-nuevos-modelos-de-negocios-que-cencosud-suma-a-jumbo/",
-       "source": "The Clinic"
-      }
-     ]
-    },
-    {
-     "title": "avengers secret wars",
+     "title": "tiempo en rancagua",
      "traffic": "100+",
-     "url": "https://comicbook.com/movies/news/secret-wars-directors-reveal-if-doomsday-response-will-change-the-next-mcu-movie-exclusive/",
+     "url": "https://www.vlnradio.cl/noticias/nacional/region-de-ohiggins/2026/12/16/el-tiempo-en-rancagua-este-jueves-17-de-diciembre-de-2026/",
      "news": [
       {
-       "title": "Secret Wars Directors Reveal If Doomsday Response Will Change the Next MCU Movie [EXCLUSIVE]",
-       "url": "https://comicbook.com/movies/news/secret-wars-directors-reveal-if-doomsday-response-will-change-the-next-mcu-movie-exclusive/",
-       "source": "ComicBook.com"
+       "title": "El tiempo en Rancagua este jueves 17 de diciembre de 2026",
+       "url": "https://www.vlnradio.cl/noticias/nacional/region-de-ohiggins/2026/12/16/el-tiempo-en-rancagua-este-jueves-17-de-diciembre-de-2026/",
+       "source": "VLN Radio"
       },
       {
-       "title": "Avengers: Secret Wars Officially Reveals When it Will Begin Filming",
-       "url": "https://www.polygon.com/avengers-secret-wars-officially-reveals-when-it-will-begin-filming/",
-       "source": "Polygon.com"
+       "title": "Pronóstico | Rancagua y San Fernando este jueves 17 de diciembre: la lluvia débil podría aparecer por la tarde",
+       "url": "https://www.elrancahuaso.cl/noticia/sociedad/pronostico-rancagua-y-san-fernando-este-jueves-17-de-diciembre-la-lluvia-debil-podr",
+       "source": "El Rancahuaso"
       }
      ]
     },
     {
-     "title": "cuantas escenas post creditos tiene avengers doomsday",
+     "title": "vozinha",
+     "traffic": "100+",
+     "url": "https://www.biobiochile.cl/noticias/deportes/futbol/colo-colo/2026/12/16/colo-colo-confirma-renovacion-de-vozinha.shtml",
+     "news": [
+      {
+       "title": "Vozinha no se mueve de Colo Colo: arquero caboverdiano selló su renovación con los albos",
+       "url": "https://www.biobiochile.cl/noticias/deportes/futbol/colo-colo/2026/12/16/colo-colo-confirma-renovacion-de-vozinha.shtml",
+       "source": "BioBioChile"
+      },
+      {
+       "title": "Representante de Vozinha aclara su futuro en Chile: “Hablamos con Aníbal Mosa, se queda un año más en Colo Colo”",
+       "url": "https://www.latercera.com/el-deportivo/noticia/representante-de-vozinha-aclara-su-futuro-en-chile-hablamos-con-anibal-mosa-se-queda-un-ano-mas-en-colo-colo/",
+       "source": "La Tercera"
+      }
+     ]
+    },
+    {
+     "title": "seguro de cesantia",
+     "traffic": "100+",
+     "url": "https://www.24horas.cl/te-sirve/seguro-cesantia-dinero-beneficio-",
+     "news": [
+      {
+       "title": "Sin postular y directo a tu cuenta: Seguro de Cesantía suma dos giros adicionales",
+       "url": "https://www.24horas.cl/te-sirve/seguro-cesantia-dinero-beneficio-",
+       "source": "24horas"
+      },
+      {
+       "title": "¿Estás sin trabajo? Estos son los beneficios económicos para cesantes disponibles en diciembre",
+       "url": "https://www.elmostrador.cl/datos-utiles/2026/12/16/estas-sin-trabajo-estos-son-los-beneficios-economicos-para-cesantes-disponibles-en-diciembre/",
+       "source": "El Mostrador"
+      }
+     ]
+    },
+    {
+     "title": "tiempo los angeles",
      "traffic": "200+",
-     "url": "https://www.chicmagazine.com.mx/personajes/avengers-doomsday-cuantas-escenas-post-creditos-tiene-la-pelicula",
+     "url": "https://www.diarioconcepcion.cl/ciudad/2026/12/14/pronostico-tiempo-concepcion-calor-chubascos-dmc.html",
      "news": [
       {
-       "title": "\"Avengers: Doomsday\": ¿Cuántas escenas post-créditos tiene la película?",
-       "url": "https://www.chicmagazine.com.mx/personajes/avengers-doomsday-cuantas-escenas-post-creditos-tiene-la-pelicula",
-       "source": "Chic Magazine"
+       "title": "Pronóstico del tiempo en Concepción: calor y chubascos",
+       "url": "https://www.diarioconcepcion.cl/ciudad/2026/12/14/pronostico-tiempo-concepcion-calor-chubascos-dmc.html",
+       "source": "Diario Concepción"
       },
       {
-       "title": "Avengers: Doomsday: Disney confirma que las escenas postcréditos solo estarán en salas Infinity Vision",
-       "url": "https://www.tvazteca.com/azteca7/peliculas/no-todos-podran-ver-las-escenas-postcreditos-de-avengers-doomsday-confirman-limitacion-que-dejo-en-shock-a-los-fans-del-mcu/",
-       "source": "TV Azteca"
+       "title": "Pronóstico | Concepción y Los Ángeles este jueves 17 de diciembre: posibles lluvias débiles y una tarde con ráfagas",
+       "url": "https://www.elconcecuente.cl/noticia/sociedad/pronostico-concepcion-y-los-angeles-este-jueves-17-de-diciembre-posibles-lluvias-de",
+       "source": "El ConceCuente"
       }
      ]
     },
     {
-     "title": "trail blazers - nuggets",
-     "traffic": "500+",
-     "url": "https://www.eurohoops.net/en/nba-news/2050647/nikola-jokic-ja-morant-fight-denver-nuggets-at-portland-trail-blazers-nba/",
+     "title": "afc",
+     "traffic": "200+",
+     "url": "https://www.espn.com/nfl/story/_/id/50790629/nfl-playoff-picture-2026-clinching-scenarios-week-15",
      "news": [
       {
-       "title": "Nikola Jokic and Ja Morant clash in heated bench scuffle",
-       "url": "https://www.eurohoops.net/en/nba-news/2050647/nikola-jokic-ja-morant-fight-denver-nuggets-at-portland-trail-blazers-nba/",
-       "source": "Eurohoops"
+       "title": "NFL Week 15 playoff picture: Clinching scenarios for postseason spots, divisions",
+       "url": "https://www.espn.com/nfl/story/_/id/50790629/nfl-playoff-picture-2026-clinching-scenarios-week-15",
+       "source": "ESPN"
       },
       {
-       "title": "NBA: Denver Nuggets at Portland Trail Blazers",
-       "url": "https://www.reutersconnect.com/item/nba-denver-nuggets-at-portland-trail-blazers/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX01UMVVTQVRPREFZMzA2MDA2NDU",
-       "source": "Reuters Connect"
+       "title": "NFL Playoff Picture 2026: Updated AFC and NFC standings, bracket, tiebreakers for Week 15",
+       "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-playoff-picture-2026-updated-afc-and-nfc-standings-bracket-tiebreakers-for-week-15",
+       "source": "NBC Sports"
       }
      ]
     }
@@ -181,727 +181,727 @@
   "google_world": {
    "label": "Google Trends · EE.UU., México, España, Brasil, Argentina, Reino Unido",
    "url": "https://trends.google.com/trending",
-   "fetchedAt": "2026-12-16T10:59:45+00:00",
+   "fetchedAt": "2026-12-17T10:54:58+00:00",
    "items": [
     {
-     "title": "housing market",
-     "traffic": "10000+",
-     "url": "https://www.cnn.com/2026/12/14/economy/housing-market-2027",
+     "title": "clima",
+     "traffic": "100000+",
+     "url": "https://www.lanacion.com.ar/clima/mendoza/clima-en-mendoza-observatorio-hoy-cual-es-el-pronostico-del-tiempo-para-el-17-de-diciembre-de-2026-nid16122026/",
      "news": [
       {
-       "title": "‘2027 is going to be worse than 2026’: America’s housing market shows few signs of relief",
-       "url": "https://www.cnn.com/2026/12/14/economy/housing-market-2027",
-       "source": "CNN"
+       "title": "Clima en Mendoza Observatorio hoy: cuál es el pronóstico del tiempo para el 17 de diciembre de 2026",
+       "url": "https://www.lanacion.com.ar/clima/mendoza/clima-en-mendoza-observatorio-hoy-cual-es-el-pronostico-del-tiempo-para-el-17-de-diciembre-de-2026-nid16122026/",
+       "source": "La Nación"
       },
       {
-       "title": "As Home Sales Drop, Agents Can Help Sellers Reset Expectations",
-       "url": "https://www.nar.realtor/news/real-estate-news/economy/as-home-sales-drop-agents-can-help-sellers-reset-expectations",
-       "source": "National Association of REALTORS®"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "school closings",
-     "traffic": "5000+",
-     "url": "https://www.clickondetroit.com/weather/2026/12/15/metro-detroit-school-closings-check-the-list-for-tuesday-dec-15-2026/",
-     "news": [
-      {
-       "title": "Metro Detroit school closings: Check the list for Tuesday, Dec. 15, 2026",
-       "url": "https://www.clickondetroit.com/weather/2026/12/15/metro-detroit-school-closings-check-the-list-for-tuesday-dec-15-2026/",
-       "source": "ClickOnDetroit | WDIV Local 4"
-      },
-      {
-       "title": "Michigan Snow Totals: What cities got the most after winter storm?",
-       "url": "https://www.fox2detroit.com/news/michigan-snow-totals-what-cities-got-most-after-winter-storm",
-       "source": "FOX 2 Detroit"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "ub football",
-     "traffic": "5000+",
-     "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401920802/auburn-mtsu",
-     "news": [
-      {
-       "title": "Auburn 87-64 Middle Tennessee (Dec 15, 2026) Final Score",
-       "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401920802/auburn-mtsu",
-       "source": "ESPN"
-      },
-      {
-       "title": "Kirk Ferentz opens up about significance of Iowa's CFP appearance",
-       "url": "https://www.espn.com/video/clip/_/id/50790901/kirk-ferentz-opens-significance-iowa-cfp-appearance",
-       "source": "ESPN"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "cuantas escenas post creditos tiene avengers doomsday",
-     "traffic": "5000+",
-     "url": "https://www.elfinanciero.com.mx/entretenimiento/2026/12/15/avengers-doomsday-escenas-postcreditos-en-formato-infinity-vision/",
-     "news": [
-      {
-       "title": "Escena postcréditos de ‘Avengers: Doomsday’: Es exclusiva de Infinity Vision y esto revela del futuro",
-       "url": "https://www.elfinanciero.com.mx/entretenimiento/2026/12/15/avengers-doomsday-escenas-postcreditos-en-formato-infinity-vision/",
-       "source": "El Financiero"
-      },
-      {
-       "title": "Estas son las vidas robadas que habrían desatado la furia de Doctor Doom y el fin del multiverso en 'Avengers: Doomsday'",
-       "url": "https://www.sensacine.com.mx/noticias/noticia-1000236960/",
-       "source": "SensaCine México"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "jorge buxade vox",
-     "traffic": "5000+",
-     "url": "https://elpais.com/espana/2026-12-16/la-fiscalia-europea-pide-a-la-eurocamara-que-levante-la-inmunidad-de-buxade.html",
-     "news": [
-      {
-       "title": "La Fiscalía Europea pide a la Eurocámara que levante la inmunidad de Buxadé",
-       "url": "https://elpais.com/espana/2026-12-16/la-fiscalia-europea-pide-a-la-eurocamara-que-levante-la-inmunidad-de-buxade.html",
-       "source": "EL PAÍS"
-      },
-      {
-       "title": "La Fiscalía Europea contra el Fraude pide levantar la inmunidad de Jorge Buxadé (Vox)",
-       "url": "https://www.lavanguardia.com/politica/20261216/11709798/fiscalia-europea-fraude-pide-levantar-inmunidad-jorge-buxade-vox.html",
-       "source": "La Vanguardia"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "wa",
-     "traffic": "2000+",
-     "url": "https://www.washingtonpost.com/politics/2026/12/15/justice-dept-asks-appeals-court-allow-trumps-arch-citing-risks-harm-death/",
-     "news": [
-      {
-       "title": "DOJ lawyers claim people may die unless Trump can build his arch",
-       "url": "https://www.washingtonpost.com/politics/2026/12/15/justice-dept-asks-appeals-court-allow-trumps-arch-citing-risks-harm-death/",
-       "source": "The Washington Post"
-      },
-      {
-       "title": "Justice Department appeals decision to halt arch's construction",
-       "url": "https://www.npr.org/2026/12/16/nx-s1-6079993/justice-department-appeals-decision-to-halt-archs-construction",
-       "source": "NPR"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "lluvia",
-     "traffic": "2000+",
-     "url": "https://www.infobae.com/america/agencias/2026/12/16/la-lluvia-el-viento-el-frio-las-nieblas-y-las-olas-ponen-en-aviso-a-nueve-ccaa/",
-     "news": [
-      {
-       "title": "La lluvia, el viento, el frío, las nieblas y las olas ponen en aviso a nueve CCAA",
-       "url": "https://www.infobae.com/america/agencias/2026/12/16/la-lluvia-el-viento-el-frio-las-nieblas-y-las-olas-ponen-en-aviso-a-nueve-ccaa/",
-       "source": "Infobae"
-      },
-      {
-       "title": "Cambio de tiempo: un carrusel de frentes dejará lluvias en amplias zonas y nieve a las montañas",
-       "url": "https://elpais.com/el-tiempo/2026-12-16/cambio-de-tiempo-un-carrusel-de-frentes-dejara-lluvias-en-amplias-zonas-y-nieve-a-las-montanas.html",
-       "source": "EL PAÍS"
+       "title": "Clima hoy en Mendoza, el pronóstico del tiempo para este 17 diciembre 2026",
+       "url": "https://www.infocampo.com.ar/clima-hoy-en-mendoza-el-pronostico-del-tiempo-para-este-17-diciembre-2026/",
+       "source": "Infocampo"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "kick",
-     "traffic": "1000+",
-     "url": "https://www.khaosodenglish.com/news/crimecourtscalamity/2026/12/15/immigration-police-investigate-viral-video-of-streamer-throwing-bottle-at-woman/",
+     "title": "joel embiid mavericks 76ers trade",
+     "traffic": "5000+",
+     "url": "https://www.espn.com/nba/story/_/id/50801114/nick-nurse-says-76ers-looking-trade-joel-embiid",
      "news": [
       {
-       "title": "Immigration police investigate viral video of streamer throwing bottle at woman",
-       "url": "https://www.khaosodenglish.com/news/crimecourtscalamity/2026/12/15/immigration-police-investigate-viral-video-of-streamer-throwing-bottle-at-woman/",
-       "source": "Khaosod English"
+       "title": "Agent touts Joel Embiid's impact for 76ers, says it'll continue as rumors swirl",
+       "url": "https://www.espn.com/nba/story/_/id/50801114/nick-nurse-says-76ers-looking-trade-joel-embiid",
+       "source": "ESPN"
       },
       {
-       "title": "Was BigBoy's viral whiskey bottle incident staged? Russian streamer breaks silence amid reported Kick ban",
-       "url": "https://timesofindia.indiatimes.com/world/us-streamers/was-bigboys-viral-whiskey-bottle-incident-staged-russian-streamer-breaks-silence-amid-reported-kick-ban/articleshow/136754047.cms",
-       "source": "The Times of India"
+       "title": "Sixers’ coach Nick Nurse addresses Joel Embiid trade rumors: ‘We can’t react to it’ - The Athletic",
+       "url": "https://www.nytimes.com/athletic/7868473/2026/12/16/nick-nurse-joel-embiid-trade-rumors-sixers/",
+       "source": "The New York Times"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "real ávila real madrid",
+     "traffic": "5000+",
+     "url": "https://www.marca.com/futbol/real-madrid/2026/12/17/siempre-hemos-pedido-ayuda-real-madrid-correspondido-club-senor.html",
+     "news": [
+      {
+       "title": "\"Siempre que hemos pedido ayuda al Real Madrid, nos ha correspondido como el club señor que es\"",
+       "url": "https://www.marca.com/futbol/real-madrid/2026/12/17/siempre-hemos-pedido-ayuda-real-madrid-correspondido-club-senor.html",
+       "source": "MARCA"
+      },
+      {
+       "title": "Un monitor de gimnasio, el sueño de varios africanos, duchas a 600 metros y la realidad del Real Ávila: \"Nuestras butacas eran del Madrid\"",
+       "url": "https://www.elmundo.es/deportes/futbol/2026/12/16/6b22cd1be9cf4a2d508b45ac.html",
+       "source": "El Mundo"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "nba scores",
+     "traffic": "2000+",
+     "url": "https://www.nba.com/watch/video/nba-nightly-recap-december-16-2026?plsrc=nba&collection=2026-27-game-recaps",
+     "news": [
+      {
+       "title": "NBA Nightly Recap | December 16, 2026",
+       "url": "https://www.nba.com/watch/video/nba-nightly-recap-december-16-2026?plsrc=nba&collection=2026-27-game-recaps",
+       "source": "NBA.com"
+      },
+      {
+       "title": "Player of the Night - Luka Dončić- December 16",
+       "url": "https://www.nba.com/watch/video/player-of-the-night-luka-doncic-december-16?plsrc=nba&collection=luka-doncic",
+       "source": "NBA.com"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "ny islanders",
+     "traffic": "2000+",
+     "url": "https://www.nhl.com/news/new-york-islanders-colorado-avalanche-game-recap-december-16-2026",
+     "news": [
+      {
+       "title": "Roy scores first NHL hat trick, Avalanche hold off Islanders",
+       "url": "https://www.nhl.com/news/new-york-islanders-colorado-avalanche-game-recap-december-16-2026",
+       "source": "NHL.com"
+      },
+      {
+       "title": "An NHL goalie ejection? Islanders’ Semyon Varlamov tossed for slashing Nazem Kadri",
+       "url": "https://www.nytimes.com/athletic/7869524/2026/12/17/semyon-varlamov-ejection-nazem-kadri-islanders-goalie/",
+       "source": "The New York Times"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "energia elétrica",
+     "traffic": "2000+",
+     "url": "https://www1.folha.uol.com.br/mercado/2026/12/aneel-aprova-reducao-de-277-em-tarifa-provisoria-de-itaipu.shtml",
+     "news": [
+      {
+       "title": "Aneel aprova redução de 27,7% em tarifa provisória de Itaipu, que impacta conta de luz no Brasil",
+       "url": "https://www1.folha.uol.com.br/mercado/2026/12/aneel-aprova-reducao-de-277-em-tarifa-provisoria-de-itaipu.shtml",
+       "source": "Folha de S.Paulo"
+      },
+      {
+       "title": "Brasil quer tarifa menor em Itaipu em acordo com Paraguai",
+       "url": "https://valor.globo.com/brasil/noticia/2026/12/17/brasil-quer-tarifa-menor-em-itaipu-em-acordo-com-paraguai.ghtml",
+       "source": "Valor Econômico"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "circuito mundial masculino de surfe",
+     "traffic": "2000+",
+     "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/16/wsl-tera-duas-etapas-da-elite-no-brasil-pela-primeira-vez-veja-o-calendario-completo-de-2027.ghtml",
+     "news": [
+      {
+       "title": "WSL terá duas etapas da elite no Brasil pela primeira vez; veja o calendário completo de 2027",
+       "url": "https://ge.globo.com/surfe/wsl/noticia/2026/12/16/wsl-tera-duas-etapas-da-elite-no-brasil-pela-primeira-vez-veja-o-calendario-completo-de-2027.ghtml",
+       "source": "ge"
+      },
+      {
+       "title": "Com 'casa de Medina' como novidade, Brasil terá duas etapas da elite do surfe mundial",
+       "url": "https://www.espn.com.br/surfe/artigo/_/id/17648905/brasil-tera-duas-etapas-elite-surfe-mundial-casa-de-medina-como-novidade",
+       "source": "ESPN Brasil"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "ukraine",
+     "traffic": "2000+",
+     "url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o",
+     "news": [
+      {
+       "title": "Trump remark that Ukraine doesn't want peace deal 'nonsense', Zelensky says",
+       "url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o",
+       "source": "BBC"
+      },
+      {
+       "title": "EXCLUSIVE: Zelenskiy says he would step down if it meant Russia would end the war",
+       "url": "https://www.reuters.com/world/europe/zelenskiy-says-he-is-ready-step-aside-if-russia-stops-war-2026-12-15/",
+       "source": "Reuters"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "thursday night football this week",
+     "traffic": "1000+",
+     "url": "https://www.chargers.com/news/49ers-game-preview-week-15",
+     "news": [
+      {
+       "title": "5 Final Thoughts Ahead of Chargers-49ers in Week 15",
+       "url": "https://www.chargers.com/news/49ers-game-preview-week-15",
+       "source": "Los Angeles Chargers"
+      },
+      {
+       "title": "Golden Nuggets: GAME DAY",
+       "url": "https://sports.yahoo.com/nfl/articles/golden-nuggets-game-day-095300532.html",
+       "source": "Yahoo Sports"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "grego rossello",
+     "traffic": "1000+",
+     "url": "https://www.infobae.com/teleshow/2026/12/17/quien-fue-eliminado-en-masterchef-celebrity-angustia-y-llanto-en-la-salida-de-uno-de-los-participantes-mas-queridos/",
+     "news": [
+      {
+       "title": "Quién fue eliminado en MasterChef Celebrity: angustia y llanto en la salida de uno de los participantes más queridos",
+       "url": "https://www.infobae.com/teleshow/2026/12/17/quien-fue-eliminado-en-masterchef-celebrity-angustia-y-llanto-en-la-salida-de-uno-de-los-participantes-mas-queridos/",
+       "source": "Infobae"
+      },
+      {
+       "title": "Así fueron las devoluciones y los puntajes de la gala de eliminación de Masterchef Celebrity",
+       "url": "https://www.mitelefe.com/masterchef-celebrity/mejores-momentos/asi-fueron-las-devoluciones-y-los-puntajes-de-la-gala-de-eliminacion-de-masterchef-celebrity",
+       "source": "Telefe"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "recesión",
+     "traffic": "1000+",
+     "url": "https://www.clarin.com/economia/trimestre-flojo-pidiendo-plan-platita-mensaje-luis-caputo-despues-confirmacion-recesion-tecnica_0_I3Ghe2X7i1.html",
+     "news": [
+      {
+       "title": "\"Un trimestre flojo y todos pidiendo Plan Platita\": el mensaje de Luis Caputo después de la confirmación de la recesión técnica",
+       "url": "https://www.clarin.com/economia/trimestre-flojo-pidiendo-plan-platita-mensaje-luis-caputo-despues-confirmacion-recesion-tecnica_0_I3Ghe2X7i1.html",
+       "source": "Clarin.com"
+      },
+      {
+       "title": "La reacción de Luis Caputo luego de que el Indec oficializara la recesión técnica de la economía: “Vinimos a gobernar bien”",
+       "url": "https://www.lanacion.com.ar/economia/la-reaccion-de-luis-caputo-luego-de-que-el-indec-oficializara-la-recesion-tecnica-del-primer-nid16122026/",
+       "source": "La Nación"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "cuba",
+     "traffic": "500+",
+     "url": "https://www.cbsnews.com/news/u-s-troops-guantanamo-bay-training-cuba/",
+     "news": [
+      {
+       "title": "U.S. planning to send hundreds of troops to Guantanamo Bay to conduct training, officials say",
+       "url": "https://www.cbsnews.com/news/u-s-troops-guantanamo-bay-training-cuba/",
+       "source": "CBS News"
+      },
+      {
+       "title": "U.S. Escalates Pressure on Cuban Leadership: Accept Exile or Risk Invasion",
+       "url": "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
+       "source": "The New York Times"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "school closings ky",
+     "traffic": "500+",
+     "url": "https://www.wlwt.com/article/greater-cincinnati-snow-showers-school-delay-list/74718348",
+     "news": [
+      {
+       "title": "CLOSINGS & DELAYS: Several districts delaying start due to early morning snow showers",
+       "url": "https://www.wlwt.com/article/greater-cincinnati-snow-showers-school-delay-list/74718348",
+       "source": "WLWT"
+      },
+      {
+       "title": "LIST: School Closings & Delays",
+       "url": "https://www.fox19.com/2026/12/16/list-school-closings-delays/",
+       "source": "FOX19 | Cincinnati"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "perijove covid sintomas",
+     "traffic": "500+",
+     "url": "https://www.reporteindigo.com/cienciaysalud/que-es-perijove-sintomas-variante-de-covid-19-en-mexico-20261215-0092.html",
+     "news": [
+      {
+       "title": "Confirmado | Estos son los síntomas de Perijove, la variante de COVID-19 PJ.2.1",
+       "url": "https://www.reporteindigo.com/cienciaysalud/que-es-perijove-sintomas-variante-de-covid-19-en-mexico-20261215-0092.html",
+       "source": "Reporte Indigo"
+      },
+      {
+       "title": "¡OMS MANTIENE BAJO VIGILANCIA NUEVA VARIANTE DE COVID-19 DETECTADA EN MÁS DE 21 PAÍSES!",
+       "url": "https://enblancoynegro.com.mx/2026/12/15/%F0%9F%A6%A0%F0%9F%8C%8E-oms-mantiene-bajo-vigilancia-nueva-variante-de-covid-19-detectada-en-mas-de-21-paises-%F0%9F%8C%8E%F0%9F%A6%A0-%F0%9F%91%87/",
+       "source": "En blanco y Negro | Noticias de Chihuahua"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "linha 15 prata",
-     "traffic": "1000+",
+     "title": "battleworld",
+     "traffic": "500+",
+     "url": "https://www.space.com/entertainment/space-movies-shows/avengers-doomsday-what-is-battleworld",
+     "news": [
+      {
+       "title": "'Avengers: Doomsday': What is Battleworld?",
+       "url": "https://www.space.com/entertainment/space-movies-shows/avengers-doomsday-what-is-battleworld",
+       "source": "Space"
+      },
+      {
+       "title": "What Is ‘Avengers: Secret Wars’ About? Marvel Comics Storyline & Battleworld Explained",
+       "url": "https://www.yahoo.com/entertainment/movies/articles/avengers-secret-wars-marvel-comics-231614048.html",
+       "source": "Yahoo"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "secret wars cuando sale",
+     "traffic": "500+",
+     "url": "https://www.elfinanciero.com.mx/entretenimiento/2026/12/16/el-ucm-despues-de-doomsday-que-sabemos-de-la-pelicula-avengers-secret-wars/",
+     "news": [
+      {
+       "title": "El UCM después de ‘Doomsday’: ¿Qué sabemos de la película ‘Avengers: Secret Wars’?",
+       "url": "https://www.elfinanciero.com.mx/entretenimiento/2026/12/16/el-ucm-despues-de-doomsday-que-sabemos-de-la-pelicula-avengers-secret-wars/",
+       "source": "El Financiero"
+      },
+      {
+       "title": "'Avengers: Secret Wars' asegura la exclusividad de salas IMAX frente a 'El señor de los anillos: La caza de Gollum' en diciembre de 2027",
+       "url": "https://latam.ign.com/avengers-secret-wars/115796/avengers-secret-wars-exclusividad-salas-imax-el-senor-de-los-anillos-la-caza-de-gollum-2027",
+       "source": "IGN Latinoamérica"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "longevidad",
+     "traffic": "500+",
+     "url": "https://www.apple.com/es/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/",
+     "news": [
+      {
+       "title": "Apple amplia la utilidad de Siri AI con las actualizaciones de software 27.3",
+       "url": "https://www.apple.com/es/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/",
+       "source": "Apple"
+      },
+      {
+       "title": "iOS 27.3 pone en modo oscuro cualquier web de Safari. Se activa en segundos",
+       "url": "https://www.applesfera.com/tutoriales/ios-27-3-pone-modo-oscuro-cualquier-web-safari-se-activa-segundos",
+       "source": "Applesfera"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "kevin de bruyne",
+     "traffic": "500+",
+     "url": "https://www.transfermarkt.com/transfer-news-live-chelsea-want-rayan-cherki-as-barcelona-eye-pio-esposito/view/news/445145",
+     "news": [
+      {
+       "title": "Transfer news LIVE: PSV improve De Bruyne bid, Juventus linked with shock Delap move",
+       "url": "https://www.transfermarkt.com/transfer-news-live-chelsea-want-rayan-cherki-as-barcelona-eye-pio-esposito/view/news/445145",
+       "source": "Transfermarkt"
+      },
+      {
+       "title": "Sneijder dreams aloud: 'That's good for PSV's image'",
+       "url": "https://www.goal.com/en/news/sneijder-dreams-aloud-that-s-good-for-psv-s-image/blt30da09c78c4f35e9",
+       "source": "Goal.com"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "endrick",
+     "traffic": "500+",
+     "url": "https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-lanza-agentes-endrick-le-dieran-tranquilidad-psicologica-igual-jugaba.html",
+     "news": [
+      {
+       "title": "Mourinho se lanza contra los agentes de Endrick: \"Si le dieran tranquilidad psicológica igual jugaba más\"",
+       "url": "https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-lanza-agentes-endrick-le-dieran-tranquilidad-psicologica-igual-jugaba.html",
+       "source": "MARCA"
+      },
+      {
+       "title": "Un polémico post de su agente, caras feas y la sombra de Pedro León: Mourinho hace estallar el caso Endrick",
+       "url": "https://www.abc.es/deportes/real-madrid/polemico-post-agente-caras-feas-sombra-pedro-20261217012259-nt.html",
+       "source": "ABC"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "metro sp",
+     "traffic": "500+",
      "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/16/falha-em-equipamento-de-via-fecha-estacoes-da-linha-15-prata-do-metro-de-sp-nesta-quarta-feira.ghtml",
      "news": [
       {
-       "title": "Falha na Linha 15-Prata do Metrô provoca superlotação de ônibus e protesto de passageiros na Zona Leste de SP",
+       "title": "Linha 15-Prata do Metrô volta a operar normalmente após falha provocar caos e protestos na Zona Leste de SP",
        "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/16/falha-em-equipamento-de-via-fecha-estacoes-da-linha-15-prata-do-metro-de-sp-nesta-quarta-feira.ghtml",
        "source": "G1"
       },
       {
-       "title": "Falha deixa Linha 15-Prata do monotrilho de SP com operação parcial",
-       "url": "https://sbtnews.sbt.com.br/noticia/brasil/falha-deixa-linha-15-prata-do-monotrilho-de-sp-com-operacao-parcial",
-       "source": "SBT News"
+       "title": "Passageiros protestam após falha no transporte público em São Paulo #shorts #balançogeral",
+       "url": "https://record.r7.com/balanco-geral/passageiros-protestam-apos-falha-no-transporte-publico-em-sao-paulo-shorts-balancogeral-16122026/",
+       "source": "R7"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "jubilación",
-     "traffic": "1000+",
-     "url": "https://www.lanacion.com.ar/economia/jubilaciones-de-anses-como-sera-el-primer-aumento-de-2027-y-que-montos-se-cobraran-nid15122026/",
+     "title": "weather",
+     "traffic": "500+",
+     "url": "https://flackbroadcasting.com/news/nws-drivers-beware-of-slick-icy-road-conditions-throughout-western-adirondacks-thursday-morning-december-17-2026",
      "news": [
       {
-       "title": "Jubilaciones de Anses: cómo será el primer aumento de 2027 y qué montos se cobrarán",
-       "url": "https://www.lanacion.com.ar/economia/jubilaciones-de-anses-como-sera-el-primer-aumento-de-2027-y-que-montos-se-cobraran-nid15122026/",
-       "source": "La Nación"
+       "title": "NWS: Drivers beware of slick, icy road conditions throughout Western Adirondacks Thursday morning, December 17, 2026",
+       "url": "https://flackbroadcasting.com/news/nws-drivers-beware-of-slick-icy-road-conditions-throughout-western-adirondacks-thursday-morning-december-17-2026",
+       "source": "Flack Broadcasting"
       },
       {
-       "title": "Cuánto aumentarán las jubilaciones, la AUH y otras asignaciones en enero, tras el dato de inflación",
-       "url": "https://www.lanueva.com/nota/2026-12-15-17-58-0-cuanto-aumentaran-las-jubilaciones-la-auh-y-otras-asignaciones-en-enero-tras-el-dato-de-inflacion",
-       "source": "La Nueva Provincia"
+       "title": "Update: Weather alert active for North Country until Thursday morning",
+       "url": "https://www.syracuse.com/weather-alerts/2026/12/update-weather-alert-active-for-north-country-until-thursday-morning.html",
+       "source": "Syracuse.com"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "trail blazers - nuggets",
-     "traffic": "1000+",
-     "url": "https://news.bet365.com/en-us/article/nba-nuggets-vs-trail-blazers-predictions-props-best-bets/2026121514460638323",
+     "title": "weather miami",
+     "traffic": "200+",
+     "url": "https://www.gulfcoastnewsnow.com/article/gulf-coast-chilly-wednesday-scattered-showers-thursday/74721110",
      "news": [
       {
-       "title": "Nuggets vs. Trail Blazers Predictions, Player Props & Best Bets",
-       "url": "https://news.bet365.com/en-us/article/nba-nuggets-vs-trail-blazers-predictions-props-best-bets/2026121514460638323",
-       "source": "bet365"
+       "title": "Chilly start Thursday morning with scattered showers on the Gulf Coast",
+       "url": "https://www.gulfcoastnewsnow.com/article/gulf-coast-chilly-wednesday-scattered-showers-thursday/74721110",
+       "source": "Gulf Coast News and Weather"
       },
       {
-       "title": "Nikola Jokic and Ja Morant clash in heated bench scuffle",
-       "url": "https://www.eurohoops.net/en/nba-news/2050647/nikola-jokic-ja-morant-fight-denver-nuggets-at-portland-trail-blazers-nba/",
-       "source": "Eurohoops"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "delays and closings",
-     "traffic": "500+",
-     "url": "https://www.953mnc.com/2026/12/15/school-delays-and-closings-for-tuesday-dec-16-2026/",
-     "news": [
-      {
-       "title": "School Delays and Closings for Tuesday, Dec. 16, 2026",
-       "url": "https://www.953mnc.com/2026/12/15/school-delays-and-closings-for-tuesday-dec-16-2026/",
-       "source": "95.3 MNC"
-      },
-      {
-       "title": "Metro Detroit school closings: Check the list for Tuesday, Dec. 15, 2026",
-       "url": "https://www.clickondetroit.com/weather/2026/12/15/metro-detroit-school-closings-check-the-list-for-tuesday-dec-15-2026/",
-       "source": "ClickOnDetroit | WDIV Local 4"
+       "title": "Coldest air of the season is coming! Here’s when it will feel like the 30s in Central Florida",
+       "url": "https://www.clickorlando.com/weather/2026/12/15/coldest-air-of-the-season-is-coming-heres-when-it-will-feel-like-the-30s/",
+       "source": "WKMG"
       }
      ],
      "geo": "EE.UU."
     },
     {
-     "title": "16 de diciembre",
-     "traffic": "500+",
-     "url": "https://www.elmundo.es/yodona/horoscopo/2026/12/16/6b11364bfdddff364f8b4574.html",
-     "news": [
-      {
-       "title": "Horóscopo de hoy miércoles 16 de diciembre de 2026",
-       "url": "https://www.elmundo.es/yodona/horoscopo/2026/12/16/6b11364bfdddff364f8b4574.html",
-       "source": "El Mundo"
-      },
-      {
-       "title": "El horóscopo de hoy, miércoles 16 de diciembre de 2026, predicciones diarias con la Luna en Piscis, favorable para Piscis y Escorpio",
-       "url": "https://www.mujerhoy.com/horoscopo/horoscopo-hoy-miercoles-16-diciembre-2026-predicciones-zodiaco-salud-dinero-amor-20261216063500-nt.html",
-       "source": "Mujerhoy"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "bolsa",
-     "traffic": "500+",
-     "url": "https://www.expansion.com/mercados/cronica-bolsa/2026/12/16/ibex-apunta-quinta-caida-consecutiva.html",
-     "news": [
-      {
-       "title": "El Ibex apunta a su quinta caída consecutiva",
-       "url": "https://www.expansion.com/mercados/cronica-bolsa/2026/12/16/ibex-apunta-quinta-caida-consecutiva.html",
-       "source": "Expansión"
-      },
-      {
-       "title": "Bolsa e Ibex 35 hoy, en directo | El Ibex sufre su quinto día seguido de caídas y el Nasdaq despuntaría un 1% a un día del BCE",
-       "url": "https://www.elconfidencial.com/mercados/2026-12-16/bolsa-e-ibex-35-hoy-en-directo_4485311/",
-       "source": "El Confidencial"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "rohit sharma",
-     "traffic": "500+",
-     "url": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-2nd-odi-1529236/live-match-blog",
-     "news": [
-      {
-       "title": "Ind vs SL 2nd ODI LIVE - Gill, Kohli fall but Rohit gets 37th ODI ton",
-       "url": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-2nd-odi-1529236/live-match-blog",
-       "source": "Cricinfo"
-      },
-      {
-       "title": "Ind vs SL, 2nd ODI Live: Silence at Chinnaswamy as Kohli departs cheaply",
-       "url": "https://www.rediff.com/sports/commentary/2026/dec/16/liveupdates.htm",
-       "source": "Rediff.com"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "ryan gravenberch",
-     "traffic": "500+",
-     "url": "https://www.liverpoolfc.com/news/in-full-andoni-iraola-liverpool-v-bournemouth-programme-notes",
-     "news": [
-      {
-       "title": "In full | Andoni Iraola's Liverpool v Bournemouth programme notes",
-       "url": "https://www.liverpoolfc.com/news/in-full-andoni-iraola-liverpool-v-bournemouth-programme-notes",
-       "source": "Liverpool FC"
-      },
-      {
-       "title": "Bournemouth news: Cherries hope for quarter-final win at seventh attempt",
-       "url": "https://www.bbc.co.uk/sport/football/articles/crx2034dl975o",
-       "source": "BBC"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "siddharth joon",
-     "traffic": "500+",
-     "url": "https://www.thehindu.com/sport/cricket/indian-premier-league-2027-mini-auction-live-updates-december-16-2026/article71820743.ece",
-     "news": [
-      {
-       "title": "IPL 2027 mini-auction LIVE: Siddharth Joon is most expensive uncapped player ever as LSG buys keeper for ₹19.75 crore",
-       "url": "https://www.thehindu.com/sport/cricket/indian-premier-league-2027-mini-auction-live-updates-december-16-2026/article71820743.ece",
-       "source": "The Hindu"
-      },
-      {
-       "title": "RECORD ALERT! Siddharth Joon becomes most expensive uncapped player at INR 19.75 Crore",
-       "url": "https://www.iplt20.com/videos/s-record-alert-siddharth-joon-becomes-most-expensive-uncapped-player-at-inr-1975-crore-r87ima",
-       "source": "IPL"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "noel edmonds",
-     "traffic": "500+",
-     "url": "https://www.nzherald.co.nz/nz/riverhaven-estate-restaurant-lease-case-couple-urged-to-settle-with-noel-edmonds/OG3E46V5F5CLFC7ZK6YTYHACNA/",
-     "news": [
-      {
-       "title": "Restaurant couple urged to settle with Noel Edmonds or wait up to a year for trial",
-       "url": "https://www.nzherald.co.nz/nz/riverhaven-estate-restaurant-lease-case-couple-urged-to-settle-with-noel-edmonds/OG3E46V5F5CLFC7ZK6YTYHACNA/",
-       "source": "NZ Herald"
-      },
-      {
-       "title": "‘It’s useless’: Noel Edmonds court case halted as he appears remotely from Vanuatu",
-       "url": "https://www.thepress.co.nz/nz-news/361135033/its-useless-judge-halts-noel-edmonds-case-he-appears-remotely-vanuatu",
-       "source": "The Press"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "bailapudi yeswanth",
+     "title": "dolton mayor tiffany henyard",
      "traffic": "200+",
-     "url": "https://www.iplt20.com/videos/s-staggering-inr-1525-cr-bid-srh-get-b-yeswanth-in-exciting-bidding-war-hyt1ab",
+     "url": "https://chicago.suntimes.com/politics/2026/12/15/tiffany-henyard-embezzle-indictment-dolton-chicago",
      "news": [
       {
-       "title": "Staggering INR 15.25 Cr bid! SRH get B Yeswanth in exciting bidding war",
-       "url": "https://www.iplt20.com/videos/s-staggering-inr-1525-cr-bid-srh-get-b-yeswanth-in-exciting-bidding-war-hyt1ab",
-       "source": "IPL"
+       "title": "Ex-Dolton Mayor Tiffany Henyard indicted, accused of spending public money on 'glam squad,' travel",
+       "url": "https://chicago.suntimes.com/politics/2026/12/15/tiffany-henyard-embezzle-indictment-dolton-chicago",
+       "source": "Chicago Sun-Times"
       },
       {
-       "title": "IPL 2027 Auction: Bailapudi Yeswanth's Journey from Uncapped Spinner to ₹15.25 Crore SRH Star",
-       "url": "https://openthemagazine.com/sports/ipl-2027-auction-who-is-bailapudi-yeswanth-the-1525-crore-uncapped-spinner-srh-bought-for-more-than-ben-stokes",
-       "source": "Open Magazine"
+       "title": "Former Dolton Mayor Tiffany Henyard arrested: Ex-Thornton Township supervisor, boyfriend Kamal Woods indicted for embezzlement",
+       "url": "https://abc7chicago.com/post/former-dolton-mayor-tiffany-henyard-update-ex-thornton-township-supervisor-boyfriend-kamal-woods-indicted-fraud-charges/20166514/",
+       "source": "ABC7 Chicago"
       }
      ],
      "geo": "EE.UU."
     },
     {
-     "title": "vendula valdmannova",
+     "title": "inapam",
      "traffic": "200+",
-     "url": "https://robinhood.com/us/en/prediction-markets/tennis/events/7c13cff0-3d82-412f-bcab-6b9491a265a7/",
+     "url": "https://www.merca20.com/renovar-credencial-inapam-en-diciembre-2026-en-que-casos-necesitas-hacerlo-y-como-realizar-el-tramite-gratis/",
      "news": [
       {
-       "title": "December 17, 2026: Alan Magadan vs Adhithya Ganesan Tennis Prediction Market",
-       "url": "https://robinhood.com/us/en/prediction-markets/tennis/events/7c13cff0-3d82-412f-bcab-6b9491a265a7/",
-       "source": "Robinhood"
+       "title": "Renovar credencial INAPAM en diciembre 2026, en qué casos necesitas hacerlo y cómo realizar el trámite gratis",
+       "url": "https://www.merca20.com/renovar-credencial-inapam-en-diciembre-2026-en-que-casos-necesitas-hacerlo-y-como-realizar-el-tramite-gratis/",
+       "source": "Revista Merca2.0"
       },
       {
-       "title": "December 14, 2026: Luca Castelnuovo vs Pierre Delage Prediction Market",
-       "url": "https://robinhood.com/us/en/prediction-markets/tennis/events/b0fac6c4-c3f8-4704-8506-3e5ac4539e34/",
-       "source": "Robinhood"
+       "title": "¿Cómo tramitar la tarjeta INAPAM en 2027? Edad, documentos y requisitos para adultos mayores",
+       "url": "https://www.viveusa.mx/educacion/cumples-60-anos-en-2027-estos-son-los-requisitos-para-tramitar-tu-tarjeta-inapam-y-obtener-descuentos/",
+       "source": "ViveUSA.mx"
       }
      ],
-     "geo": "EE.UU."
+     "geo": "México"
     },
     {
-     "title": "the walking dead: dead city",
+     "title": "pedro pascal",
      "traffic": "200+",
-     "url": "https://deadline.com/2026/12/the-walking-dead-dead-city-canceled-anime-negan-genz-series-1237248891/",
+     "url": "https://deadline.com/2026/12/pedro-pascal-behemoth-golden-globe-nomination-doomsday-1237243041/",
      "news": [
       {
-       "title": "‘The Walking Dead: Dead City’ Ends; Anime, Negan & Gen-Z Series Plans",
-       "url": "https://deadline.com/2026/12/the-walking-dead-dead-city-canceled-anime-negan-genz-series-1237248891/",
+       "title": "Pedro Pascal Shares 'Behemoth!' Golden Globe Nomination Reaction From 'Avengers: Doomsday' Event",
+       "url": "https://deadline.com/2026/12/pedro-pascal-behemoth-golden-globe-nomination-doomsday-1237243041/",
        "source": "Deadline"
       },
       {
-       "title": "‘Walking Dead: Dead City’ Will Not Return for Season 4 at AMC, Negan Spinoff in the Works",
-       "url": "https://variety.com/2026/tv/news/walking-dead-dead-city-canceled-amc-negan-spinoff-1236974110/",
-       "source": "Variety"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "wkyt",
-     "traffic": "200+",
-     "url": "https://www.wkyt.com/2026/12/16/kentucky-state-trooper-arrested-federal-child-sex-abuse-material-charges/",
-     "news": [
-      {
-       "title": "Kentucky state trooper arrested on federal child sex abuse material charges",
-       "url": "https://www.wkyt.com/2026/12/16/kentucky-state-trooper-arrested-federal-child-sex-abuse-material-charges/",
-       "source": "WKYT"
-      },
-      {
-       "title": "Kentucky State Police trooper arrested on federal child sexual abuse material charge",
-       "url": "https://www.wymt.com/2026/12/16/kentucky-state-police-trooper-arrested-federal-child-sexual-abuse-material-charge/",
-       "source": "WYMT"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "react",
-     "traffic": "200+",
-     "url": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
-     "news": [
-      {
-       "title": "Supreme Court Declines Challenge to Laws Requiring Ten Commandments in Classrooms",
-       "url": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
+       "title": "When Acting Means Refusing to Fake It",
+       "url": "https://www.nytimes.com/2026/12/07/movies/pedro-pascal-behemoth-cello.html",
        "source": "The New York Times"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "patrick stewart",
+     "traffic": "200+",
+     "url": "https://ew.com/patrick-stewart-last-day-doomsday-set-revealed-marvel-tribute-video-12381751",
+     "news": [
+      {
+       "title": "Patrick Stewart’s last day on Avengers: Doomsday set revealed in Marvel’s tribute video to late actor",
+       "url": "https://ew.com/patrick-stewart-last-day-doomsday-set-revealed-marvel-tribute-video-12381751",
+       "source": "Entertainment Weekly"
       },
       {
-       "title": "Supreme Court won’t stop Texas from requiring display of Ten Commandments in public schools",
-       "url": "https://www.cnn.com/2026/12/14/politics/supreme-court-texas-10-commandments",
+       "title": "Patrick Stewart’s turn as Professor X was one of a kind",
+       "url": "https://edition.cnn.com/2026/12/17/entertainment/patrick-stewart-professor-x-avengers-doomsday",
        "source": "CNN"
       }
      ],
-     "geo": "EE.UU."
+     "geo": "México"
     },
     {
-     "title": "infinity war",
+     "title": "chris hemsworth",
      "traffic": "200+",
-     "url": "https://www.filmfocusonline.com/post/avengers-infinity-war-review",
+     "url": "https://people.com/chris-hemsworth-son-tristan-12-dresses-up-for-avengers-family-outing-with-dad-and-grandparents-12385094",
      "news": [
       {
-       "title": "'Avengers: Infinity War' (2018) Review: A Monumental Achievement in Superhero Cinema",
-       "url": "https://www.filmfocusonline.com/post/avengers-infinity-war-review",
-       "source": "Film Focus Online"
+       "title": "Chris Hemsworth’s Son Tristan, 12, Dresses Up for Family Avengers Outing with His Dad and Grandparents",
+       "url": "https://people.com/chris-hemsworth-son-tristan-12-dresses-up-for-avengers-family-outing-with-dad-and-grandparents-12385094",
+       "source": "People.com"
       },
       {
-       "title": "Avengers: Infinity War screwed up the Marvel Cinematic Universe",
-       "url": "https://www.yahoo.com/entertainment/movies/articles/avengers-infinity-war-screwed-marvel-170052980.html",
-       "source": "Yahoo"
+       "title": "Chris Hemsworth and Elsa Pataky Fuel Split Rumours as Fans Question Their Chemistry at Avengers Premiere",
+       "url": "https://www.ibtimes.co.uk/chris-hemsworth-elsa-pataky-marriage-speculation-1839231",
+       "source": "International Business Times UK"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "thor",
+     "title": "florence pugh",
      "traffic": "200+",
-     "url": "https://www.yahoo.com/entertainment/movies/articles/tom-hiddleston-reveals-unexpected-loki-181233488.html",
+     "url": "https://www.elle.com/beauty/makeup-skin-care/a74723412/midnight-galaxy-nail-trend/",
      "news": [
       {
-       "title": "Tom Hiddleston Reveals an Unexpected Loki & Thor Dynamic Ahead of Avengers: Doomsday",
-       "url": "https://www.yahoo.com/entertainment/movies/articles/tom-hiddleston-reveals-unexpected-loki-181233488.html",
-       "source": "Yahoo"
-      },
-      {
-       "title": "Loki Recap: Everything You Need To Know Before Avengers: Doomsday",
-       "url": "https://screenrant.com/loki-recap-avengers-doomsday-everything-to-know/",
-       "source": "ScreenRant"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "tobey maguire",
-     "traffic": "200+",
-     "url": "https://www.vulture.com/article/avengers-doomsday-character-guide-mcu-catchup-heroes-background-theories.html",
-     "news": [
-      {
-       "title": "Who’s Who (and Where) Heading Into Avengers: Doomsday?",
-       "url": "https://www.vulture.com/article/avengers-doomsday-character-guide-mcu-catchup-heroes-background-theories.html",
-       "source": "Vulture"
-      },
-      {
-       "title": "Reed Richards (Pedro Pascal, far left), Shang-Chi (Simu Liu), Yelena (Florence Pugh) and Sam Wilson (Anthony Mackie) make up an unlikely team of heroes in \"Avengers: Doomsday.\"",
-       "url": "https://lufkindailynews.com/news_reuters/national/reed-richards-pedro-pascal-far-left-shang-chi-simu-liu-yelena-florence-pugh-and-sam/image_bbf65755-84e3-5984-9549-e3ff66846f08.html",
-       "source": "The Lufkin Daily News"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "giuliano simeone",
-     "traffic": "200+",
-     "url": "https://www.valenciacf.com/aguirre-the-team-showed-real-courage",
-     "news": [
-      {
-       "title": "Aguirre: \"The team showed real courage\"",
-       "url": "https://www.valenciacf.com/aguirre-the-team-showed-real-courage",
-       "source": "Valencia CF"
-      },
-      {
-       "title": "Atletico - Valencia LIVE. LALIGA EA Sports latest updates",
-       "url": "https://www.marca.com/en/soccer/laliga-ea-sports/atletico-valencia/2026/12/13/01_0101_20261213_175_191-live.html",
-       "source": "MARCA"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "carlos lópez otín",
-     "traffic": "200+",
-     "url": "https://www.hola.com/realeza/casa_espanola/20261216941148/reina-letizia-sorpresa-acto-cientifico-carlos-lopez-otin/",
-     "news": [
-      {
-       "title": "La reina Letizia, segunda aparición sorpresa en una semana, esta vez para apoyar a su amigo, el científico Carlos López-Otín",
-       "url": "https://www.hola.com/realeza/casa_espanola/20261216941148/reina-letizia-sorpresa-acto-cientifico-carlos-lopez-otin/",
-       "source": "HOLA"
-      },
-      {
-       "title": "La reina Letizia aparece por sorpresa con pantalón vaquero y camisa para pasar desapercibida",
-       "url": "https://www.elle.com/es/star-style/el-estilo-de/a74716364/reina-letizia-pantalon-vaquero-camisa-pasar-desapercibida/",
+       "title": "Florence Pugh’s Midnight Galaxy Nails Are the Polished Way to Wear Sparkly Nails This Holiday Season",
+       "url": "https://www.elle.com/beauty/makeup-skin-care/a74723412/midnight-galaxy-nail-trend/",
        "source": "ELLE"
+      },
+      {
+       "title": "How Florence Pugh Brought Empress Irulan’s Otherworldly Opulence to the ‘Dune: Part Three’ Press Tour",
+       "url": "https://sg.news.yahoo.com/florence-pugh-brought-empress-irulan-203814735.html",
+       "source": "Yahoo News Singapore"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "austin reaves",
+     "traffic": "200+",
+     "url": "https://cwibc.co.id/en/austin-reaves-lakers-star",
+     "news": [
+      {
+       "title": "Austin Reaves Emerges as Lakers Star Without Doncic",
+       "url": "https://cwibc.co.id/en/austin-reaves-lakers-star",
+       "source": "cwibc.co.id"
+      },
+      {
+       "title": "\"I don't think there's much to debate\" – JJ Redick and Luka Doncic on Austin Reaves' 2027 All-Star chances",
+       "url": "https://www.basketballnetwork.net/latest-news/jj-redick-and-luka-doncic-on-austin-reaves-2027-all-star-chances",
+       "source": "Basketball Network"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "robert lewandowski",
+     "traffic": "200+",
+     "url": "https://przegladsportowy.onet.pl/pilka-nozna/lewandowski-zjawil-sie-w-warszawie-witaly-go-tlumy-tak-zareagowala-sasiadka/cn83d6q",
+     "news": [
+      {
+       "title": "Lewandowski zjawił się w Warszawie. Witały go tłumy. Tak zareagowała sąsiadka",
+       "url": "https://przegladsportowy.onet.pl/pilka-nozna/lewandowski-zjawil-sie-w-warszawie-witaly-go-tlumy-tak-zareagowala-sasiadka/cn83d6q",
+       "source": "Przegląd Sportowy"
+      },
+      {
+       "title": "Lewandowscy posyłają uśmiechy z odsłonięcia MURALU ku czci Roberta, po czym odjeżdżają przez tłum fanów furą za 200 tys. zł (ZDJĘCIA)",
+       "url": "https://www.pudelek.pl/lewandowscy-posylaja-usmiechy-z-odsloniecia-muralu-ku-czci-roberta-po-czym-odjezdzaja-przez-tlum-fanow-fura-za-200-tys-zl-zdjecia-7362269300938944g",
+       "source": "Pudelek.pl"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "claudia sheinbaum",
+     "title": "entradas",
      "traffic": "200+",
-     "url": "https://www.eldiario.es/internacional/lula-sheinbaum-denuncian-g20-trump-bloqueo-energetico-cuba-recursos-no-instrumentos-coaccion_1_13739326.html",
+     "url": "https://www.elmundo.es/cultura/musica/2026/12/16/6b229929e9cf4a9d578b457e.html",
      "news": [
       {
-       "title": "Lula y Sheinbaum denuncian en el G20 ante Trump el bloqueo energético a Cuba: \"Los recursos no pueden ser instrumentos de coacción\"",
-       "url": "https://www.eldiario.es/internacional/lula-sheinbaum-denuncian-g20-trump-bloqueo-energetico-cuba-recursos-no-instrumentos-coaccion_1_13739326.html",
-       "source": "elDiario.es"
+       "title": "Agotadas las entradas para el único concierto de vuelta a los escenarios de Supersubmarina",
+       "url": "https://www.elmundo.es/cultura/musica/2026/12/16/6b229929e9cf4a9d578b457e.html",
+       "source": "El Mundo"
       },
       {
-       "title": "Las prisas de Estados Unidos para presentar un acuerdo comercial en la cumbre del G-20 frustran las negociaciones con México",
-       "url": "https://elpais.com/us/2026-12-16/las-prisas-de-estados-unidos-para-presentar-un-acuerdo-comercial-en-la-cumbre-del-g-20-frustran-las-negociaciones-con-mexico.html",
-       "source": "EL PAÍS"
+       "title": "Caos y retrasos en la venta de entradas para el único concierto de Supersubmarina por un fallo técnico en la web de compra",
+       "url": "https://www.lasexta.com/noticias/cultura/venta-entradas-unico-concierto-supersubmarina-retrasa-30-minutos-fallo-tecnico-web-compra_202612166b22570313cce313d6128c3b.html",
+       "source": "LaSexta"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "madrid arena",
+     "title": "kaia gerber",
      "traffic": "200+",
-     "url": "https://www.movistararena.es/noticias/vanesa-mart-n-anuncia-un-concierto-en-el-movistar-arena-de-madrid-para-noviembre-de-2027",
+     "url": "https://www.tmz.com/2026/12/16/kaia-gerber-splits-with-lewis-pullman-now-dating-quinn-hughes/",
      "news": [
       {
-       "title": "Vanesa Martín anuncia un concierto en el…",
-       "url": "https://www.movistararena.es/noticias/vanesa-mart-n-anuncia-un-concierto-en-el-movistar-arena-de-madrid-para-noviembre-de-2027",
-       "source": "Movistar Arena Madrid"
+       "title": "Kaia Gerber Splits From Lewis Pullman, Now Seeing NHL Star Quinn Hughes",
+       "url": "https://www.tmz.com/2026/12/16/kaia-gerber-splits-with-lewis-pullman-now-dating-quinn-hughes/",
+       "source": "TMZ"
       },
       {
-       "title": "WOW FC marca su hoja de ruta para 2027: 14 eventos, nuevos destinos, más cinturones...",
-       "url": "https://www.marca.com/combates-ufc/2026/12/15/wow-fc-marca-hoja-ruta-2027-14-eventos-nuevos-destinos-cinturones.html",
-       "source": "MARCA"
+       "title": "Kaia Gerber and Lewis Pullman Split After Nearly 2 Years of Dating, Source Says They Were ‘Drifting Apart’ (Exclusive)",
+       "url": "https://people.com/kaia-gerber-lewis-pullman-split-after-nearly-2-years-of-dating-12277960",
+       "source": "People.com"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "liga mundial de surfe",
+     "title": "cajamar",
      "traffic": "200+",
-     "url": "https://ge.globo.com/surfe/wsl/ao-vivo/wsl-pipeline-2026-siga-os-brasileiros-na-disputa-do-titulo.ghtml",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/17/jovem-arrastado-por-correnteza-durante-chuva-na-grande-sp-consegue-sair-de-corrego-e-e-encontrado-em-casa.ghtml",
      "news": [
       {
-       "title": "WSL Pipeline 2026: siga os brasileiros na disputa do título | ge",
-       "url": "https://ge.globo.com/surfe/wsl/ao-vivo/wsl-pipeline-2026-siga-os-brasileiros-na-disputa-do-titulo.ghtml",
-       "source": "ge"
-      },
-      {
-       "title": "Atlético Piauiense anuncia ingresso promocional para final do Brasileiro de Futsal",
-       "url": "https://folhapiaui.com.br/atletico-piauiense-anuncia-ingresso-promocional-para-final-do-brasileiro-de-futsal/",
-       "source": "Folha Piauí"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "prefeito de canoas",
-     "traffic": "200+",
-     "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/16/operacao-prefeitura-canoas-policia-rs.ghtml",
-     "news": [
-      {
-       "title": "Prefeito de Canoas, secretários e assessores são alvos de operação por suspeita de corrupção",
-       "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/16/operacao-prefeitura-canoas-policia-rs.ghtml",
+       "title": "Jovem arrastado por correnteza durante chuva na Grande SP consegue sair de córrego e é encontrado em casa",
+       "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/17/jovem-arrastado-por-correnteza-durante-chuva-na-grande-sp-consegue-sair-de-corrego-e-e-encontrado-em-casa.ghtml",
        "source": "G1"
       },
       {
-       "title": "Como funcionava o esquema de propina e \"fura-fila\" de pagamentos investigado na Prefeitura de Canoas",
-       "url": "https://www.correiodopovo.com.br/not%C3%ADcias/pol%C3%ADcia/como-funcionava-o-esquema-de-propina-e-fura-fila-de-pagamentos-investigado-na-prefeitura-de-canoas-1.1773345",
-       "source": "Correio do Povo"
+       "title": "Homem levado por enxurrada na Grande SP consegue se salvar e é encontrado dormindo em casa",
+       "url": "https://www.estadao.com.br/sao-paulo/homem-levado-por-enxurrada-em-cajamar-consegue-se-salvar-e-e-encontrado-dormindo-em-casa-npr/",
+       "source": "Estadão"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "nicola coughlan",
+     "title": "previsão do tempo vila velha",
      "traffic": "200+",
-     "url": "https://pagesix.com/2026/12/14/celebrity-news/bridgerton-star-nicola-coughlan-makes-rare-comment-on-age-gap-romance-with-boyfriend-13-years-her-junior/",
+     "url": "https://g1.globo.com/es/espirito-santo/previsao-do-tempo/noticia/2026/12/17/previsao-do-tempo-hoje-para-vila-velha-es-tempo-chuvoso-de-manha-aberturas-de-sol-a-tarde-e-pancadas-de-chuva-que-vao-ate-a-noite.ghtml",
      "news": [
       {
-       "title": "'Bridgerton' star Nicola Coughlan makes rare comment on age-gap romance with boyfriend 13 years her junior",
-       "url": "https://pagesix.com/2026/12/14/celebrity-news/bridgerton-star-nicola-coughlan-makes-rare-comment-on-age-gap-romance-with-boyfriend-13-years-her-junior/",
-       "source": "Page Six"
-      },
-      {
-       "title": "Nicola Coughlan on how her relationship with Jake Dunn is ‘right’ for her while addressing their 13-year",
-       "url": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/nicola-coughlan-on-how-her-relationship-with-jake-dunn-is-right-for-her-while-addressing-their-13-year-age-gap-says-i-wouldnt-change-anything/articleshow/136780894.cms",
-       "source": "The Times of India"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "dia de sorte 1373",
-     "traffic": "200+",
-     "url": "https://g1.globo.com/loterias/video/g1-loterias-dia-de-sorte-1373-15338290.ghtml",
-     "news": [
-      {
-       "title": "G1 | Loterias - Dia de Sorte 1373",
-       "url": "https://g1.globo.com/loterias/video/g1-loterias-dia-de-sorte-1373-15338290.ghtml",
+       "title": "Previsão do tempo hoje para Vila Velha (ES): Tempo chuvoso de manhã; aberturas de sol à tarde e pancadas de chuva que vão até a noite",
+       "url": "https://g1.globo.com/es/espirito-santo/previsao-do-tempo/noticia/2026/12/17/previsao-do-tempo-hoje-para-vila-velha-es-tempo-chuvoso-de-manha-aberturas-de-sol-a-tarde-e-pancadas-de-chuva-que-vao-ate-a-noite.ghtml",
        "source": "G1"
       },
       {
-       "title": "Resultados das loterias de segunda-feira (14/12): veja os números",
-       "url": "https://istoedinheiro.com.br/resultados-loterias-14-12-2026",
-       "source": "ISTOÉ DINHEIRO"
+       "title": "Previsão do tempo hoje para Piúma (ES): Sol com algumas nuvens; chove rápido durante o dia e à noite",
+       "url": "https://g1.globo.com/es/espirito-santo/previsao-do-tempo/noticia/2026/12/17/previsao-do-tempo-hoje-para-piuma-es-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+       "source": "G1"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "discapacidad",
+     "title": "es mi sueño",
      "traffic": "200+",
-     "url": "https://www.lanacion.com.ar/politica/el-gobierno-promulgo-la-nueva-ley-de-discapacidad-nid16122026/",
+     "url": "https://www.eltrecetv.com.ar/es-mi-sueno/2026/12/16/abel-pintos-no-pudo-contener-sus-lagrimas-tras-escuchar-a-maju-lozano-y-rodrigo-morales-en-es-mi-sueno-estoy-muy-orgulloso/",
      "news": [
       {
-       "title": "El Gobierno promulgó la nueva ley de Discapacidad",
-       "url": "https://www.lanacion.com.ar/politica/el-gobierno-promulgo-la-nueva-ley-de-discapacidad-nid16122026/",
+       "title": "Abel Pintos no pudo contener sus lágrimas tras escuchar a Maju Lozano y Rodrigo Morales en Es mi sueño: “Estoy muy orgulloso”",
+       "url": "https://www.eltrecetv.com.ar/es-mi-sueno/2026/12/16/abel-pintos-no-pudo-contener-sus-lagrimas-tras-escuchar-a-maju-lozano-y-rodrigo-morales-en-es-mi-sueno-estoy-muy-orgulloso/",
+       "source": "eltrecetv"
+      },
+      {
+       "title": "La emoción de Abel Pintos al escuchar cantar a Maju Lozano: \"Estoy orgulloso\"",
+       "url": "https://eldoce.tv/videos/show/2026/12/16/la-emocion-de-abel-pintos-al-escuchar-cantar-a-maju-lozano-estoy-orgulloso/",
+       "source": "eldoce"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "tiempo en rosario",
+     "traffic": "200+",
+     "url": "https://www.ellitoral.com/informacion-general/serviciometeorologiconacional-alertas-tormentas-santafe-alertaamarilla-smn-alertanaranja_0_Rdr6sRaOjs.html",
+     "news": [
+      {
+       "title": "Alerta amarilla para este jueves: las provincias alcanzadas y las zonas de Santa Fe bajo advertencia",
+       "url": "https://www.ellitoral.com/informacion-general/serviciometeorologiconacional-alertas-tormentas-santafe-alertaamarilla-smn-alertanaranja_0_Rdr6sRaOjs.html",
+       "source": "El Litoral"
+      },
+      {
+       "title": "Clima en Rosario hoy: cuál es el pronóstico del tiempo para el 17 de diciembre de 2026",
+       "url": "https://www.lanacion.com.ar/clima/santa-fe/rosario/clima-en-rosario-hoy-cual-es-el-pronostico-del-tiempo-para-el-17-de-diciembre-de-2026-nid16122026/",
+       "source": "La Nación"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "clima san luis",
+     "traffic": "200+",
+     "url": "https://www.lanacion.com.ar/clima/san-luis/clima-en-ciudad-de-san-luis-hoy-cual-es-el-pronostico-del-tiempo-para-el-17-de-diciembre-de-2026-nid16122026/",
+     "news": [
+      {
+       "title": "Clima en ciudad de San Luis hoy: cuál es el pronóstico del tiempo para el 17 de diciembre de 2026",
+       "url": "https://www.lanacion.com.ar/clima/san-luis/clima-en-ciudad-de-san-luis-hoy-cual-es-el-pronostico-del-tiempo-para-el-17-de-diciembre-de-2026-nid16122026/",
        "source": "La Nación"
       },
       {
-       "title": "Quedaron promulgadas la Ley de Discapacidad y la Ley Joaquín: los principales cambios",
-       "url": "https://www.clarin.com/politica/quedaron-promulgadas-ley-discapacidad-ley-joaquin-principales-cambios_0_2DsLtIXeIq.html",
-       "source": "Clarin.com"
+       "title": "Anticipan un martes de buen tiempo y sin probabilidades de lluvia",
+       "url": "https://agenciasanluis.com/2026/12/15/1242818-anticipan-un-martes-de-buen-tiempo-y-sin-probabilidades-de-lluvia/",
+       "source": "Agencia de Noticias San Luis"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "cuantas escenas post creditos tiene avengers doomsday",
+     "title": "schlotterbeck",
      "traffic": "200+",
-     "url": "https://as.com/meristation/cine/las-escenas-postcreditos-de-vengadores-doomsday-son-exclusivas-del-formato-infinity-vision-tendras-que-pagar-mas-para-verlas-f202612-n/",
+     "url": "https://www.transfermarkt.co.uk/premier-league-transfer-latest-man-utd-want-schlotterbeck-liverpool-consider-camara-move/view/news/488436",
      "news": [
       {
-       "title": "Las escenas postcréditos de ‘Vengadores: Doomsday’ son exclusivas del formato Infinity Vision: tendrás que pag",
-       "url": "https://as.com/meristation/cine/las-escenas-postcreditos-de-vengadores-doomsday-son-exclusivas-del-formato-infinity-vision-tendras-que-pagar-mas-para-verlas-f202612-n/",
-       "source": "Diario AS"
+       "title": "Premier League transfer LATEST: Man Utd want Schlotterbeck, Liverpool consider Camara move",
+       "url": "https://www.transfermarkt.co.uk/premier-league-transfer-latest-man-utd-want-schlotterbeck-liverpool-consider-camara-move/view/news/488436",
+       "source": "Transfermarkt"
       },
       {
-       "title": "Avengers Doomsday: Las teorías MÁS probables que veamos en la película y TODO lo que debes de saber sobre su estreno",
-       "url": "https://www.tvazteca.com/azteca7/peliculas/las-7-teorias-sobre-avengers-doomsday-que-tienen-mas-probabilidades-de-volverse-una-realidad-dr-doom-es-tony-stark-de-otra-dimension-y-cillian-murphy-saldra-en-la-pelicula/",
-       "source": "TV Azteca"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "bailapudi yeswanth",
-     "traffic": "200+",
-     "url": "https://www.iplt20.com/videos/s-staggering-inr-1525-cr-bid-srh-get-b-yeswanth-in-exciting-bidding-war-hyt1ab",
-     "news": [
-      {
-       "title": "Staggering INR 15.25 Cr bid! SRH get B Yeswanth in exciting bidding war",
-       "url": "https://www.iplt20.com/videos/s-staggering-inr-1525-cr-bid-srh-get-b-yeswanth-in-exciting-bidding-war-hyt1ab",
-       "source": "IPL"
-      },
-      {
-       "title": "IPL auction: Andhra leggie B Yeshwanth, who loves his own superhero yarns too | Cricket",
-       "url": "https://www.hindustantimes.com/cricket/ipl-auction-andhra-leggie-b-yeshwanth-who-loves-his-own-superhero-yarns-too-101797093294815.html",
-       "source": "Hindustan Times"
+       "title": "Manchester United will Schlotterbeck: Dortmund verlangt 60 Millionen",
+       "url": "https://www.tufutbolero.com/de/nachrichten/manchester-united-will-schlotterbeck-dortmund-verlangt-60-eb4ea2",
+       "source": "Tu Futbolero"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "mini auction ipl 2027",
+     "title": "m6",
      "traffic": "200+",
-     "url": "https://www.cricinfo.com/live-blog/ipl-auction-2027-live-updates-track-csk-mi-rcb-kkr-dc-srh-rr-pbks-gt-and-lsg-buys-1567100",
+     "url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/m6-m61-traffic-live-updates-35065095",
      "news": [
       {
-       "title": "IPL 2027 auction - Pathirana shatters IPL record, sold to MI for 28 crore",
-       "url": "https://www.cricinfo.com/live-blog/ipl-auction-2027-live-updates-track-csk-mi-rcb-kkr-dc-srh-rr-pbks-gt-and-lsg-buys-1567100",
-       "source": "Cricinfo"
+       "title": "M6 and M61 traffic RECAP after near hour-long delays due to two incidents",
+       "url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/m6-m61-traffic-live-updates-35065095",
+       "source": "Manchester Evening News"
       },
       {
-       "title": "IPL auction 2027 live: Player signings, late withdrawals, PSL announcements",
-       "url": "https://www.aljazeera.com/sports/liveblog/2026/12/16/ipl-vs-psl-live-player-auctions-withdrawals-signings-salaries-teams",
-       "source": "Al Jazeera"
+       "title": "M6 bedlam after lanes shut down due crash caused by medical incident",
+       "url": "https://www.blogpreston.co.uk/2026/12/m6-bedlam-after-lanes-shut-down-due-crash-caused-by-medical-incident/",
+       "source": "Blog Preston"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "helen skelton",
+     "title": "bank of england",
      "traffic": "200+",
-     "url": "https://www.womenshealthmag.com/uk/fitness/a74663269/helen-skelton-busy-mum-fitness/",
+     "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o",
      "news": [
       {
-       "title": "How busy mum Helen Skelton, 43, fits exercise around family life – the simple habits that keep her moving",
-       "url": "https://www.womenshealthmag.com/uk/fitness/a74663269/helen-skelton-busy-mum-fitness/",
-       "source": "Women's Health"
+       "title": "Interest rate vote on knife-edge ahead of decision",
+       "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o",
+       "source": "BBC"
       },
       {
-       "title": "Helen Skelton: three weekly runs and family golf routine",
-       "url": "https://twaslnews1.twaslnews.com/9676408/",
-       "source": "شبكة تواصل الإخبارية"
+       "title": "Bank of England to announce interest rate decision | Money",
+       "url": "https://news.sky.com/story/interest-rate-bank-of-england-mortgage-pension-live-latest-13040934",
+       "source": "Sky News"
       }
      ],
      "geo": "Reino Unido"
-    },
-    {
-     "title": "xmen",
-     "traffic": "100+",
-     "url": "https://whitmanwire.com/feature/2026/12/11/to-me-my-x-men/",
-     "news": [
-      {
-       "title": "To Me, My X-Men",
-       "url": "https://whitmanwire.com/feature/2026/12/11/to-me-my-x-men/",
-       "source": "Whitman Wire"
-      },
-      {
-       "title": "Which Version of the X-Men Is in Avengers: Doomsday?",
-       "url": "https://getyourcomicon.co.uk/blog/2026/12/15/which-version-of-the-x-men-is-in-avengers-doomsday/",
-       "source": "Get Your Comic On"
-      }
-     ],
-     "geo": "México"
     }
    ]
   },
