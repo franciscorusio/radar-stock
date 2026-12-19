@@ -2,9 +2,9 @@
 
 **Página:** https://franciscorusio.github.io/radar-stock/
 
-Página web para analizar ventas y stock de un negocio en Chile: compra óptima por mes, productos para dejar de pedir, pronóstico de ventas, contabilidad, registro de actividad y tendencias de mercado (zona, Chile, mundo).
+Página web para analizar ventas y stock de un negocio en Chile: compra óptima por mes, productos para dejar de pedir, pronóstico de ventas, productos virales por rubro con ideas de promoción, contabilidad con IVA y gastos, punto de equilibrio, metas, alertas, calculadora de precios, registro de actividad y tendencias de mercado.
 
-**Datos reales:** todas las cifras salen de las planillas que sube el usuario o de fuentes públicas oficiales (Google Trends, Mercado Libre). Si falta un dato, la página lo dice en vez de inventarlo.
+**Datos reales:** todas las cifras salen de las planillas que sube el usuario o de fuentes públicas oficiales (Google Trends, YouTube, Mercado Libre, AliExpress). Si falta un dato, la página lo dice en vez de inventarlo.
 
 ---
 
@@ -26,11 +26,35 @@ Sin este paso la página funciona en **modo local**: las cuentas y los datos que
 6. **Configuración del proyecto (⚙) → Tus apps → Web (`</>`)**. Copia los valores de `firebaseConfig` en [`js/config.js`](js/config.js).
 7. Sube el cambio. Listo: login con Google, datos sincronizados en la nube y cada usuario ve solo lo suyo.
 
-## 3. Tendencias de mercado
+## 3. Tendencias y productos virales
 
-- **Google Trends (Chile y mundo):** el flujo [`.github/workflows/trends.yml`](.github/workflows/trends.yml) descarga las tendencias cada día y actualiza `data/trends.json`. Para correrlo de inmediato: pestaña **Actions → Actualizar tendencias → Run workflow**. (En *Settings → Actions → General* deja "Read and write permissions".)
-- **Mercado Libre Chile (opcional):** crea una app gratis en <https://developers.mercadolibre.cl>, y en el repositorio agrega los secretos `ML_CLIENT_ID` y `ML_CLIENT_SECRET` (*Settings → Secrets and variables → Actions*).
-- **Tu zona:** agrega una columna `sucursal` o `comuna` en tu planilla de ventas para ver qué se vende más en cada lugar. (Google no publica tendencias diarias por región dentro de Chile.)
+El flujo [`.github/workflows/trends.yml`](.github/workflows/trends.yml) corre cada día, descarga los datos y actualiza `data/trends.json` y `data/viral.json`. Para correrlo de inmediato: **Actions → Actualizar tendencias y virales → Run workflow**. (En *Settings → Actions → General* deja "Read and write permissions".)
+
+Cada fuente se activa agregando sus claves en **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Fuente | Qué aporta | Secretos | Cómo obtenerlos (gratis) |
+|---|---|---|---|
+| Google Trends | Búsquedas en alza en Chile y el mundo | ninguno | ya funciona |
+| YouTube | Videos de productos más vistos por rubro (últimos 14 días, Chile) | `YOUTUBE_API_KEY` | <https://console.cloud.google.com> → crear proyecto → *APIs y servicios* → habilitar **YouTube Data API v3** → *Credenciales* → crear **clave de API**. Cuota gratis: 10.000 unidades/día (el flujo usa ~1.600). |
+| Mercado Libre Chile | Más vendidos y búsquedas de mayor crecimiento por categoría | `ML_CLIENT_ID`, `ML_CLIENT_SECRET` | <https://developers.mercadolibre.cl> → *Mis aplicaciones* → crear aplicación → copiar App ID y Secret Key. |
+| AliExpress | Productos con más pedidos por rubro | `ALI_APP_KEY`, `ALI_APP_SECRET`, `ALI_TRACKING_ID` | Registrarse en <https://portals.aliexpress.com> (afiliados) y crear una app en <https://openservice.aliexpress.com>. La aprobación puede tardar días. |
+| TikTok / Amazon | — | — | No tienen API pública gratuita de tendencias. La página enlaza a TikTok Creative Center y Amazon Best Sellers para revisarlos a mano. |
+
+**Cómo se arma la recomendación (reglas, sin IA):** para cada rubro del negocio (detectado desde sus productos o elegido en Ajustes):
+- *Se vende mucho:* los más vendidos de Mercado Libre en la categoría que el negocio todavía no vende.
+- *Novedad con proyección:* búsquedas de mayor crecimiento en Mercado Libre; la proyección sube (inicial → media → alta) cuando YouTube, AliExpress o Google Trends confirman la misma tendencia. Sin Mercado Libre se usan los productos con más pedidos de AliExpress.
+- *Promoción:* texto con precio de referencia, pack con el producto más vendido del negocio en ese rubro, formato de video corto, hashtags y la próxima fecha comercial de Chile.
+
+Cada recomendación muestra su evidencia con enlace. No son garantía de venta.
+
+**Tu zona:** agrega una columna `sucursal` o `comuna` en tu planilla de ventas para ver qué se vende más en cada lugar. (Google no publica tendencias diarias por región dentro de Chile.)
+
+## Funciones de gestión
+
+- **Gastos y equilibrio:** registra gastos mensuales (arriendo, sueldos…) o únicos. Punto de equilibrio = gastos fijos ÷ margen bruto % (sin IVA).
+- **Contabilidad:** ventas netas, costo, margen, gastos, utilidad e IVA estimado por mes (en *Ajustes* indica si tus precios y costos incluyen IVA). El IVA crédito se estima con el costo de lo vendido: tu F29 real usa tus facturas de compra.
+- **Metas y alertas:** meta mensual con proyección de cierre; alertas de quiebre de stock, caídas de ventas, capital inmovilizado y meses bajo el equilibrio.
+- **Calculadora de precios:** precio = (costo + cargo fijo) ÷ ((1 − margen) ÷ 1,19 − comisión). Comisiones de tarjeta y Mercado Libre editables en *Ajustes*.
 
 ## 4. Formato de las planillas
 
@@ -68,8 +92,11 @@ css/styles.css    Diseño; colores en las variables de :root
 js/config.js      Firebase y datos del país/moneda
 js/store.js       Cuentas y guardado (Firebase o local)
 js/data.js        Lectura y validación de Excel/CSV
-js/analytics.js   Todos los cálculos (funciones puras)
-scripts/          Descarga de tendencias
+js/analytics.js   Cálculos de ventas y stock (funciones puras)
+js/finance.js     Gastos, IVA, equilibrio, metas, alertas y precios
+js/market.js      Recomendaciones de productos virales y calendario comercial
+data/rubros.json  Rubros y palabras clave (editable)
+scripts/          Descarga de tendencias y productos virales
 ```
 
 Para agregar una sección nueva al panel: añade una entrada en `NAV` y una función con el mismo id en `VIEWS` dentro de `js/app.js`.

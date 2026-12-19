@@ -1,0 +1,33 @@
+{
+ "updatedAt": "2026-12-19T02:48:17+00:00",
+ "sources": {
+  "youtube": {
+   "label": "YouTube",
+   "url": "https://www.youtube.com",
+   "note": "Fuente no conectada: agrega los secretos YOUTUBE_API_KEY al repositorio. Clave gratis en console.cloud.google.com (YouTube Data API v3)."
+  },
+  "ml": {
+   "label": "Mercado Libre Chile",
+   "url": "https://www.mercadolibre.cl",
+   "note": "Fuente no conectada: agrega los secretos ML_CLIENT_ID, ML_CLIENT_SECRET al repositorio. App gratis en developers.mercadolibre.cl."
+  },
+  "aliexpress": {
+   "label": "AliExpress",
+   "url": "https://www.aliexpress.com",
+   "note": "Fuente no conectada: agrega los secretos ALI_APP_KEY, ALI_APP_SECRET, ALI_TRACKING_ID al repositorio. Cuenta gratis en portals.aliexpress.com y app en openservice.aliexpress.com."
+  },
+  "tiktok": {
+   "label": "TikTok",
+   "url": "https://ads.tiktok.com/business/creativecenter",
+   "unavailable": true,
+   "note": "TikTok no ofrece una API pública y gratuita de productos en tendencia. Puedes revisarlos a mano en TikTok Creative Center (enlace)."
+  },
+  "amazon": {
+   "label": "Amazon",
+   "url": "https://www.amazon.com/gp/bestsellers",
+   "unavailable": true,
+   "note": "Amazon no ofrece una API gratuita de más vendidos (su API exige ser afiliado con ventas). Puedes revisar la lista Best Sellers a mano (enlace)."
+  }
+ },
+ "errors": []
+}

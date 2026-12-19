@@ -7,6 +7,8 @@ import { store } from './store.js';
 import { APP } from './config.js';
 import { SCHEMAS, readFile, validateRows, serialize, deserialize } from './data.js';
 import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js';
+import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js';
+import { detectRubros, recommend, commercialCalendar } from './market.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -32,6 +34,9 @@ const I = {
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   money: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  spark: '<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>',
+  receipt: '<path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+  tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
 };
 const icon = (k, sz = 18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
@@ -42,15 +47,42 @@ const NAV = [
   { id: 'compras', label: 'Compras del mes', icon: 'cart' },
   { id: 'eliminar', label: 'Dejar de pedir', icon: 'trash' },
   { id: 'pronostico', label: 'Pronóstico', icon: 'trend' },
+  { id: 'virales', label: 'Productos virales', icon: 'spark' },
   { id: 'mercado', label: 'Mercado y tendencias', icon: 'globe' },
   { sep: 'Gestión' },
   { id: 'contabilidad', label: 'Contabilidad', icon: 'money' },
+  { id: 'gastos', label: 'Gastos y equilibrio', icon: 'receipt' },
+  { id: 'precios', label: 'Calculadora de precios', icon: 'tag' },
   { id: 'datos', label: 'Cargar datos', icon: 'upload' },
   { id: 'registro', label: 'Registro de actividad', icon: 'list' },
   { id: 'ajustes', label: 'Ajustes', icon: 'gear' },
 ];
 
-const state = { S: null, user: null, profile: null, sales: [], stock: [], meta: {}, cfg: { ...DEFAULTS }, charts: [], trends: null };
+const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [] };
+
+// Todo lo que se calcula a partir de los datos, en un solo lugar
+function ctx() {
+  const cfg = state.cfg;
+  const s = summarize(state.sales, state.stock);
+  const plan = purchasePlan(state.sales, state.stock, cfg);
+  const elim = eliminationList(state.sales, state.stock, cfg);
+  const res = s ? resultadoMensual(s.months, state.gastos, cfg) : [];
+  const resComp = s ? resultadoMensual(s.completeMonths, state.gastos, cfg) : [];
+  const last12 = resComp.slice(-12);
+  const vn = last12.reduce((a, m) => a + m.ventasNetas, 0), mb = last12.reduce((a, m) => a + m.margenBruto, 0);
+  const margenNeto = vn > 0 ? mb / vn : null;
+  const fijos = gastosFijosMensuales(state.gastos);
+  const eq = puntoEquilibrio(fijos, margenNeto, cfg);
+  const metaInfo = s ? avanceMeta(cfg.metaMensual, s.months[s.months.length - 1], s.to, s.lastMonthComplete) : null;
+  const al = s ? alertas({ summary: s, plan, elim, gastos: state.gastos, cfg, metaInfo, eq }) : [];
+  return { s, plan, elim, res, margenNeto, fijos, eq, metaInfo, alerts: al };
+}
+function selectedRubros() {
+  if (Array.isArray(state.cfg.rubros) && state.cfg.rubros.length) return state.cfg.rubros;
+  const texts = [...state.sales.map((r) => `${r.producto} ${r.categoria || ''}`), ...state.stock.map((r) => `${r.producto || ''} ${r.categoria || ''}`)];
+  return detectRubros(state.rubros, [...new Set(texts)]).slice(0, 3);
+}
+const ALVL = { crit: '<span class="tag crit">● Urgente</span>', warn: '<span class="tag warn">▲ Atención</span>', info: '<span class="tag C">i Sugerencia</span>' };
 
 // ---------------- utilidades UI ----------------
 function toast(msg) {
@@ -110,6 +142,14 @@ function baseOpts(extra = {}) {
 const moneyTick = (v) => (Math.abs(v) >= 1e6 ? `$${nf1.format(v / 1e6)}M` : Math.abs(v) >= 1e3 ? `$${nf.format(v / 1e3)}k` : `$${v}`);
 
 // ---------------- VISTAS ----------------
+function metaCard(m) {
+  const w = Math.min(100, m.pct * 100), wp = Math.min(100, m.pctProy * 100);
+  return `<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>Meta de ventas del mes</h3><p class="card-sub">${m.complete ? 'Mes cerrado' : `Datos hasta el día ${m.dia} de ${m.dim} · proyección al ritmo actual`}</p></div>
+    <div style="text-align:right"><div class="stat"><span class="value" style="font-size:22px">${pct(m.pct)}</span></div><div class="faint small">${money(m.real)} de ${money(m.meta)}</div></div></div>
+    <div class="bar"><div class="bar-fill" style="width:${w}%"></div>${m.complete ? '' : `<div class="bar-proj" style="left:${w}%;width:${Math.max(0, wp - w)}%"></div>`}</div>
+    ${m.complete ? '' : `<p class="small ${m.pctProy >= 1 ? 'delta-up' : 'delta-down'}" style="margin:8px 0 0">Proyección de cierre: ${money(m.proyeccion)} (${pct(m.pctProy)} de la meta)</p>`}</div>`;
+}
+
 const VIEWS = {
   resumen() {
     const s = summarize(state.sales, state.stock);
@@ -118,8 +158,7 @@ const VIEWS = {
       emptyState('Aún no hay ventas cargadas', 'Sube tu planilla de ventas (Excel o CSV) y, si puedes, la de stock. StockRadar no muestra cifras inventadas: todo sale de tus archivos.');
     const ms = s.months, last = ms[ms.length - 1], prev = ms[ms.length - 2];
     const delta = s.lastMonthComplete && prev && prev.revenue > 0 ? (last.revenue - prev.revenue) / prev.revenue : null;
-    const plan = purchasePlan(state.sales, state.stock, state.cfg);
-    const elim = eliminationList(state.sales, state.stock, state.cfg);
+    const { plan, elim, margenNeto, metaInfo, alerts: al, eq } = ctx();
     const urgent = plan.rows.filter((r) => r.urgente).length;
     const buyCost = plan.rows.reduce((a, r) => a + (r.costo || 0), 0);
     const elimCap = elim.rows.filter((r) => r.level === 'eliminar').reduce((a, r) => a + (r.capital || 0), 0);
@@ -127,22 +166,20 @@ const VIEWS = {
       `<div class="grid g4" style="margin-bottom:18px">
         <div class="card stat"><div class="label">Ventas ${mLabel(last.month)}${s.lastMonthComplete ? '' : ` <span class="faint">(hasta el ${s.to.getDate()})</span>`}</div><div class="value">${money(last.revenue)}</div>
           <div class="hint">${delta == null ? (s.lastMonthComplete ? 'Sin mes anterior para comparar' : 'Mes incompleto: no se compara') : `<span class="${delta >= 0 ? 'delta-up' : 'delta-down'}">${delta >= 0 ? '▲' : '▼'} ${pct(Math.abs(delta))}</span> vs ${mLabel(prev.month)}`}</div></div>
-        <div class="card stat"><div class="label">Margen bruto (período)</div><div class="value">${pct(s.marginPct)}</div><div class="hint">${money(s.grossMargin)}${s.missingCost ? ` · ${nf.format(s.missingCost)} filas sin costo` : ''}</div></div>
+        <div class="card stat"><div class="label">Margen bruto (últ. 12 meses, sin IVA)</div><div class="value">${pct(margenNeto)}</div><div class="hint">${eq ? `Equilibrio: vender ${money(eq.conIva)}/mes` : 'Registra gastos para ver tu equilibrio'}</div></div>
         <div class="card stat"><div class="label">Compra sugerida próximo mes</div><div class="value">${state.stock.length ? money(buyCost) : '—'}</div><div class="hint">${state.stock.length ? `${urgent} producto(s) bajo punto de reorden` : 'Requiere planilla de stock'}</div></div>
         <div class="card stat"><div class="label">Capital en productos sin salida</div><div class="value">${state.stock.length ? money(elimCap) : '—'}</div><div class="hint">${state.stock.length ? `${elim.rows.filter((r) => r.level === 'eliminar').length} producto(s) para dejar de pedir` : 'Requiere planilla de stock'}</div></div>
       </div>
+      ${metaInfo ? metaCard(metaInfo) : ''}
       <div class="grid g3">
         <div class="card span2"><div class="card-head"><div><h3>Ventas por mes</h3><p class="card-sub">Ingresos en ${APP.currency}${s.lastMonthComplete ? '' : ` · ${mLabel(last.month)} incompleto (barra clara)`} · pasa el cursor para ver el detalle</p></div></div><div class="chart-box"><canvas id="cMonth"></canvas></div></div>
         <div class="card"><h3>Top productos</h3><p class="card-sub">Por ingresos en el período</p>
           <ul class="list">${s.products.slice(0, 7).map((p, i) => `<li><span><span class="faint">${i + 1}.</span> ${esc(p.producto)}</span><b class="num">${money(p.revenue)}</b></li>`).join('')}</ul></div>
         <div class="card span2"><h3>Ventas por categoría</h3><p class="card-sub">Ingresos del período</p><div class="chart-box"><canvas id="cCat"></canvas></div></div>
-        <div class="card"><h3>Acciones recomendadas</h3><p class="card-sub">Según tus datos de hoy</p><ul class="list">
-          ${state.stock.length ? `
-          <li><span>${urgent ? '<span class="tag crit">● Urgente</span>' : '<span class="tag good">✓ OK</span>'} Reponer stock</span><a href="#" data-go="compras">${urgent} SKU →</a></li>
-          <li><span><span class="tag warn">▲ Revisar</span> Sin rotación</span><a href="#" data-go="eliminar">${elim.rows.length} SKU →</a></li>` :
-          '<li><span class="muted">Sube tu planilla de stock para ver compras y eliminaciones.</span></li>'}
-          <li><span><span class="tag A">↗</span> Pronóstico 3 meses</span><a href="#" data-go="pronostico">Ver →</a></li>
-          <li><span><span class="tag B">◎</span> Tendencias Chile</span><a href="#" data-go="mercado">Ver →</a></li>
+        <div class="card"><h3>Alertas</h3><p class="card-sub">Lo que conviene resolver primero</p><ul class="list">
+          ${al.length ? al.slice(0, 7).map((a) => `<li style="align-items:flex-start"><span style="white-space:normal">${ALVL[a.level]} ${esc(a.text)}</span><a href="#" data-go="${a.go}" style="flex:none">Ver →</a></li>`).join('') : '<li><span><span class="tag good">✓ OK</span> Sin alertas por ahora</span></li>'}
+          ${state.stock.length ? '' : '<li><span class="muted">Sube tu planilla de stock para activar las alertas de quiebre.</span></li>'}
+          <li><span><span class="tag B">✦</span> Productos virales para tu rubro</span><a href="#" data-go="virales">Ver →</a></li>
         </ul></div>
       </div><p class="faint small" style="margin-top:16px">${dataSourceNote()}</p>`;
   },
@@ -272,22 +309,29 @@ const VIEWS = {
   },
 
   contabilidad() {
-    const s = summarize(state.sales, state.stock);
-    if (!s) return header('Contabilidad', 'Ingresos, costos y margen') + emptyState('Sin movimientos', 'Carga tus ventas para ver tu estado de resultados mensual.');
-    const rows = [...s.months].reverse();
-    state._export = () => exportXlsx(s.months.map((m) => ({ Mes: m.month, Ingresos: Math.round(m.revenue), Costo: Math.round(m.cost), 'Margen bruto': Math.round(m.margin), 'Margen %': m.revenue ? Math.round((m.margin / m.revenue) * 1000) / 10 : null, Unidades: m.units, 'Líneas de venta': m.lines, 'Filas sin costo': m.costMissing })), 'contabilidad');
-    return header('Contabilidad', `Del ${fdate(s.from)} al ${fdate(s.to)}`, `<button class="btn btn-sm" data-export>${icon('upload', 15)} Descargar Excel</button>`) +
-      (s.missingCost ? `<div class="banner">${nf.format(s.missingCost)} filas de venta no tienen costo (ni en la venta ni en la planilla de stock): su costo no se suma y el margen se calcula solo sobre ventas con costo conocido.</div>` : '') +
+    const { s, res, margenNeto } = ctx();
+    if (!s) return header('Contabilidad', 'Ingresos, costos, gastos y utilidad') + emptyState('Sin movimientos', 'Carga tus ventas para ver tu estado de resultados mensual.');
+    const c = state.cfg, rows = [...res].reverse();
+    const sum = (k) => res.reduce((a, m) => a + m[k], 0);
+    const lastC = resultadoMensual(s.completeMonths.slice(-1), state.gastos, c)[0];
+    state._export = () => exportXlsx(res.map((m) => ({ Mes: m.month, 'Ventas (como en tus boletas)': Math.round(m.revenue), 'Ventas netas': Math.round(m.ventasNetas), 'Costo neto': Math.round(m.costoNeto), 'Margen bruto': Math.round(m.margenBruto), Gastos: Math.round(m.gastos), 'Utilidad': Math.round(m.utilidad), 'IVA débito': Math.round(m.ivaDebito), 'IVA crédito (estim.)': Math.round(m.ivaCredito), Unidades: m.units, 'Filas sin costo': m.costMissing })), 'contabilidad');
+    return header('Contabilidad', `Del ${fdate(s.from)} al ${fdate(s.to)} · montos netos (sin IVA)`, `<button class="btn btn-sm" data-export>${icon('upload', 15)} Descargar Excel</button>`) +
+      `<div class="banner info">Según tus ajustes, tus precios de venta ${c.preciosConIva ? '<b>incluyen</b>' : '<b>no incluyen</b>'} IVA y tus costos ${c.costosConIva ? '<b>incluyen</b>' : '<b>son netos</b>'}. Cámbialo en <a href="#" data-go="ajustes">Ajustes</a> si no es así.</div>` +
+      (s.missingCost ? `<div class="banner">${nf.format(s.missingCost)} filas de venta no tienen costo: su costo no se suma.</div>` : '') +
       `<div class="grid g4" style="margin-bottom:18px">
-        <div class="card stat"><div class="label">Ingresos totales</div><div class="value">${money(s.revenue)}</div><div class="hint">${nf.format(s.units)} unidades</div></div>
-        <div class="card stat"><div class="label">Costo de ventas</div><div class="value">${money(s.cost)}</div><div class="hint">Costo de lo vendido</div></div>
-        <div class="card stat"><div class="label">Margen bruto</div><div class="value">${money(s.grossMargin)}</div><div class="hint">${pct(s.marginPct)}</div></div>
-        <div class="card stat"><div class="label">${s.avgTicket != null ? 'Ticket promedio' : 'Valor del inventario'}</div><div class="value">${s.avgTicket != null ? money(s.avgTicket) : state.stock.length ? money(s.inventoryValue) : '—'}</div><div class="hint">${s.avgTicket != null ? `${nf.format(s.tickets)} boletas` : 'Stock × costo'}</div></div>
+        <div class="card stat"><div class="label">Ventas netas (período)</div><div class="value">${money(sum('ventasNetas'))}</div><div class="hint">${nf.format(s.units)} unidades${s.avgTicket != null ? ` · ticket ${money(s.avgTicket)}` : ''}</div></div>
+        <div class="card stat"><div class="label">Margen bruto</div><div class="value">${money(sum('margenBruto'))}</div><div class="hint">${pct(margenNeto)} en los últimos 12 meses</div></div>
+        <div class="card stat"><div class="label">Gastos registrados</div><div class="value">${money(sum('gastos'))}</div><div class="hint">${state.gastos.length ? `${state.gastos.length} gasto(s)` : '<a href="#" data-go="gastos">Agregar gastos →</a>'}</div></div>
+        <div class="card stat"><div class="label">Utilidad del período</div><div class="value ${sum('utilidad') < 0 ? 'delta-down' : ''}">${money(sum('utilidad'))}</div><div class="hint">Margen bruto − gastos</div></div>
       </div>
-      <div class="card"><h3>Estado de resultados mensual</h3><p class="card-sub">No incluye gastos fijos (arriendo, sueldos); agrégalos en tu contabilidad formal.</p>
-      <div class="table-wrap"><table><thead><tr><th>Mes</th><th class="r">Ingresos</th><th class="r">Costo</th><th class="r">Margen bruto</th><th class="r">Margen %</th><th class="r">Unidades</th></tr></thead><tbody>
-      ${rows.map((m) => `<tr><td>${mLabel(m.month)}</td><td class="r">${money(m.revenue)}</td><td class="r">${money(m.cost)}${m.costMissing ? ' <span class="tag warn" title="Filas sin costo">!</span>' : ''}</td><td class="r">${money(m.margin)}</td><td class="r">${m.revenue ? pct(m.margin / m.revenue) : '—'}</td><td class="r">${nf.format(m.units)}</td></tr>`).join('')}
-      <tr><td><b>Total</b></td><td class="r"><b>${money(s.revenue)}</b></td><td class="r"><b>${money(s.cost)}</b></td><td class="r"><b>${money(s.grossMargin)}</b></td><td class="r"><b>${pct(s.marginPct)}</b></td><td class="r"><b>${nf.format(s.units)}</b></td></tr>
+      ${lastC ? `<div class="card" style="margin-bottom:18px"><h3>IVA estimado · ${mLabel(lastC.month)}</h3><p class="card-sub">Referencia para tu F29; tu contador usa las facturas de compra reales del mes, no el costo de lo vendido.</p>
+        <div class="grid g3"><div class="stat"><div class="label">IVA débito (ventas)</div><div class="value" style="font-size:22px">${money(lastC.ivaDebito)}</div></div>
+        <div class="stat"><div class="label">IVA crédito estimado (costo de lo vendido)</div><div class="value" style="font-size:22px">${money(lastC.ivaCredito)}</div></div>
+        <div class="stat"><div class="label">IVA a pagar estimado</div><div class="value" style="font-size:22px">${money(lastC.ivaPagar)}</div></div></div></div>` : ''}
+      <div class="card"><h3>Estado de resultados mensual</h3><p class="card-sub">Montos netos. Gastos según lo registrado en "Gastos y equilibrio".</p>
+      <div class="table-wrap"><table><thead><tr><th>Mes</th><th class="r">Ventas netas</th><th class="r">Costo</th><th class="r">Margen bruto</th><th class="r">Margen %</th><th class="r">Gastos</th><th class="r">Utilidad</th><th class="r">IVA débito</th></tr></thead><tbody>
+      ${rows.map((m) => `<tr><td>${mLabel(m.month)}${m.month === s.months[s.months.length - 1].month && !s.lastMonthComplete ? ' <span class="faint">(parcial)</span>' : ''}</td><td class="r">${money(m.ventasNetas)}</td><td class="r">${money(m.costoNeto)}${m.costMissing ? ' <span class="tag warn" title="Filas sin costo">!</span>' : ''}</td><td class="r">${money(m.margenBruto)}</td><td class="r">${m.ventasNetas ? pct(m.margenBruto / m.ventasNetas) : '—'}</td><td class="r">${money(m.gastos)}</td><td class="r ${m.utilidad < 0 ? 'delta-down' : ''}">${money(m.utilidad)}</td><td class="r">${money(m.ivaDebito)}</td></tr>`).join('')}
+      <tr><td><b>Total</b></td><td class="r"><b>${money(sum('ventasNetas'))}</b></td><td class="r"><b>${money(sum('costoNeto'))}</b></td><td class="r"><b>${money(sum('margenBruto'))}</b></td><td class="r"><b>${sum('ventasNetas') ? pct(sum('margenBruto') / sum('ventasNetas')) : '—'}</b></td><td class="r"><b>${money(sum('gastos'))}</b></td><td class="r"><b>${money(sum('utilidad'))}</b></td><td class="r"><b>${money(sum('ivaDebito'))}</b></td></tr>
       </tbody></table></div></div>`;
   },
 
@@ -315,6 +359,135 @@ const VIEWS = {
     });
   },
 
+  virales() {
+    const sel = selectedRubros();
+    const v = state.viral?.sources || {};
+    const prods = [...new Set([...state.sales.map((r) => r.producto), ...state.stock.map((r) => r.producto).filter(Boolean)])];
+    const s = summarize(state.sales, state.stock);
+    const topSellerByRubro = {};
+    if (s) for (const id of sel) { const r = state.rubros.find((x) => x.id === id); const p = s.products.find((pp) => detectRubros([r], [`${pp.producto} ${pp.categoria}`]).length); if (p) topSellerByRubro[id] = p.producto; }
+    const recs = recommend({ rubros: state.rubros, selected: sel, viral: state.viral, trends: state.trends, productNames: prods, topSellerByRubro });
+    const ev = commercialCalendar().slice(0, 4);
+    const src = (k) => v[k] || {};
+    const status = ['youtube', 'ml', 'aliexpress', 'tiktok', 'amazon'].map((k) => {
+      const x = src(k);
+      const ok = x.fetchedAt && !x.unavailable;
+      return `<li><span>${ok ? '<span class="tag good">✓ Conectado</span>' : x.unavailable ? '<span class="tag C">— Sin API gratis</span>' : '<span class="tag warn">○ Pendiente</span>'} <b>${esc(x.label || k)}</b></span><span class="faint small" style="white-space:normal;text-align:right">${ok ? `actualizado ${fdatetime(x.fetchedAt)}` : esc((x.note || '').split('.')[0])}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">abrir</a>` : ''}</span></li>`;
+    }).join('');
+    const evBlock = (e) => `<div class="ev"><span class="faint small">${esc(e.src)}</span> <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a></div>`;
+    const recCard = (x, kind) => `<div class="rec">${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<div style="min-width:0">
+      <div class="rec-title">${kind === 'nov' ? `<span class="tag ${x.projection === 'Alta' ? 'good' : x.projection === 'Media' ? 'warn' : 'C'}">Proyección ${x.projection.toLowerCase()}</span> ` : '<span class="tag A">Se vende mucho</span> '}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.price ? ` <span class="muted">· ${money(x.price)}</span>` : ''}</div>
+      ${x.evidence.map(evBlock).join('')}<div class="promo"><b>Cómo promocionarlo:</b> ${esc(x.promo)}</div></div></div>`;
+    const rubroBlock = (r) => `<div class="card" style="margin-bottom:18px"><h3>${esc(r.rubro.nombre)}</h3>
+      <div class="grid g2" style="margin-top:12px"><div><h4 class="sub-h">Ya se vende mucho en tu categoría</h4>${r.best.length ? r.best.map((x) => recCard(x, 'best')).join('') : `<p class="muted small">${r.mlConnected ? (r.catsFound ? 'Ya vendes los más vendidos de esta categoría, o no hay datos hoy.' : 'Mercado Libre no tiene una categoría equivalente.') : 'Se activa al conectar Mercado Libre (ver README).'}</p>`}</div>
+      <div><h4 class="sub-h">Novedad con proyección</h4>${r.novelties.length ? r.novelties.map((x) => recCard(x, 'nov')).join('') : '<p class="muted small">Se activa al conectar Mercado Libre o AliExpress (ver README).</p>'}</div></div>
+      ${r.videos.length ? `<h4 class="sub-h" style="margin-top:16px">Videos más virales del rubro (últimos 14 días, YouTube Chile)</h4><div class="vids">${r.videos.map((x) => `<a class="vid" href="${esc(x.url)}" target="_blank" rel="noopener">${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="vid-t">${esc(x.title)}</span><span class="faint small">${nf.format(x.viewsPerDay)} vistas/día · ${esc(x.channel)}</span></a>`).join('')}</div>` : ''}</div>`;
+    const noRub = !sel.length;
+    return header('Productos virales', 'Qué se vende y qué está despegando en tu rubro, con datos reales de cada plataforma') +
+      `<div class="grid g2" style="margin-bottom:18px"><div class="card"><h3>Fuentes</h3><p class="card-sub">Se actualizan solas una vez al día</p><ul class="list">${status}</ul></div>
+       <div class="card"><h3>Próximas fechas comerciales</h3><p class="card-sub">Para planificar compras y campañas</p><ul class="list">${ev.map((e) => `<li><span>${esc(e.name)}${e.approx ? ' <span class="faint small">(aprox.)</span>' : ''}</span><span class="muted">${e.date.toLocaleDateString(APP.locale, { day: 'numeric', month: 'short' })} · en ${e.days} días</span></li>`).join('')}</ul></div></div>
+      <div class="banner info">Rubros analizados: <b>${noRub ? 'ninguno' : sel.map((id) => esc(state.rubros.find((r) => r.id === id)?.nombre)).join(', ')}</b>${Array.isArray(state.cfg.rubros) && state.cfg.rubros.length ? '' : ' (detectados desde tus productos)'}. Cámbialos en <a href="#" data-go="ajustes">Ajustes</a>. Las recomendaciones se basan en reglas: cruzan señales de varias plataformas y muestran su evidencia; no son una garantía de venta.</div>
+      ${noRub ? emptyState('Elige tu rubro', 'Sube tus ventas para detectarlo automáticamente, o elígelo en Ajustes.', false) : recs.map(rubroBlock).join('')}`;
+  },
+
+  gastos() {
+    const { fijos, eq, margenNeto, s } = ctx();
+    const mk = s ? s.months[s.months.length - 1].month : `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
+    const g = [...state.gastos].sort((a, b) => (a.tipo === b.tipo ? b.monto - a.monto : a.tipo === 'mensual' ? -1 : 1));
+    const lastComp = s && s.completeMonths.length ? s.completeMonths[s.completeMonths.length - 1] : null;
+    return header('Gastos y punto de equilibrio', 'Tus costos fijos y cuánto necesitas vender para no perder') +
+      `<div class="grid g3" style="margin-bottom:18px">
+        <div class="card stat"><div class="label">Gastos fijos mensuales</div><div class="value">${money(fijos)}</div><div class="hint">${state.gastos.filter((x) => x.tipo === 'mensual' && !x.hasta).length} gasto(s) recurrentes</div></div>
+        <div class="card stat"><div class="label">Punto de equilibrio</div><div class="value">${eq ? money(eq.conIva) : '—'}</div><div class="hint">${eq ? `ventas al mes${state.cfg.preciosConIva ? ' (con IVA)' : ''} · margen ${pct(margenNeto)}` : margenNeto == null ? 'Necesita ventas con costo' : 'Agrega gastos mensuales'}</div></div>
+        <div class="card stat"><div class="label">${lastComp ? `Ventas ${mLabel(lastComp.month)}` : 'Último mes'}</div><div class="value">${lastComp ? money(lastComp.revenue) : '—'}</div><div class="hint">${eq && lastComp ? (lastComp.revenue >= eq.conIva ? `<span class="delta-up">▲ ${money(lastComp.revenue - eq.conIva)} sobre el equilibrio</span>` : `<span class="delta-down">▼ faltaron ${money(eq.conIva - lastComp.revenue)}</span>`) : 'Comparación con el equilibrio'}</div></div>
+      </div>
+      <div class="grid g3">
+        <div class="card"><h3>Agregar gasto</h3><form id="gForm">
+          <div class="field"><label for="gN">Nombre</label><input id="gN" required maxlength="60" placeholder="Ej: Arriendo local"></div>
+          <div class="field"><label for="gC">Categoría</label><select id="gC">${GASTO_CATS.map((c) => `<option>${c}</option>`).join('')}</select></div>
+          <div class="field"><label for="gM">Monto (CLP)</label><input id="gM" type="number" min="1" step="1" required placeholder="450000"></div>
+          <div class="field"><label for="gT">Tipo</label><select id="gT"><option value="mensual">Mensual (se repite)</option><option value="unico">Único (un solo mes)</option></select></div>
+          <div class="field"><label for="gD" id="gDl">Desde el mes</label><input id="gD" type="month" value="${mk}" required></div>
+          <button class="btn btn-primary btn-block" type="submit">Agregar</button></form></div>
+        <div class="card span2"><h3>Tus gastos</h3><p class="card-sub">Los mensuales se suman cada mes desde su inicio. "Terminar" deja de contarlo desde el mes actual, sin borrar el historial.</p>
+          ${g.length ? `<div class="table-wrap"><table><thead><tr><th>Gasto</th><th>Categoría</th><th>Tipo</th><th class="r">Monto</th><th></th></tr></thead><tbody>${g.map((x) => `<tr><td>${esc(x.nombre)}</td><td>${esc(x.categoria)}</td><td>${x.tipo === 'mensual' ? `Mensual desde ${mLabel(x.desde)}${x.hasta ? ` hasta ${mLabel(x.hasta)}` : ''}` : `Único · ${mLabel(x.mes)}`}</td><td class="r">${money(x.monto)}</td><td class="r">${x.tipo === 'mensual' && !x.hasta ? `<button class="btn btn-sm" data-gend="${esc(x.id)}">Terminar</button> ` : ''}<button class="btn btn-sm btn-ghost" data-gdel="${esc(x.id)}" aria-label="Eliminar">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Aún no registras gastos.</p>'}
+          <details class="how"><summary>¿Cómo se calcula el equilibrio?</summary><p>Ventas netas necesarias = gastos fijos mensuales ÷ margen bruto % (últimos 12 meses completos, sin IVA). ${state.cfg.preciosConIva ? 'Se muestra con IVA para compararlo con lo que cobras.' : ''} Es el mínimo que debes vender cada mes para no perder plata.</p></details></div>
+      </div>`;
+  },
+  'gastos:after'() {
+    const t = $('#gT'), lbl = $('#gDl');
+    t.onchange = () => { lbl.textContent = t.value === 'mensual' ? 'Desde el mes' : 'Mes del gasto'; };
+    const save = async (msg) => { await state.S.saveDataset(state.user.uid, 'gastos', state.gastos, { fileName: 'gastos' }); log('gastos', msg); render('gastos'); };
+    $('#gForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const monto = Math.round(Number($('#gM').value));
+      if (!(monto > 0)) return toast('Ingresa un monto válido');
+      const g = { id: Math.random().toString(36).slice(2, 10), nombre: $('#gN').value.trim(), categoria: $('#gC').value, monto, tipo: t.value };
+      if (g.tipo === 'mensual') g.desde = $('#gD').value; else g.mes = $('#gD').value;
+      state.gastos.push(g);
+      await save(`Agregó gasto ${g.tipo}: ${g.nombre} ${money(g.monto)}`);
+      toast('Gasto agregado');
+    };
+    document.querySelectorAll('[data-gdel]').forEach((b) => (b.onclick = async () => {
+      const g = state.gastos.find((x) => x.id === b.dataset.gdel); if (!g) return;
+      state.gastos = state.gastos.filter((x) => x !== g);
+      await save(`Eliminó gasto: ${g.nombre}`); toast('Gasto eliminado');
+    }));
+    document.querySelectorAll('[data-gend]').forEach((b) => (b.onclick = async () => {
+      const g = state.gastos.find((x) => x.id === b.dataset.gend); if (!g) return;
+      const d = new Date(); d.setMonth(d.getMonth() - 1);
+      g.hasta = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      if (g.hasta < g.desde) state.gastos = state.gastos.filter((x) => x !== g);
+      await save(`Terminó gasto mensual: ${g.nombre}`); toast('Gasto terminado');
+    }));
+  },
+
+  precios() {
+    const c = state.cfg;
+    const s = summarize(state.sales, state.stock);
+    const costBy = new Map(state.stock.map((x) => [x.sku, x.costo_unitario]));
+    const rows = s ? s.products.map((p) => {
+      const cost = costBy.get(p.sku) ?? (p.units ? p.cost / p.units : null);
+      const avg = p.units ? p.revenue / p.units : null;
+      return { ...p, costoNeto: cost ? netoCosto(cost, c) : null, precioProm: avg };
+    }).filter((p) => p.costoNeto) : [];
+    return header('Calculadora de precios', 'Precio de venta según costo, margen, IVA y comisiones') +
+      `<div class="grid g2" style="margin-bottom:18px"><div class="card"><h3>Calcular un precio</h3><form id="pForm" onsubmit="return false">
+        <div class="grid g2" style="gap:12px">
+          <div class="field"><label for="pC">Costo unitario neto (CLP)</label><input id="pC" type="number" min="0" step="1" value="10000"></div>
+          <div class="field"><label for="pM">Margen deseado (% sobre precio sin IVA)</label><input id="pM" type="number" min="0" max="90" step="1" value="${c.margenObjetivo}"></div>
+          <div class="field"><label for="pCh">Canal de venta</label><select id="pCh"><option value="tienda">Tienda (efectivo/transferencia)</option><option value="tarjeta">Tienda con tarjeta</option><option value="ml">Mercado Libre</option></select></div>
+          <div class="field"><label for="pF">Cargo fijo por unidad (envío, bolsa…)</label><input id="pF" type="number" min="0" step="1" value="0"></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin:4px 0 0"><input type="checkbox" id="pI" ${c.preciosConIva ? 'checked' : ''} style="width:auto"> Cobro IVA (19%) en el precio</label></form></div>
+       <div class="card"><h3>Resultado</h3><div id="pOut"></div><p class="faint small" style="margin-top:10px">Comisiones según tus <a href="#" data-go="ajustes">Ajustes</a>: tarjeta ${nf1.format(c.comisionTarjeta)}% · Mercado Libre ${nf1.format(c.comisionML)}%${c.cargoFijoML ? ` + ${money(c.cargoFijoML)}` : ''}. Revisa la comisión real de tu categoría en Mercado Libre.</p></div></div>
+      <div class="card"><h3>Tus productos</h3><p class="card-sub">Precio promedio cobrado vs. precio sugerido para un margen de ${nf.format(c.margenObjetivo)}% en tienda</p>
+      ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>Producto</th><th class="r">Costo neto</th><th class="r">Precio prom.</th><th class="r">Margen actual</th><th class="r">Precio sugerido</th><th class="r">Sugerido ML</th></tr></thead><tbody>
+      ${rows.slice(0, 200).map((p) => {
+        const actual = p.precioProm ? desglosePrecio({ precio: p.precioProm, costoNeto: p.costoNeto, conIva: !!c.preciosConIva }) : null;
+        const sug = precioSugerido({ costoNeto: p.costoNeto, margen: c.margenObjetivo / 100, conIva: !!c.preciosConIva });
+        const sml = precioSugerido({ costoNeto: p.costoNeto, margen: c.margenObjetivo / 100, comision: c.comisionML / 100, fijo: c.cargoFijoML, conIva: !!c.preciosConIva });
+        const low = actual && actual.margen < c.margenObjetivo / 100;
+        return `<tr><td>${esc(p.producto)}<div class="faint small">${esc(p.sku)}</div></td><td class="r">${money(p.costoNeto)}</td><td class="r">${money(p.precioProm)}</td><td class="r ${low ? 'delta-down' : ''}">${actual ? pct(actual.margen) : '—'}</td><td class="r"><b>${sug ? money(Math.ceil(sug.precio / 10) * 10) : '—'}</b></td><td class="r">${sml ? money(Math.ceil(sml.precio / 10) * 10) : '—'}</td></tr>`;
+      }).join('')}</tbody></table></div>` : '<p class="muted">Sube ventas y stock con costos para comparar tus precios.</p>'}</div>`;
+  },
+  'precios:after'() {
+    const c = state.cfg;
+    const calc = () => {
+      const ch = $('#pCh').value;
+      const com = ch === 'tarjeta' ? c.comisionTarjeta / 100 : ch === 'ml' ? c.comisionML / 100 : 0;
+      const fijo = Number($('#pF').value || 0) + (ch === 'ml' ? Number(c.cargoFijoML || 0) : 0);
+      const r = precioSugerido({ costoNeto: Number($('#pC').value), margen: Number($('#pM').value) / 100, comision: com, fijo, conIva: $('#pI').checked });
+      $('#pOut').innerHTML = r ? `<div class="stat"><div class="label">Precio sugerido al cliente</div><div class="value">${money(Math.ceil(r.precio / 10) * 10)}</div></div>
+        <ul class="list"><li><span>Precio sin IVA</span><span class="num">${money(r.neto)}</span></li><li><span>IVA</span><span class="num">${money(r.iva)}</span></li>
+        <li><span>Comisión</span><span class="num">−${money(r.comision)}</span></li><li><span>Cargo fijo</span><span class="num">−${money(r.fijo)}</span></li>
+        <li><span>Costo</span><span class="num">−${money(r.costoNeto)}</span></li><li><b>Ganancia por unidad</b><b class="num">${money(r.ganancia)} (${pct(r.margen)})</b></li></ul>`
+        : '<p class="muted">Con esa comisión y margen no hay precio posible: baja el margen deseado.</p>';
+    };
+    ['#pC', '#pM', '#pCh', '#pF', '#pI'].forEach((id) => { $(id).oninput = calc; $(id).onchange = calc; });
+    calc();
+  },
+
   registro() {
     return header('Registro de actividad', 'Todo lo que se ha hecho en tu cuenta') + '<div class="card"><div id="logBox"><span class="loader"></span></div></div>';
   },
@@ -327,20 +500,40 @@ const VIEWS = {
   ajustes() {
     const c = state.cfg;
     const opt = (v, cur, lbl) => `<option value="${v}" ${Number(cur) === v ? 'selected' : ''}>${lbl}</option>`;
-    return header('Ajustes', 'Parámetros de las recomendaciones') + `<div class="card" style="max-width:640px"><form id="cfgForm">
-      <div class="field"><label>Nivel de servicio (probabilidad de no quedarse sin stock)</label><select name="serviceLevel">${[0.8, 0.85, 0.9, 0.95, 0.975, 0.99].map((v) => opt(v, c.serviceLevel, pct(v))).join('')}</select></div>
-      <div class="field"><label>Días sin ventas para "dejar de pedir"</label><input name="deadDays" type="number" min="15" max="720" value="${c.deadDays}"></div>
-      <div class="field"><label>Meses de cobertura considerados sobre-stock</label><input name="maxCoverMonths" type="number" min="1" max="36" step="0.5" value="${c.maxCoverMonths}"></div>
-      <div class="field"><label>Días de reposición a suponer si la planilla no los trae</label><input name="defaultLeadDays" type="number" min="1" max="180" value="${c.defaultLeadDays}"></div>
-      <button class="btn btn-primary" type="submit">Guardar ajustes</button></form></div>`;
+    const auto = !(Array.isArray(c.rubros) && c.rubros.length);
+    const sel = new Set(selectedRubros());
+    return header('Ajustes', 'Parámetros del negocio y de las recomendaciones') + `<form id="cfgForm"><div class="grid g2">
+      <div class="card"><h3>Tu negocio</h3>
+        <div class="field"><label>Rubros (para productos virales)</label><div class="checks">${state.rubros.map((r) => `<label class="chk"><input type="checkbox" name="rubro" value="${r.id}" ${sel.has(r.id) ? 'checked' : ''}> ${esc(r.nombre)}</label>`).join('')}</div>
+          <div class="faint small" style="margin-top:6px">${auto ? 'Marcados automáticamente según tus productos. Al guardar quedan fijos.' : 'Elegidos por ti.'}</div></div>
+        <div class="field"><label for="metaMensual">Meta de ventas mensual (CLP, como cobras)</label><input id="metaMensual" name="metaMensual" type="number" min="0" step="1000" value="${c.metaMensual || ''}" placeholder="0 = sin meta"></div>
+        <label class="chk"><input type="checkbox" name="preciosConIva" ${c.preciosConIva ? 'checked' : ''}> Mis precios de venta incluyen IVA</label>
+        <label class="chk"><input type="checkbox" name="costosConIva" ${c.costosConIva ? 'checked' : ''}> Mis costos en la planilla incluyen IVA</label>
+      </div>
+      <div class="card"><h3>Precios y comisiones</h3>
+        <div class="field"><label for="margenObjetivo">Margen objetivo (% sobre precio sin IVA)</label><input id="margenObjetivo" name="margenObjetivo" type="number" min="0" max="90" value="${c.margenObjetivo}"></div>
+        <div class="field"><label for="comisionTarjeta">Comisión tarjetas (%)</label><input id="comisionTarjeta" name="comisionTarjeta" type="number" min="0" max="20" step="0.01" value="${c.comisionTarjeta}"></div>
+        <div class="field"><label for="comisionML">Comisión Mercado Libre (%)</label><input id="comisionML" name="comisionML" type="number" min="0" max="40" step="0.1" value="${c.comisionML}"></div>
+        <div class="field"><label for="cargoFijoML">Cargo fijo Mercado Libre por unidad (CLP)</label><input id="cargoFijoML" name="cargoFijoML" type="number" min="0" step="1" value="${c.cargoFijoML}"></div>
+      </div>
+      <div class="card"><h3>Stock</h3>
+        <div class="field"><label>Nivel de servicio (probabilidad de no quedarse sin stock)</label><select name="serviceLevel">${[0.8, 0.85, 0.9, 0.95, 0.975, 0.99].map((v) => opt(v, c.serviceLevel, pct(v))).join('')}</select></div>
+        <div class="field"><label>Días sin ventas para "dejar de pedir"</label><input name="deadDays" type="number" min="15" max="720" value="${c.deadDays}"></div>
+        <div class="field"><label>Meses de cobertura considerados sobre-stock</label><input name="maxCoverMonths" type="number" min="1" max="36" step="0.5" value="${c.maxCoverMonths}"></div>
+        <div class="field"><label>Días de reposición a suponer si la planilla no los trae</label><input name="defaultLeadDays" type="number" min="1" max="180" value="${c.defaultLeadDays}"></div>
+      </div></div>
+      <button class="btn btn-primary" type="submit" style="margin-top:18px">Guardar ajustes</button></form>`;
   },
   'ajustes:after'() {
     $('#cfgForm').onsubmit = async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      for (const [k, v] of fd) state.cfg[k] = Number(v);
+      const f = e.target;
+      for (const k of ['serviceLevel', 'deadDays', 'maxCoverMonths', 'defaultLeadDays', 'margenObjetivo', 'comisionTarjeta', 'comisionML', 'cargoFijoML', 'metaMensual']) state.cfg[k] = Number(f.elements[k].value || 0);
+      state.cfg.preciosConIva = f.elements.preciosConIva.checked ? 1 : 0;
+      state.cfg.costosConIva = f.elements.costosConIva.checked ? 1 : 0;
+      state.cfg.rubros = [...f.querySelectorAll('input[name=rubro]:checked')].map((x) => x.value);
       await state.S.saveSettings(state.user.uid, state.cfg);
-      log('ajustes', `Ajustes guardados: servicio ${pct(state.cfg.serviceLevel)}, ${state.cfg.deadDays} días sin venta, cobertura ${state.cfg.maxCoverMonths} meses, reposición ${state.cfg.defaultLeadDays} días`);
+      log('ajustes', `Ajustes guardados: meta ${money(state.cfg.metaMensual)}, margen objetivo ${state.cfg.margenObjetivo}%, rubros ${state.cfg.rubros.join(', ') || 'automáticos'}, servicio ${pct(state.cfg.serviceLevel)}`);
       toast('Ajustes guardados');
     };
   },
@@ -381,7 +574,8 @@ async function handleFile(kind, file) {
 
 // ---------------- navegación ----------------
 function renderNav(active) {
-  $('#nav').innerHTML = NAV.map((n) => (n.sep ? `<div class="nav-sep">${n.sep}</div>` : `<button class="navbtn ${n.id === active ? 'active' : ''}" data-go="${n.id}">${icon(n.icon)}${n.label}</button>`)).join('');
+  const crit = state.sales.length ? ctx().alerts.filter((a) => a.level === 'crit').length : 0;
+  $('#nav').innerHTML = NAV.map((n) => (n.sep ? `<div class="nav-sep">${n.sep}</div>` : `<button class="navbtn ${n.id === active ? 'active' : ''}" data-go="${n.id}">${icon(n.icon)}${n.label}${n.id === 'resumen' && crit ? `<span class="badge" title="Alertas urgentes">${crit}</span>` : ''}</button>`)).join('');
 }
 function render(view) {
   if (!VIEWS[view]) view = 'resumen';
@@ -419,10 +613,13 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
     const av = $('#meAvatar');
     if (u.photo) { const i = new Image(); i.src = u.photo; i.alt = ''; i.referrerPolicy = 'no-referrer'; av.append(i); } else av.textContent = state.profile.username[0].toUpperCase();
     $('#modeTag').textContent = state.S.mode === 'local' ? 'Modo local · datos solo en este navegador' : 'Sincronizado en la nube';
-    const [v, s] = await Promise.all([state.S.loadDataset(u.uid, 'ventas'), state.S.loadDataset(u.uid, 'stock')]);
+    const [v, s, g] = await Promise.all(['ventas', 'stock', 'gastos'].map((k) => state.S.loadDataset(u.uid, k)));
+    if (g) state.gastos = g.rows;
     if (v) { state.sales = deserialize(v.rows).filter((r) => r.fecha); state.meta.ventas = v.meta; }
     if (s) { state.stock = s.rows; state.meta.stock = s.meta; }
-    try { const r = await fetch('data/trends.json', { cache: 'no-cache' }); if (r.ok) state.trends = await r.json(); } catch { /* sin tendencias */ }
+    const getJson = (f) => fetch(f, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    [state.trends, state.viral, state.rubros] = await Promise.all([getJson('data/trends.json'), getJson('data/viral.json'), getJson('data/rubros.json')]);
+    state.rubros = state.rubros || [];
     $('#pageLoader').remove();
     render(location.hash.slice(1) || 'resumen');
   });

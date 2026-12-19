@@ -1,4 +1,4 @@
-name: Actualizar tendencias
+name: Actualizar tendencias y virales
 
 on:
   schedule:
@@ -21,10 +21,19 @@ jobs:
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
         run: python scripts/fetch_trends.py
+      - name: Descargar productos y videos virales
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
+          ALI_APP_SECRET: ${{ secrets.ALI_APP_SECRET }}
+          ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
+        run: python scripts/fetch_viral.py
       - name: Guardar cambios
         run: |
           git config user.name "stockradar-bot"
           git config user.email "stockradar-bot@users.noreply.github.com"
-          git add data/trends.json
+          git add data/trends.json data/viral.json
           git diff --cached --quiet || git commit -m "Actualizar tendencias $(date -u +%F)"
           git push
