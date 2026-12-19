@@ -20,10 +20,18 @@ function setTab(t) {
   $('#forgot').classList.toggle('hidden', t !== 'login' || S?.mode !== 'firebase');
   $('#authErr').textContent = '';
 }
+// Recuerda el último correo usado en este navegador para ofrecer "Iniciar sesión" directo
+const LAST = 'sr:lastEmail';
+const lastEmail = () => { try { return localStorage.getItem(LAST) || ''; } catch { return ''; } };
 function openModal(t = 'signup') {
   if (currentUser && profile?.username) { location.href = 'app.html'; return; }
   modal.classList.remove('hidden');
-  if (currentUser) showUserStep(); else { showAuthStep(); setTab(t); setTimeout(() => $('#email').focus(), 50); }
+  if (currentUser) { showUserStep(); return; }
+  showAuthStep();
+  const known = lastEmail();
+  if (known) { t = 'login'; if (!$('#email').value) $('#email').value = known; }
+  setTab(t);
+  setTimeout(() => (known ? $('#pw') : $('#email')).focus(), 50);
 }
 const closeModal = () => modal.classList.add('hidden');
 function showAuthStep() { $('#stepAuth').classList.remove('hidden'); $('#stepUser').classList.add('hidden'); }
@@ -48,7 +56,7 @@ document.addEventListener('keydown', (e) => e.key === 'Escape' && closeModal());
 async function busy(btn, fn, errEl) {
   const txt = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="loader"></span>';
   errEl.textContent = '';
-  try { await fn(); } catch (e) { errEl.textContent = e.message; } finally { btn.disabled = false; btn.innerHTML = txt; }
+  try { await fn(); } catch (e) { errEl.textContent = e.message; } finally { btn.disabled = false; btn.innerHTML = txt; if (btn.id === 'emailBtn') btn.textContent = mode === 'signup' ? 'Crear cuenta' : 'Iniciar sesión'; }
 }
 
 (async function init() {
@@ -56,11 +64,20 @@ async function busy(btn, fn, errEl) {
   if (S.mode === 'local') $('#localBanner').classList.remove('hidden');
   setTab(mode);
 
-  $('#googleBtn').addEventListener('click', () => busy($('#googleBtn'), () => S.signInGoogle(), $('#authErr')));
+  $('#googleBtn').addEventListener('click', () => busy($('#googleBtn'), async () => { const r = await S.signInGoogle(); try { if (r?.user?.email) localStorage.setItem(LAST, r.user.email); } catch { /* */ } }, $('#authErr')));
   $('#emailForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const email = $('#email').value.trim(), pw = $('#pw').value;
-    busy($('#emailBtn'), () => (mode === 'signup' ? S.signUpEmail(email, pw) : S.signInEmail(email, pw)), $('#authErr'));
+    busy($('#emailBtn'), async () => {
+      try {
+        await (mode === 'signup' ? S.signUpEmail(email, pw) : S.signInEmail(email, pw));
+        try { localStorage.setItem(LAST, email); } catch { /* sin almacenamiento */ }
+      } catch (er) {
+        // Si el correo ya existe, pasar a "Iniciar sesión" con el correo escrito
+        if (mode === 'signup' && /ya tiene cuenta/i.test(er.message)) { setTab('login'); $('#pw').value = ''; $('#pw').focus(); throw new Error('Ese correo ya tiene cuenta: ingresa tu contraseña para entrar.'); }
+        throw er;
+      }
+    }, $('#authErr'));
   });
   $('#forgot').addEventListener('click', (e) => {
     e.preventDefault();
