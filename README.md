@@ -53,6 +53,8 @@ Cada recomendación muestra su evidencia con enlace. No son garantía de venta.
 
 Se pueden subir los archivos `RCV_VENTA_…csv` y `RCV_COMPRA_…csv` que se descargan en sii.cl (*Servicios online → Factura electrónica → Registro de Compras y Ventas → Descargar detalles*). Varios meses se juntan sin duplicar. Con ellos la página calcula ventas y compras netas (notas de crédito descontadas), IVA débito y crédito, retenciones de IVA, una estimación del F29 (con PPM si se indica la tasa en *Ajustes*), clientes y proveedores principales, y facturas reclamadas.
 
+**Conexión directa con el SII (beta):** cada empresa guarda su RUT y clave tributaria en una **bóveda cifrada en su navegador** (AES-256-GCM con una contraseña maestra que solo ella conoce; StockRadar no puede leerla) y descarga su RCV con un clic. Requiere publicar el conector en Cloudflare Workers (gratis): ver [`worker/README.md`](worker/README.md) y poner su dirección en `siiWorkerUrl` de `js/config.js`.
+
 **Tipo de empresa:** la página lo detecta (comercio, servicios/B2B o mixto) según los datos cargados, o se elige en *Ajustes*. El menú muestra solo las secciones que sirven a ese tipo, y el Resumen muestra recomendaciones para esa empresa (dependencia de un cliente, notas de crédito, vencimiento del F29, gastos que no aparecen en el RCV, etc.).
 
 ## Funciones de gestión
@@ -105,6 +107,8 @@ js/store.js       Cuentas y guardado (Firebase o local)
 js/data.js        Lectura y validación de Excel/CSV
 js/analytics.js   Cálculos de ventas y stock (funciones puras)
 js/finance.js     Gastos, IVA, equilibrio, metas, alertas y precios
+js/vault.js       Bóveda cifrada de credenciales (se cifra en el navegador)
+worker/           Conector SII para Cloudflare Workers
 js/sii.js         Planillas del SII, IVA/F29, tipo de empresa y recomendaciones
 js/ops.js         Clientes, días de venta, descuentos, órdenes y pagos
 js/assistant.js   Asistente: veredicto por producto y análisis de videos

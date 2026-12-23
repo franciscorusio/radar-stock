@@ -1,0 +1,7 @@
+name = "stockradar-sii"
+main = "sii-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://franciscorusio.github.io"
+# FIREBASE_PROJECT_ID = "tu-proyecto-firebase"   # descoméntala cuando tengas Firebase

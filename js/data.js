@@ -112,6 +112,18 @@ export function validateRows(rows, kind) {
   return { ok, errors, missing: [], map };
 }
 
+// Texto CSV (por ejemplo, el que entrega el conector del SII) → filas
+export function rowsFromCsvText(text) {
+  const t = String(text || '').replace(/^\uFEFF/, '');
+  if (!t.trim()) return [];
+  const first = t.split(/\r?\n/, 1)[0];
+  const FS = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+  // eslint-disable-next-line no-undef
+  const wb = XLSX.read(t, { type: 'string', raw: true, FS });
+  // eslint-disable-next-line no-undef
+  return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '', raw: true });
+}
+
 export async function readFile(file) {
   const buf = await file.arrayBuffer();
   let wb;

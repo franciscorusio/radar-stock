@@ -26,4 +26,7 @@ export const APP = {
   // Créala en console.cloud.google.com y RESTRÍNGELA a tu sitio
   // (Restricciones de aplicación → Sitios web → franciscorusio.github.io/*).
   youtubeKey: '',
+  // Dirección del conector SII publicado en Cloudflare Workers (ver worker/README.md),
+  // ej: 'https://stockradar-sii.TU-CUENTA.workers.dev'. Vacío = conexión directa desactivada.
+  siiWorkerUrl: '',
 };

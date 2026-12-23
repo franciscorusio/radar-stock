@@ -49,6 +49,7 @@ async function firebaseImpl() {
     signInEmail: wrap((e, p) => A.signInWithEmailAndPassword(auth, e, p)),
     resetPassword: wrap((e) => A.sendPasswordResetEmail(auth, e)),
     signOut: () => A.signOut(auth),
+    getIdToken: async () => (auth.currentUser ? auth.currentUser.getIdToken() : null),
     async getProfile(uid) {
       const s = await F.getDoc(F.doc(db, 'users', uid));
       return s.exists() ? s.data() : null;
@@ -140,6 +141,7 @@ function localImpl() {
     },
     async resetPassword() { throw new Error('La recuperación de contraseña requiere Firebase.'); },
     async signOut() { localStorage.removeItem(K('session')); emit(); },
+    async getIdToken() { return null; },
     async getProfile(uid) { return get(`profile:${uid}`, null); },
     async claimUsername(uid, username, extra) {
       const u = username.toLowerCase();

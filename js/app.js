@@ -5,7 +5,8 @@
 // =============================================================
 import { store } from './store.js';
 import { APP } from './config.js';
-import { SCHEMAS, readFile, validateRows, serialize, deserialize } from './data.js';
+import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js';
+import { sellar, abrir, validarMaestra, parseRut } from './vault.js';
 import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js';
 import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js';
 import { detectRubros, recommend, commercialCalendar } from './market.js';
@@ -74,7 +75,7 @@ const NAV = [
   { id: 'ajustes', label: 'Ajustes', icon: 'gear' },
 ];
 
-const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], pagos: [], ordenes: [], rcv: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null } };
+const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], pagos: [], ordenes: [], rcv: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null }, vault: { bloque: null, abierta: null, timer: null } };
 
 // Todo lo que se calcula a partir de los datos, en un solo lugar
 function ctx() {
@@ -216,6 +217,110 @@ function rcvChart() {
   const o = baseOpts();
   chart($('#cRcv'), { type: 'bar', data: { labels: r.porPeriodo.map((p) => mLabel(`${p.periodo.slice(0, 4)}-${p.periodo.slice(4)}`)), datasets: [{ label: 'Facturación neta', data: r.porPeriodo.map((p) => p.ventasNetas), backgroundColor: C.s1, borderRadius: 4, maxBarThickness: 46 }] },
     options: { ...o, scales: { ...o.scales, y: { ...o.scales.y, ticks: { ...o.scales.y.ticks, callback: moneyTick } } }, plugins: { ...o.plugins, tooltip: { ...o.plugins.tooltip, callbacks: { label: (c) => ` Neto: ${money(c.raw)}`, afterLabel: (c) => ` Compras: ${money(r.porPeriodo[c.dataIndex].comprasNetas)}` } } } } });
+}
+
+// ---------------- Conexión directa con el SII (bóveda cifrada + conector) ----------------
+const LOCK_MS = 10 * 60 * 1000;
+function bloquearBoveda() { state.vault.abierta = null; clearTimeout(state.vault.timer); }
+function tocarBoveda() { clearTimeout(state.vault.timer); state.vault.timer = setTimeout(() => { bloquearBoveda(); if (location.hash === '#sii') render('sii'); }, LOCK_MS); }
+function periodosRecientes(n = 13) {
+  const out = [], d = new Date();
+  for (let i = 0; i < n; i++) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(`${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}`); }
+  return out;
+}
+function siiConnectCard() {
+  const v = state.vault, local = state.S.mode === 'local';
+  const head = (sub) => `<div class="card-head"><div><h3>${icon('bank', 18)} Conexión directa con el SII <span class="tag warn">Beta</span></h3><p class="card-sub">${sub}</p></div></div>`;
+  if (!APP.siiWorkerUrl) return `<div class="card" style="margin-bottom:18px">${head('Descarga tu Registro de Compras y Ventas sin entrar a sii.cl')}<p class="muted" style="margin:0">Aún no está activada en esta página: falta publicar el conector (ver <code>worker/README.md</code>). Mientras tanto, descarga las planillas desde sii.cl y súbelas en <a href="#" data-go="datos">Cargar datos</a>.</p></div>`;
+  const seguridad = `<details class="how"><summary>¿Cómo se protege mi clave tributaria?</summary><ul style="margin:8px 0 0;padding-left:18px;line-height:1.7">
+    <li>Se cifra <b>en tu navegador</b> con tu contraseña maestra (AES-256-GCM, clave derivada con PBKDF2 de 600.000 iteraciones). Solo se guarda el resultado cifrado.</li>
+    <li>Ni StockRadar ni el conector pueden leerla guardada. Se descifra solo cuando tú pides una descarga y se envía cifrada (HTTPS) al conector, que entra al SII y no la guarda ni la registra.</li>
+    <li>La bóveda se bloquea sola a los 10 minutos. Si olvidas la contraseña maestra no se puede recuperar: bórrala y créala de nuevo.</li>
+    <li>El SII no tiene una conexión oficial para esto: si cambia su sitio, la descarga puede fallar. Siempre puedes subir las planillas a mano.</li></ul></details>`;
+  const aviso = local ? '<div class="banner">Estás en modo local: la bóveda se guarda solo en este navegador. Con las cuentas en la nube (Firebase) te sigue a cualquier dispositivo.</div>' : '';
+  if (!v.bloque) return `<div class="card" style="margin-bottom:18px">${head('Guarda tu RUT y clave tributaria en una bóveda cifrada y descarga tu RCV con un clic')}${aviso}
+    <form id="vNew" autocomplete="off"><div class="grid g2" style="gap:12px">
+      <div class="field"><label for="vRut">RUT de la empresa</label><input id="vRut" required placeholder="12.345.678-5" autocomplete="off"></div>
+      <div class="field"><label for="vClave">Clave tributaria del SII</label><input id="vClave" type="password" required autocomplete="new-password"></div>
+      <div class="field"><label for="vM1">Contraseña maestra (para abrir la bóveda)</label><input id="vM1" type="password" required autocomplete="new-password" placeholder="Mín. 10 caracteres, letras y números"></div>
+      <div class="field"><label for="vM2">Repite la contraseña maestra</label><input id="vM2" type="password" required autocomplete="new-password"></div></div>
+      <label class="chk" style="align-items:flex-start"><input type="checkbox" id="vOk" required style="margin-top:3px"> <span class="small">Autorizo a StockRadar a usar mi RUT y clave tributaria <b>solo para descargar mi Registro de Compras y Ventas cuando yo lo pida</b>. Entiendo que se guardan cifradas con mi contraseña maestra, que nadie más puede leerlas y que, si la olvido, deberé ingresarlas de nuevo.</span></label>
+      <button class="btn btn-primary" type="submit">Guardar en mi bóveda cifrada</button><p class="error-msg" id="vErr"></p></form>${seguridad}</div>`;
+  if (!v.abierta) return `<div class="card" style="margin-bottom:18px">${head('Tu bóveda está cifrada y bloqueada')}${aviso}
+    <form id="vOpen" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end" autocomplete="off"><div class="field" style="margin:0;flex:1;min-width:220px"><label for="vPw">Contraseña maestra</label><input id="vPw" type="password" required autocomplete="current-password"></div>
+    <button class="btn btn-primary" type="submit">Desbloquear</button><button class="btn btn-ghost" type="button" id="vDel">Borrar bóveda</button></form><p class="error-msg" id="vErr"></p>${seguridad}</div>`;
+  const emp = v.abierta.empresas[0], pr = parseRut(emp.rut);
+  return `<div class="card" style="margin-bottom:18px">${head(`Bóveda abierta · RUT ${esc(pr ? pr.fmt : emp.rut)} · se bloquea sola en 10 minutos`)}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="field" style="margin:0"><label for="vPer">Período</label><select id="vPer">${periodosRecientes().map((p) => `<option value="${p}">${perLbl(p)}</option>`).join('')}</select></div>
+      <label class="chk" style="margin:0 0 10px"><input type="checkbox" id="vV" checked> Ventas</label><label class="chk" style="margin:0 0 10px"><input type="checkbox" id="vC" checked> Compras</label>
+      <button class="btn btn-primary" id="vGo">${icon('upload', 15)} Descargar del SII</button><button class="btn btn-sm" id="vLock">Bloquear</button><button class="btn btn-sm btn-ghost" id="vDel">Borrar bóveda</button></div>
+    <div id="vOut" class="small" style="margin-top:10px"></div>${seguridad}</div>`;
+}
+function siiConnectAfter() {
+  const v = state.vault, err = (m) => { const e = $('#vErr'); if (e) e.textContent = m; };
+  const guardar = (bloque) => state.S.saveDataset(state.user.uid, 'boveda', bloque ? [bloque] : [], { fileName: 'boveda' });
+  if ($('#vNew')) $('#vNew').onsubmit = async (e) => {
+    e.preventDefault(); err('');
+    const pr = parseRut($('#vRut').value), clave = $('#vClave').value, m1 = $('#vM1').value;
+    if (!pr) return err('RUT inválido: revisa el dígito verificador.');
+    if (!clave) return err('Ingresa la clave tributaria.');
+    const bad = validarMaestra(m1, clave); if (bad) return err(bad);
+    if (m1 !== $('#vM2').value) return err('Las contraseñas maestras no coinciden.');
+    if (!$('#vOk').checked) return err('Debes aceptar la autorización para continuar.');
+    const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.innerHTML = '<span class="loader"></span> Cifrando…';
+    try {
+      const datos = { empresas: [{ rut: `${pr.cuerpo}-${pr.dv}`, clave }], consentimiento: new Date().toISOString() };
+      v.bloque = await sellar(datos, m1); await guardar(v.bloque); v.abierta = datos; tocarBoveda();
+      log('sii', `Creó su bóveda cifrada de credenciales del SII (RUT ${pr.fmt}) y autorizó su uso`); toast('Bóveda creada y cifrada');
+      render('sii');
+    } catch (x) { err(x.message); btn.disabled = false; btn.textContent = 'Guardar en mi bóveda cifrada'; }
+  };
+  if ($('#vOpen')) $('#vOpen').onsubmit = async (e) => {
+    e.preventDefault(); err('');
+    const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.innerHTML = '<span class="loader"></span>';
+    try { v.abierta = await abrir(v.bloque, $('#vPw').value); tocarBoveda(); render('sii'); }
+    catch (x) { err(x.message); btn.disabled = false; btn.textContent = 'Desbloquear'; }
+  };
+  if ($('#vDel')) $('#vDel').onclick = async () => {
+    const b = $('#vDel');
+    if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = '¿Seguro? Toca de nuevo para borrar'; return; }
+    v.bloque = null; bloquearBoveda(); await guardar(null); log('sii', 'Borró su bóveda de credenciales del SII'); toast('Bóveda borrada'); render('sii');
+  };
+  if ($('#vLock')) $('#vLock').onclick = () => { bloquearBoveda(); render('sii'); };
+  if ($('#vGo')) $('#vGo').onclick = async () => {
+    const out = $('#vOut'), periodo = $('#vPer').value, lados = [...($('#vV').checked ? ['venta'] : []), ...($('#vC').checked ? ['compra'] : [])];
+    if (!lados.length) { out.textContent = 'Elige ventas, compras o ambos.'; return; }
+    if (!v.abierta) { render('sii'); return; }
+    tocarBoveda();
+    const btn = $('#vGo'); btn.disabled = true; out.innerHTML = '<span class="loader"></span> Conectando con el SII… (puede tardar unos segundos)';
+    try {
+      const emp = v.abierta.empresas[0];
+      const token = await state.S.getIdToken().catch(() => null);
+      const res = await fetch(`${APP.siiWorkerUrl.replace(/\/$/, '')}/rcv`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ rut: emp.rut, clave: emp.clave, periodo, lados }) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.ok) throw new Error(j.error || `El conector respondió con error ${res.status}.`);
+      const nuevos = [], notas = [];
+      for (const lado of lados) {
+        const x = j[lado]; if (!x) continue;
+        const rows = rowsFromCsvText(x.csv);
+        if (!rows.length) { notas.push(`${lado === 'venta' ? 'Ventas' : 'Compras'}: sin documentos en ${periodoLabel(periodo)}`); continue; }
+        const r = parseRCV(rows, x.nombre);
+        if (!r.lado) throw new Error(`El SII entregó un formato que no reconozco (${lado}).`);
+        nuevos.push(...r.docs); notas.push(`${lado === 'venta' ? 'Ventas' : 'Compras'}: ${r.docs.length} documentos`);
+      }
+      if (nuevos.length) {
+        state.rcv = mergeDocs(state.rcv, nuevos);
+        const periodos = [...new Set(state.rcv.map((d) => d.periodo))].sort();
+        state.meta.rcv = { fileName: 'Descargado del SII', count: state.rcv.length, periodos, updatedAt: new Date().toISOString() };
+        await state.S.saveDataset(state.user.uid, 'rcv', state.rcv, { fileName: state.meta.rcv.fileName, periodos });
+        state._per = periodo;
+      }
+      log('sii', `Descargó desde el SII el registro de ${periodoLabel(periodo)} (${notas.join('; ')})`);
+      toast(`SII ${periodoLabel(periodo)}: ${notas.join(' · ')}`);
+      render('sii');
+    } catch (x) { out.innerHTML = `<span class="delta-down">${esc(x.message)}</span>`; btn.disabled = false; }
+  };
 }
 
 function promoDefaults() {
@@ -672,12 +777,12 @@ const VIEWS = {
 
   sii() {
     const k = ctx(), r = k.rcv;
-    const como = `<details class="how" ${r ? '' : 'open'}><summary>¿Cómo descargo el Registro de Compras y Ventas del SII?</summary><ol style="margin:8px 0 0;padding-left:18px;line-height:1.8">
+    const como = `<details class="how" style="text-align:left;max-width:680px;margin:16px auto 0" ${r ? '' : 'open'}><summary>¿Cómo descargo el Registro de Compras y Ventas del SII?</summary><ol style="margin:8px 0 0;padding-left:18px;line-height:1.8">
       <li>Entra a <a href="https://www.sii.cl" target="_blank" rel="noopener">sii.cl</a> con el RUT y la clave tributaria de la empresa.</li>
       <li>Ve a <b>Servicios online → Factura electrónica → Registro de Compras y Ventas</b>.</li>
       <li>Elige el mes y, en las pestañas <b>Venta</b> y <b>Compra</b>, toca <b>Descargar detalles</b>. Se bajan archivos <code>RCV_VENTA_…csv</code> y <code>RCV_COMPRA_…csv</code>.</li>
       <li>Súbelos aquí en <a href="#" data-go="datos">Cargar datos</a>. Puedes subir varios meses a la vez: se juntan sin duplicar.</li></ol></details>`;
-    if (!r) return header('SII: compras y ventas', 'Facturación, IVA, clientes y proveedores desde el Registro de Compras y Ventas') +
+    if (!r) return header('SII: compras y ventas', 'Facturación, IVA, clientes y proveedores desde el Registro de Compras y Ventas') + siiConnectCard() +
       `<div class="card empty"><div class="ico">${icon('bank', 26)}</div><h3>Sube las planillas del SII</h3><p class="muted" style="max-width:520px;margin:6px auto 18px">Con el Registro de Compras y Ventas calculo tu IVA del mes, tus clientes y proveedores principales, detecto facturas reclamadas y te sugiero qué revisar según tu tipo de empresa.</p><button class="btn btn-primary" data-go="datos">Cargar planillas del SII</button>${como}</div>`;
     const per = state._per && r.periodos.includes(state._per) ? state._per : r.ultimo.periodo;
     const u = r.porPeriodo.find((p) => p.periodo === per);
@@ -693,7 +798,7 @@ const VIEWS = {
     const rank = (list, label) => `<div class="card"><h3>${label}</h3><p class="card-sub">Neto acumulado de todos los meses cargados</p><ul class="list">${list.slice(0, 8).map((x) => `<li style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><span style="min-width:0">${esc(x.razon)} <span class="faint small">${esc(x.rut)}</span></span><b class="num">${money(x.neto)}</b></div><div class="bar" style="height:6px;margin-top:6px"><div class="bar-fill" style="width:${Math.round(x.share * 100)}%"></div></div><div class="faint small">${pct(x.share)} · ${x.docs} doc. · último ${fdate(x.ultima + 'T00:00:00')}</div></li>`).join('') || '<li class="muted">Sin documentos</li>'}</ul></div>`;
     state._export = () => exportXlsx([...u.ventas, ...u.compras].map((d) => ({ Libro: d.lado === 'venta' ? 'Ventas' : 'Compras', Tipo: d.nombreTipo, Folio: d.folio, Fecha: d.fecha, RUT: d.rut, 'Razón social': d.razon, Exento: d.exento, Neto: d.neto, IVA: d.iva, Total: d.total, Reclamo: d.reclamo || '' })), `rcv-${per}`);
     return header('SII: compras y ventas', `${esc(k.perfil.etiqueta)} · ${state.meta.rcv?.fileName ? esc(state.meta.rcv.fileName) : ''}`,
-      `<select id="perSel" aria-label="Período">${[...r.periodos].reverse().map((p) => `<option value="${p}" ${p === per ? 'selected' : ''}>${perLbl(p)}</option>`).join('')}</select><button class="btn btn-sm" data-export>${icon('upload', 15)} Excel</button><button class="btn btn-sm" data-go="datos">Cargar más meses</button>`) +
+      `<select id="perSel" aria-label="Período">${[...r.periodos].reverse().map((p) => `<option value="${p}" ${p === per ? 'selected' : ''}>${perLbl(p)}</option>`).join('')}</select><button class="btn btn-sm" data-export>${icon('upload', 15)} Excel</button><button class="btn btn-sm" data-go="datos">Cargar más meses</button>`) + siiConnectCard() +
       `<div class="grid g4" style="margin-bottom:18px">
         <div class="card stat">${chip('money')}<div class="label">Ventas netas</div><div class="value">${money(u.ventasNetas)}</div><div class="hint">Facturado ${money(u.facturadoBruto)}${u.anulado ? ` · anulado ${money(u.anulado)}` : ''}</div></div>
         <div class="card stat">${chip('cart')}<div class="label">Compras netas</div><div class="value">${money(u.comprasNetas)}</div><div class="hint">${u.compras.length} documentos</div></div>
@@ -717,6 +822,7 @@ const VIEWS = {
       <div class="card">${como}<div class="row-actions"><button class="btn btn-sm btn-ghost" id="rcvDel">Borrar los datos del SII cargados</button></div></div>`;
   },
   'sii:after'() {
+    siiConnectAfter();
     if ($('#perSel')) $('#perSel').onchange = (e) => { state._per = e.target.value; render('sii'); };
     document.querySelectorAll('[data-docs]').forEach((b) => (b.onclick = () => {
       document.querySelectorAll('[data-docs]').forEach((x) => x.classList.toggle('active', x === b));
@@ -1106,7 +1212,8 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
 // ---------------- inicio ----------------
 (async function init() {
   state.S = await store();
-  $('#logout').onclick = async () => { await state.S.signOut(); location.href = 'index.html'; };
+  $('#logout').onclick = async () => { bloquearBoveda(); await state.S.signOut(); location.href = 'index.html'; };
+  window.addEventListener('pagehide', bloquearBoveda);
   state.S.onUser(async (u) => {
     if (!u) { location.href = 'index.html#entrar'; return; }
     if (state.user?.uid === u.uid) return;
@@ -1119,7 +1226,8 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
     const av = $('#meAvatar');
     if (u.photo) { const i = new Image(); i.src = u.photo; i.alt = ''; i.referrerPolicy = 'no-referrer'; av.append(i); } else av.textContent = state.profile.username[0].toUpperCase();
     $('#modeTag').textContent = state.S.mode === 'local' ? 'Modo local · datos solo en este navegador' : 'Sincronizado en la nube';
-    const [v, s, g, lg, ft, py, od, rc] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto', 'pagos', 'ordenes', 'rcv'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
+    const [v, s, g, lg, ft, py, od, rc, bv] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto', 'pagos', 'ordenes', 'rcv', 'boveda'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
+    state.vault.bloque = bv?.rows?.[0] || null;
     if (rc?.rows?.length) { state.rcv = rc.rows; state.meta.rcv = { ...rc.meta, count: rc.rows.length, periodos: [...new Set(rc.rows.map((d) => d.periodo))].sort() }; }
     if (g) state.gastos = g.rows;
     if (py) state.pagos = py.rows;
