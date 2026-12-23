@@ -9,6 +9,7 @@ import { SCHEMAS, readFile, validateRows, serialize, deserialize } from './data.
 import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js';
 import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js';
 import { detectRubros, recommend, commercialCalendar } from './market.js';
+import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js';
 import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js';
 import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js';
 
@@ -37,6 +38,10 @@ const I = {
   money: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01M9 18h6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  clip: '<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 11h6M9 15h6"/>',
+  wallet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
   spark: '<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>',
   receipt: '<path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
   tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
@@ -52,9 +57,13 @@ const NAV = [
   { id: 'eliminar', label: 'Dejar de pedir', icon: 'trash' },
   { id: 'pronostico', label: 'Pronóstico', icon: 'trend' },
   { id: 'virales', label: 'Productos virales', icon: 'spark' },
+  { id: 'clientes', label: 'Clientes', icon: 'users' },
+  { id: 'patrones', label: 'Días de venta', icon: 'cal' },
   { id: 'mercado', label: 'Mercado y tendencias', icon: 'globe' },
   { sep: 'Gestión' },
   { id: 'contabilidad', label: 'Contabilidad', icon: 'money' },
+  { id: 'ordenes', label: 'Órdenes de compra', icon: 'clip' },
+  { id: 'pagos', label: 'Pagos a proveedores', icon: 'wallet' },
   { id: 'gastos', label: 'Gastos y equilibrio', icon: 'receipt' },
   { id: 'precios', label: 'Calculadora de precios', icon: 'tag' },
   { id: 'datos', label: 'Cargar datos', icon: 'upload' },
@@ -62,7 +71,7 @@ const NAV = [
   { id: 'ajustes', label: 'Ajustes', icon: 'gear' },
 ];
 
-const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null } };
+const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], pagos: [], ordenes: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null } };
 
 // Todo lo que se calcula a partir de los datos, en un solo lugar
 function ctx() {
@@ -78,8 +87,9 @@ function ctx() {
   const fijos = gastosFijosMensuales(state.gastos);
   const eq = puntoEquilibrio(fijos, margenNeto, cfg);
   const metaInfo = s ? avanceMeta(cfg.metaMensual, s.months[s.months.length - 1], s.to, s.lastMonthComplete) : null;
-  const al = s ? alertas({ summary: s, plan, elim, gastos: state.gastos, cfg, metaInfo, eq }) : [];
-  return { s, plan, elim, res, margenNeto, fijos, eq, metaInfo, alerts: al };
+  const pagos = resumenPagos(state.pagos);
+  const al = alertas({ summary: s, plan, elim, gastos: state.gastos, cfg, metaInfo, eq, pagos });
+  return { s, plan, elim, res, margenNeto, fijos, eq, metaInfo, alerts: al, pagos };
 }
 function selectedRubros() {
   if (Array.isArray(state.cfg.rubros) && state.cfg.rubros.length) return state.cfg.rubros;
@@ -164,6 +174,11 @@ function baseOpts(extra = {}) {
 const moneyTick = (v) => (Math.abs(v) >= 1e6 ? `$${nf1.format(v / 1e6)}M` : Math.abs(v) >= 1e3 ? `$${nf.format(v / 1e3)}k` : `$${v}`);
 
 // ---------------- VISTAS ----------------
+function promoDefaults() {
+  const { margenNeto, res, s } = ctx();
+  const lastC = s ? res.filter((m) => s.completeMonths.some((c) => c.month === m.month)).slice(-1)[0] : null;
+  return { margen: margenNeto ? Math.round(margenNeto * 1000) / 10 : 35, ventas: lastC ? Math.round(lastC.ventasNetas) : 0 };
+}
 function metaCard(m) {
   const w = Math.min(100, m.pct * 100), wp = Math.min(100, m.pctProy * 100);
   return `<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>Meta de ventas del mes</h3><p class="card-sub">${m.complete ? 'Mes cerrado' : `Datos hasta el día ${m.dia} de ${m.dim} · proyección al ritmo actual`}</p></div>
@@ -550,6 +565,13 @@ const VIEWS = {
         </div>
         <label style="display:flex;gap:8px;align-items:center;margin:4px 0 0"><input type="checkbox" id="pI" ${c.preciosConIva ? 'checked' : ''} style="width:auto"> Cobro IVA (19%) en el precio</label></form></div>
        <div class="card"><h3>Resultado</h3><div id="pOut"></div><p class="faint small" style="margin-top:10px">Comisiones según tus <a href="#" data-go="ajustes">Ajustes</a>: tarjeta ${nf1.format(c.comisionTarjeta)}% · Mercado Libre ${nf1.format(c.comisionML)}%${c.cargoFijoML ? ` + ${money(c.cargoFijoML)}` : ''}. Revisa la comisión real de tu categoría en Mercado Libre.</p></div></div>
+      <div class="card" style="margin-bottom:18px"><h3>Simulador de descuentos y promociones</h3><p class="card-sub">¿Conviene hacer un descuento? Calcula cuánto más tienes que vender para ganar lo mismo.</p>
+        <div class="grid g4" style="gap:12px">
+          <div class="field"><label for="sD">Descuento: <b id="sDv">15%</b></label><input id="sD" type="range" min="1" max="60" value="15"></div>
+          <div class="field"><label for="sM">Tu margen bruto actual (%)</label><input id="sM" type="number" min="1" max="95" step="0.1" value="${promoDefaults().margen}"></div>
+          <div class="field"><label for="sV">Ventas netas del mes (CLP)</label><input id="sV" type="number" min="0" step="1000" value="${promoDefaults().ventas}"></div>
+          <div class="field"><label for="sA">Aumento de ventas que esperas: <b id="sAv">20%</b></label><input id="sA" type="range" min="0" max="150" value="20"></div>
+        </div><div id="sOut"></div></div>
       <div class="card"><h3>Tus productos</h3><p class="card-sub">Precio promedio cobrado vs. precio sugerido para un margen de ${nf.format(c.margenObjetivo)}% en tienda</p>
       ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>Producto</th><th class="r">Costo neto</th><th class="r">Precio prom.</th><th class="r">Margen actual</th><th class="r">Precio sugerido</th><th class="r">Sugerido ML</th></tr></thead><tbody>
       ${rows.slice(0, 200).map((p) => {
@@ -575,6 +597,174 @@ const VIEWS = {
     };
     ['#pC', '#pM', '#pCh', '#pF', '#pI'].forEach((id) => { $(id).oninput = calc; $(id).onchange = calc; });
     calc();
+    const sim = () => {
+      const d = Number($('#sD').value) / 100, a = Number($('#sA').value) / 100;
+      $('#sDv').textContent = `${$('#sD').value}%`; $('#sAv').textContent = `${$('#sA').value}%`;
+      const r = simularDescuento({ margen: Number($('#sM').value) / 100, descuento: d, ventasMes: Number($('#sV').value) || 0, aumentoEsperado: a });
+      if (!r) { $('#sOut').innerHTML = '<p class="muted">Ingresa tu margen actual.</p>'; return; }
+      $('#sOut').innerHTML = r.pierde ? `<div class="banner" style="margin-top:12px"><b>Con ${pct(d)} de descuento pierdes plata en cada venta</b>: el descuento es mayor que tu margen (${$('#sM').value}%). Solo sirve para liquidar stock que no se mueve.</div>`
+        : `<div class="grid g3" style="margin-top:12px"><div class="stat"><div class="label">Para ganar lo mismo debes vender</div><div class="value" style="font-size:24px">+${pct(r.necesario)}</div><div class="hint">más unidades que hoy</div></div>
+           <div class="stat"><div class="label">Margen con descuento</div><div class="value" style="font-size:24px">${pct(r.nuevoMargen / (1 - d))}</div><div class="hint">antes ${$('#sM').value}%</div></div>
+           <div class="stat"><div class="label">Si vendes ${$('#sA').value}% más, tu ganancia bruta</div><div class="value ${r.diferencia >= 0 ? 'delta-up' : 'delta-down'}" style="font-size:24px">${r.diferencia >= 0 ? '+' : ''}${money(r.diferencia)}</div><div class="hint">${money(r.gananciaNueva)} vs ${money(r.gananciaActual)} al mes</div></div></div>
+           <p class="small muted" style="margin:8px 0 0">${r.diferencia >= 0 ? '✓ Con ese aumento la promoción conviene.' : `✕ Con ese aumento la promoción no alcanza: necesitas vender al menos ${pct(r.necesario)} más.`} Úsala en tu día más flojo (ver "Días de venta") o con productos sin rotación.</p>`;
+    };
+    ['#sD', '#sM', '#sV', '#sA'].forEach((id) => { $(id).oninput = sim; });
+    sim();
+  },
+
+  clientes() {
+    if (!state.sales.length) return header('Clientes', 'Quién te compra y a quién recontactar') + emptyState('Faltan tus ventas', 'Sube tu planilla de ventas con una columna "cliente" para analizar a tus clientes.');
+    const c = clientes(state.sales);
+    if (!c) return header('Clientes', 'Quién te compra y a quién recontactar') + `<div class="card empty"><div class="ico">${icon('users', 26)}</div><h3>Agrega la columna "cliente" a tu planilla de ventas</h3>
+      <p class="muted" style="max-width:520px;margin:6px auto 18px">Puede ser el nombre, el RUT o el correo del cliente. Con eso verás tus mejores clientes, quiénes dejaron de comprar y a quién conviene escribirle. Las ventas sin cliente (boletas anónimas) simplemente no se cuentan aquí.</p>
+      <button class="btn btn-primary" data-go="datos">Cargar planilla con clientes</button></div>`;
+    const SEG = { frecuente: ['good', 'Frecuente', 'Compran seguido: cuídalos con atención preferente.'], riesgo: ['crit', 'En riesgo', 'Compraban seguido y llevan más de 60 días sin volver: escríbeles con una oferta de su producto favorito.'], nuevo: ['A', 'Nuevo', 'Primera compra hace menos de 30 días: invítalos a volver.'], ocasional: ['C', 'Ocasional', 'Compraron 1–2 veces.'], inactivo: ['warn', 'Inactivo', 'Más de 120 días sin comprar.'] };
+    state._export = () => exportXlsx(c.list.map((x) => ({ Cliente: x.cliente, Segmento: SEG[x.seg][1], Compras: x.compras, 'Total comprado': Math.round(x.total), 'Ticket promedio': Math.round(x.ticket), 'Última compra': x.ultima.toISOString().slice(0, 10), 'Días sin comprar': x.diasSinComprar, 'Producto favorito': x.favorito })), 'clientes');
+    state._cl = c; state._seg = SEG;
+    return header('Clientes', `${nf.format(c.list.length)} clientes identificados · al ${fdate(c.end)}`, `<button class="btn btn-sm" data-export>${icon('upload', 15)} Descargar Excel</button>`) +
+      (c.sinCliente ? `<div class="banner info">${nf.format(c.sinCliente)} líneas de venta no tienen cliente y no se consideran en esta sección.</div>` : '') +
+      `<div class="grid g4" style="margin-bottom:18px">
+        <div class="card stat">${chip('users')}<div class="label">Clientes</div><div class="value">${nf.format(c.list.length)}</div><div class="hint">${pct(c.recurrentes)} volvió a comprar</div></div>
+        <div class="card stat">${chip('money')}<div class="label">Ticket promedio por compra</div><div class="value">${money(c.total / c.list.reduce((a, x) => a + x.compras, 0))}</div><div class="hint">${nf.format(c.list.reduce((a, x) => a + x.compras, 0))} compras</div></div>
+        <div class="card stat">${chip('trend')}<div class="label">Peso del 20% mejores clientes</div><div class="value">${pct(c.concentracion)}</div><div class="hint">de tus ventas con cliente</div></div>
+        <div class="card stat">${chip('bot')}<div class="label">Para recontactar</div><div class="value">${nf.format(c.segmentos.riesgo)}</div><div class="hint">clientes frecuentes que dejaron de venir</div></div>
+      </div>
+      <div class="grid g4" style="margin-bottom:18px">${['frecuente', 'riesgo', 'nuevo', 'inactivo'].map((k) => `<button class="card seg-card" data-seg="${k}"><span class="tag ${SEG[k][0]}">${SEG[k][1]}</span><div class="value num" style="font-size:24px;font-weight:700;margin:8px 0 4px">${nf.format(c.segmentos[k])}</div><div class="faint small">${SEG[k][2]}</div></button>`).join('')}</div>
+      <div class="card"><div class="toolbar"><div class="field"><label for="cSeg">Segmento</label><select id="cSeg"><option value="">Todos</option>${Object.entries(SEG).map(([k, v]) => `<option value="${k}">${v[1]}</option>`).join('')}</select></div>
+        <div class="field" style="flex:1"><label for="cQ">Buscar</label><input id="cQ" placeholder="Nombre, RUT o correo"></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Segmento</th><th class="r">Compras</th><th class="r">Total</th><th class="r">Ticket</th><th>Última compra</th><th>Favorito</th></tr></thead><tbody id="cBody"></tbody></table></div></div>`;
+  },
+  'clientes:after'() {
+    if (!state._cl || !$('#cBody')) return;
+    const draw = () => {
+      const seg = $('#cSeg').value, q = $('#cQ').value.toLowerCase();
+      const rows = state._cl.list.filter((x) => (!seg || x.seg === seg) && (!q || x.cliente.toLowerCase().includes(q))).slice(0, 300);
+      $('#cBody').innerHTML = rows.length ? rows.map((x) => `<tr><td>${esc(x.cliente)}</td><td><span class="tag ${state._seg[x.seg][0]}">${state._seg[x.seg][1]}</span></td><td class="r">${nf.format(x.compras)}</td><td class="r">${money(x.total)}</td><td class="r">${money(x.ticket)}</td><td>${fdate(x.ultima)} <span class="faint small">· hace ${nf.format(x.diasSinComprar)} d</span></td><td>${esc(x.favorito)}</td></tr>`).join('') : '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">Sin clientes con estos filtros.</td></tr>';
+    };
+    $('#cSeg').onchange = draw; $('#cQ').oninput = draw;
+    document.querySelectorAll('[data-seg]').forEach((b) => (b.onclick = () => { $('#cSeg').value = b.dataset.seg; draw(); $('#cSeg').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+    draw();
+  },
+
+  patrones() {
+    const w = patronesSemana(state.sales);
+    if (!w) return header('Días de venta', 'Cuándo vendes más') + emptyState('Faltan tus ventas', 'Sube tu planilla de ventas para ver tus mejores días y meses.');
+    const s = summarize(state.sales, state.stock);
+    const m = patronesMes(s.completeMonths);
+    const dev = (x, media) => (media ? (x - media) / media : 0);
+    const ins = [
+      `Tu mejor día es el <b>${w.best.dia.toLowerCase()}</b>: vendes en promedio ${money(w.best.prom)}, ${pct(dev(w.best.prom, w.media))} sobre un día normal. Ten más stock exhibido y más personal ese día.`,
+      `Tu día más flojo es el <b>${w.worst.dia.toLowerCase()}</b> (${money(w.worst.prom)}). Es buen día para promociones, liquidar stock sin rotación o hacer inventario.`,
+    ];
+    if (w.diasConVenta < w.diasTotales * 0.6) ins.push(`Hubo ventas en ${nf.format(w.diasConVenta)} de ${nf.format(w.diasTotales)} días. Si tu local abre todos los días, revisa si faltan ventas en la planilla.`);
+    if (m) ins.push(`Tu mejor mes del año es <b>${m.best.mes.toLowerCase()}</b> (${pct(dev(m.best.prom, m.media))} sobre el promedio) y el más bajo es <b>${m.worst.mes.toLowerCase()}</b>. Compra stock para ${m.best.mes.toLowerCase()} con un mes de anticipación.`);
+    state._pat = { w, m };
+    return header('Días de venta', `Del ${fdate(s.from)} al ${fdate(s.to)} · promedio de cada día, incluidos los días sin ventas`) +
+      `<div class="grid g3" style="margin-bottom:18px">
+        <div class="card stat">${chip('trend')}<div class="label">Mejor día</div><div class="value">${w.best.dia}</div><div class="hint">${money(w.best.prom)} promedio</div></div>
+        <div class="card stat">${chip('cal')}<div class="label">Día más flojo</div><div class="value">${w.worst.dia}</div><div class="hint">${money(w.worst.prom)} promedio</div></div>
+        <div class="card stat">${chip('money')}<div class="label">Venta promedio diaria</div><div class="value">${money(w.media)}</div><div class="hint">${nf.format(w.diasConVenta)} días con ventas</div></div></div>
+      <div class="grid g3"><div class="card span2"><h3>Venta promedio por día de la semana</h3><p class="card-sub">Pasa el cursor sobre cada barra para ver el detalle</p><div class="chart-box"><canvas id="cWeek"></canvas></div></div>
+        <div class="card"><h3>Qué hacer con esto</h3><ul class="list">${ins.map((t) => `<li style="white-space:normal;display:block">${t}</li>`).join('')}</ul></div>
+        ${m ? '<div class="card span2"><h3>Venta promedio por mes del año</h3><p class="card-sub">Estacionalidad de tu negocio</p><div class="chart-box"><canvas id="cYear"></canvas></div></div>' : '<div class="card span2"><h3>Estacionalidad</h3><p class="muted">Con 12 meses o más de ventas verás también tus mejores meses del año.</p></div>'}</div>`;
+  },
+  'patrones:after'() {
+    if (!state._pat || !$('#cWeek')) return;
+    const { w, m } = state._pat, o = baseOpts();
+    const yMoney = { ...o.scales, y: { ...o.scales.y, ticks: { ...o.scales.y.ticks, callback: moneyTick } } };
+    chart($('#cWeek'), { type: 'bar', data: { labels: w.dias.map((d) => d.dia), datasets: [{ label: 'Promedio', data: w.dias.map((d) => d.prom), backgroundColor: C.s1, borderRadius: 4, maxBarThickness: 46 }] },
+      options: { ...o, scales: yMoney, plugins: { ...o.plugins, tooltip: { ...o.plugins.tooltip, callbacks: { label: (c) => ` Promedio: ${money(c.raw)}`, afterLabel: (c) => ` ${w.dias[c.dataIndex].n} ${w.dias[c.dataIndex].dia.toLowerCase()}s en el período` } } } } });
+    if (m && $('#cYear')) chart($('#cYear'), { type: 'bar', data: { labels: m.meses.map((x) => x.mes.slice(0, 3)), datasets: [{ label: 'Promedio', data: m.meses.map((x) => x.prom), backgroundColor: C.s1, borderRadius: 4, maxBarThickness: 38 }] },
+      options: { ...o, scales: yMoney, plugins: { ...o.plugins, tooltip: { ...o.plugins.tooltip, callbacks: { label: (c) => ` Promedio: ${money(c.raw)}` } } } } });
+  },
+
+  ordenes() {
+    if (!state.stock.length || !state.sales.length) return header('Órdenes de compra', 'Pedidos listos para enviar a tus proveedores') + emptyState('Faltan ventas y stock', 'Las órdenes se arman solas desde "Compras del mes": necesitamos tus ventas y tu stock.');
+    const p = purchasePlan(state.sales, state.stock, state.cfg);
+    if (!state._ords || state._ordsKey !== state.meta.stock?.updatedAt + state.meta.ventas?.updatedAt) { state._ords = ordenesPorProveedor(p.rows); state._ordsKey = state.meta.stock?.updatedAt + state.meta.ventas?.updatedAt; }
+    const ords = state._ords, ct = state.cfg.proveedores || {};
+    const hist = [...state.ordenes].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 30);
+    return header('Órdenes de compra', `Para ${mLabel(p.nextMonth)} · según "Compras del mes". Ajusta las cantidades antes de enviar.`) +
+      (ords.length ? ords.map((o, oi) => `<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>${esc(o.proveedor)}</h3><p class="card-sub">${o.items.length} producto(s) · total estimado <b id="ot-${oi}">${money(o.total)}</b>${state.cfg.costosConIva ? '' : ' + IVA'}</p></div>
+          <div class="contact"><input data-ct="${oi}" data-f="tel" placeholder="WhatsApp: 9 1234 5678" value="${esc(ct[o.proveedor]?.tel || '')}" aria-label="WhatsApp del proveedor"><input data-ct="${oi}" data-f="email" placeholder="correo@proveedor.cl" value="${esc(ct[o.proveedor]?.email || '')}" aria-label="Correo del proveedor"></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Producto</th><th class="r">Costo unit.</th><th class="r">Cantidad</th><th class="r">Subtotal</th></tr></thead><tbody>
+          ${o.items.map((it, k) => `<tr><td>${it.urgente ? '<span class="tag crit">Urgente</span> ' : ''}${esc(it.producto)}<div class="faint small">${esc(it.sku)}</div></td><td class="r">${money(it.costo)}</td><td class="r"><input class="qty" type="number" min="0" step="1" value="${it.cantidad}" data-q="${oi}:${k}" aria-label="Cantidad"></td><td class="r" id="os-${oi}-${k}">${money(it.costo != null ? it.costo * it.cantidad : null)}</td></tr>`).join('')}
+          </tbody></table></div>
+          <div class="row-actions"><button class="btn btn-sm" data-copy="${oi}">Copiar pedido</button><a class="btn btn-sm" href="#" data-wa="${oi}" target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn btn-sm" href="#" data-mail="${oi}">Correo ↗</a><button class="btn btn-sm" data-oxl="${oi}">Excel</button><button class="btn btn-primary btn-sm" data-sent="${oi}">Registrar como enviada</button></div></div>`).join('')
+        : '<div class="card"><p class="muted" style="margin:0">Este mes no hay productos que comprar. 🎉</p></div>') +
+      `<div class="card"><h3>Historial de órdenes</h3><p class="card-sub">Registra cuándo enviaste y recibiste cada pedido</p>
+        ${hist.length ? `<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Proveedor</th><th class="r">Productos</th><th class="r">Total</th><th>Estado</th><th></th></tr></thead><tbody>${hist.map((h) => `<tr><td>${fdate(h.fecha)}</td><td>${esc(h.proveedor)}</td><td class="r">${h.items.length}</td><td class="r">${money(h.total)}</td><td>${h.recibida ? `<span class="tag good">Recibida ${fdate(h.recibida)}</span>` : '<span class="tag warn">Enviada</span>'}</td><td class="r">${h.recibida ? '' : `<button class="btn btn-sm" data-recv="${esc(h.id)}">Marcar recibida</button> `}<button class="btn btn-sm btn-ghost" data-odel="${esc(h.id)}" aria-label="Eliminar">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Aún no registras órdenes.</p>'}
+        <p class="faint small">Al recibir mercadería, sube tu planilla de stock actualizada para que las recomendaciones la consideren.</p></div>`;
+  },
+  'ordenes:after'() {
+    const ords = state._ords || [];
+    const negocio = bizName().replace(/^@/, '');
+    const txt = (oi) => { const o = ords[oi]; return textoPedido({ negocio, proveedor: o.proveedor, items: o.items, money: o.total ? money(o.total) + (state.cfg.costosConIva ? '' : ' + IVA') : '' }); };
+    const recompute = (oi) => { const o = ords[oi]; o.total = o.items.reduce((a, i) => a + (i.costo || 0) * i.cantidad, 0); $(`#ot-${oi}`).textContent = money(o.total); };
+    document.querySelectorAll('[data-q]').forEach((inp) => (inp.oninput = () => {
+      const [oi, k] = inp.dataset.q.split(':').map(Number); const it = ords[oi].items[k];
+      it.cantidad = Math.max(0, Math.round(Number(inp.value) || 0)); $(`#os-${oi}-${k}`).textContent = money(it.costo != null ? it.costo * it.cantidad : null); recompute(oi);
+    }));
+    document.querySelectorAll('[data-ct]').forEach((inp) => (inp.onchange = async () => {
+      const o = ords[Number(inp.dataset.ct)]; const all = { ...(state.cfg.proveedores || {}) };
+      all[o.proveedor] = { ...(all[o.proveedor] || {}), [inp.dataset.f]: inp.value.trim() }; state.cfg.proveedores = all;
+      await state.S.saveSettings(state.user.uid, state.cfg); toast('Contacto del proveedor guardado');
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => (b.onclick = () => navigator.clipboard.writeText(txt(Number(b.dataset.copy))).then(() => toast('Pedido copiado: pégalo donde quieras'), () => toast('No se pudo copiar'))));
+    document.querySelectorAll('[data-wa]').forEach((a) => (a.onclick = (e) => {
+      const oi = Number(a.dataset.wa), tel = waPhone(state.cfg.proveedores?.[ords[oi].proveedor]?.tel);
+      a.href = `https://wa.me/${tel || ''}?text=${encodeURIComponent(txt(oi))}`;
+      if (!tel) toast('Sin número: WhatsApp te dejará elegir el contacto');
+      log('orden', `Abrió WhatsApp con pedido para ${ords[oi].proveedor}`);
+    }));
+    document.querySelectorAll('[data-mail]').forEach((a) => (a.onclick = () => {
+      const oi = Number(a.dataset.mail), mail = state.cfg.proveedores?.[ords[oi].proveedor]?.email || '';
+      a.href = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(`Pedido de ${negocio}`)}&body=${encodeURIComponent(txt(oi))}`;
+    }));
+    document.querySelectorAll('[data-oxl]').forEach((b) => (b.onclick = () => { const o = ords[Number(b.dataset.oxl)]; exportXlsx(o.items.filter((i) => i.cantidad > 0).map((i) => ({ SKU: i.sku, Producto: i.producto, Cantidad: i.cantidad, 'Costo unitario': i.costo, Subtotal: i.costo != null ? i.costo * i.cantidad : null })), `orden-${o.proveedor}`); }));
+    const saveOrd = () => state.S.saveDataset(state.user.uid, 'ordenes', state.ordenes, { fileName: 'ordenes' });
+    document.querySelectorAll('[data-sent]').forEach((b) => (b.onclick = async () => {
+      const o = ords[Number(b.dataset.sent)]; const items = o.items.filter((i) => i.cantidad > 0);
+      if (!items.length) return toast('La orden no tiene cantidades');
+      state.ordenes.push({ id: Math.random().toString(36).slice(2, 10), fecha: new Date().toISOString(), proveedor: o.proveedor, items: items.map(({ sku, producto, cantidad, costo }) => ({ sku, producto, cantidad, costo })), total: o.total, recibida: null });
+      await saveOrd(); log('orden', `Registró orden enviada a ${o.proveedor} por ${money(o.total)}`); toast('Orden registrada'); render('ordenes');
+    }));
+    document.querySelectorAll('[data-recv]').forEach((b) => (b.onclick = async () => { const h = state.ordenes.find((x) => x.id === b.dataset.recv); if (!h) return; h.recibida = new Date().toISOString(); await saveOrd(); log('orden', `Marcó recibida la orden de ${h.proveedor}`); render('ordenes'); }));
+    document.querySelectorAll('[data-odel]').forEach((b) => (b.onclick = async () => { state.ordenes = state.ordenes.filter((x) => x.id !== b.dataset.odel); await saveOrd(); log('orden', 'Eliminó una orden del historial'); render('ordenes'); }));
+  },
+
+  pagos() {
+    const r = resumenPagos(state.pagos);
+    const provs = [...new Set(state.stock.map((x) => x.proveedor).filter(Boolean))];
+    const hoy = new Date(); const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+    const pagados = state.pagos.filter((p) => p.pagado).sort((a, b) => b.pagado.localeCompare(a.pagado)).slice(0, 20);
+    const venceTag = (d) => (d < 0 ? `<span class="tag crit">Vencido hace ${-d} d</span>` : d === 0 ? '<span class="tag crit">Vence hoy</span>' : d <= 7 ? `<span class="tag warn">Vence en ${d} d</span>` : `<span class="tag C">En ${d} días</span>`);
+    return header('Pagos a proveedores', 'Facturas por pagar y sus vencimientos') +
+      `<div class="grid g3" style="margin-bottom:18px">
+        <div class="card stat">${chip('wallet')}<div class="label">Total por pagar</div><div class="value">${money(r.total)}</div><div class="hint">${r.pend.length} factura(s)</div></div>
+        <div class="card stat">${chip('cal')}<div class="label">Vencido</div><div class="value ${r.totalVencido ? 'delta-down' : ''}">${money(r.totalVencido)}</div><div class="hint">${r.vencidos.length} factura(s)</div></div>
+        <div class="card stat">${chip('receipt')}<div class="label">Próximos 7 días</div><div class="value">${money(r.totalSemana)}</div><div class="hint">${r.semana.length} factura(s)</div></div></div>
+      <div class="grid g3"><div class="card"><h3>Agregar factura</h3><form id="pyForm">
+        <div class="field"><label for="pyP">Proveedor</label><input id="pyP" list="pyList" required maxlength="60" placeholder="Nombre del proveedor"><datalist id="pyList">${provs.map((p) => `<option value="${esc(p)}">`).join('')}</datalist></div>
+        <div class="field"><label for="pyD">N° de factura o documento</label><input id="pyD" maxlength="30" placeholder="Ej: 10234"></div>
+        <div class="field"><label for="pyM">Monto (CLP)</label><input id="pyM" type="number" min="1" step="1" required></div>
+        <div class="field"><label for="pyV">Fecha de vencimiento</label><input id="pyV" type="date" value="${iso}" required></div>
+        <button class="btn btn-primary btn-block" type="submit">Agregar</button></form></div>
+        <div class="card span2"><h3>Por pagar</h3><p class="card-sub">Ordenadas por vencimiento. Los vencidos aparecen también en tus alertas.</p>
+        ${r.pend.length ? `<div class="table-wrap"><table><thead><tr><th>Proveedor</th><th>Documento</th><th class="r">Monto</th><th>Vence</th><th></th></tr></thead><tbody>${r.pend.map((p) => `<tr><td>${esc(p.proveedor)}</td><td>${esc(p.doc || '—')}</td><td class="r">${money(p.monto)}</td><td>${fdate(p.vence + 'T00:00:00')} ${venceTag(p.dias)}</td><td class="r"><button class="btn btn-sm" data-pay="${esc(p.id)}">✓ Pagado</button> <button class="btn btn-sm btn-ghost" data-pdel="${esc(p.id)}" aria-label="Eliminar">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No tienes facturas pendientes.</p>'}
+        ${pagados.length ? `<details class="how"><summary>Pagadas recientemente (${pagados.length})</summary><ul class="list">${pagados.map((p) => `<li><span>${esc(p.proveedor)} · ${esc(p.doc || '')}</span><span class="muted">${money(p.monto)} · pagada ${fdate(p.pagado)}</span></li>`).join('')}</ul></details>` : ''}</div></div>`;
+  },
+  'pagos:after'() {
+    const save = async (msg) => { await state.S.saveDataset(state.user.uid, 'pagos', state.pagos, { fileName: 'pagos' }); log('pagos', msg); render('pagos'); };
+    $('#pyForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const monto = Math.round(Number($('#pyM').value));
+      if (!(monto > 0)) return toast('Ingresa un monto válido');
+      const p = { id: Math.random().toString(36).slice(2, 10), proveedor: $('#pyP').value.trim(), doc: $('#pyD').value.trim(), monto, vence: $('#pyV').value, pagado: null };
+      state.pagos.push(p); await save(`Agregó factura de ${p.proveedor} por ${money(monto)}, vence ${p.vence}`); toast('Factura agregada');
+    };
+    document.querySelectorAll('[data-pay]').forEach((b) => (b.onclick = async () => { const p = state.pagos.find((x) => x.id === b.dataset.pay); if (!p) return; p.pagado = new Date().toISOString(); await save(`Marcó pagada la factura ${p.doc || ''} de ${p.proveedor}`); toast('Marcada como pagada'); }));
+    document.querySelectorAll('[data-pdel]').forEach((b) => (b.onclick = async () => { const p = state.pagos.find((x) => x.id === b.dataset.pdel); state.pagos = state.pagos.filter((x) => x !== p); await save(`Eliminó factura de ${p?.proveedor}`); }));
   },
 
   registro() {
@@ -726,7 +916,7 @@ async function handleFile(kind, file) {
 
 // ---------------- navegación ----------------
 function renderNav(active) {
-  const crit = state.sales.length ? ctx().alerts.filter((a) => a.level === 'crit').length : 0;
+  const crit = ctx().alerts.filter((a) => a.level === 'crit').length;
   $('#nav').innerHTML = NAV.map((n) => (n.sep ? `<div class="nav-sep">${n.sep}</div>` : `<button class="navbtn ${n.id === active ? 'active' : ''}" data-go="${n.id}">${icon(n.icon)}${n.label}${n.id === 'resumen' && crit ? `<span class="badge" title="Alertas urgentes">${crit}</span>` : ''}</button>`)).join('');
 }
 function render(view) {
@@ -765,8 +955,10 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
     const av = $('#meAvatar');
     if (u.photo) { const i = new Image(); i.src = u.photo; i.alt = ''; i.referrerPolicy = 'no-referrer'; av.append(i); } else av.textContent = state.profile.username[0].toUpperCase();
     $('#modeTag').textContent = state.S.mode === 'local' ? 'Modo local · datos solo en este navegador' : 'Sincronizado en la nube';
-    const [v, s, g, lg, ft] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
+    const [v, s, g, lg, ft, py, od] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto', 'pagos', 'ordenes'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
     if (g) state.gastos = g.rows;
+    if (py) state.pagos = py.rows;
+    if (od) state.ordenes = od.rows;
     state.brand.logo = lg?.rows?.[0]?.data || null;
     state.brand.foto = ft?.rows?.[0]?.data || null;
     renderBrand();

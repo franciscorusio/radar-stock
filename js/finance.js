@@ -77,8 +77,12 @@ export function desglosePrecio({ precio, costoNeto, comision = 0, fijo = 0, conI
 }
 
 // Alertas del negocio. Cada una: {level: 'crit'|'warn'|'info', text, go}
-export function alertas({ summary, plan, elim, gastos, cfg, metaInfo, eq }) {
+export function alertas({ summary, plan, elim, gastos, cfg, metaInfo, eq, pagos }) {
   const out = [];
+  if (pagos) {
+    if (pagos.vencidos.length) out.push({ level: 'crit', text: `${pagos.vencidos.length} pago(s) a proveedores vencido(s) por $${Math.round(pagos.totalVencido).toLocaleString('es-CL')}.`, go: 'pagos' });
+    if (pagos.semana.length) out.push({ level: 'warn', text: `${pagos.semana.length} pago(s) vencen en los próximos 7 días ($${Math.round(pagos.totalSemana).toLocaleString('es-CL')}).`, go: 'pagos' });
+  }
   if (!summary) return out;
   const sinStock = plan.rows.filter((r) => r.stockActual === 0 && r.demandaMes > 0);
   if (sinStock.length) out.push({ level: 'crit', text: `${sinStock.length} producto(s) con demanda están sin stock: ${sinStock.slice(0, 3).map((r) => r.producto).join(', ')}${sinStock.length > 3 ? '…' : ''}`, go: 'compras' });

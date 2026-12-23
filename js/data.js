@@ -20,6 +20,7 @@ export const SCHEMAS = {
       costo_unitario: { req: false, type: 'num', alias: ['costo_unitario', 'costo', 'cost'] },
       boleta: { req: false, type: 'text', alias: ['boleta', 'n_boleta', 'ticket', 'factura', 'documento', 'id_venta'] },
       sucursal: { req: false, type: 'text', alias: ['sucursal', 'tienda', 'local', 'comuna', 'region', 'canal'] },
+      cliente: { req: false, type: 'text', alias: ['cliente', 'nombre_cliente', 'rut', 'rut_cliente', 'customer', 'email_cliente', 'comprador'] },
     },
   },
   stock: {

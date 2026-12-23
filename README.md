@@ -54,6 +54,11 @@ Cada recomendación muestra su evidencia con enlace. No son garantía de venta.
 - **Gastos y equilibrio:** registra gastos mensuales (arriendo, sueldos…) o únicos. Punto de equilibrio = gastos fijos ÷ margen bruto % (sin IVA).
 - **Contabilidad:** ventas netas, costo, margen, gastos, utilidad e IVA estimado por mes (en *Ajustes* indica si tus precios y costos incluyen IVA). El IVA crédito se estima con el costo de lo vendido: tu F29 real usa tus facturas de compra.
 - **Metas y alertas:** meta mensual con proyección de cierre; alertas de quiebre de stock, caídas de ventas, capital inmovilizado y meses bajo el equilibrio.
+- **Clientes:** con una columna `cliente` (nombre, RUT o correo) en la planilla de ventas: mejores clientes, frecuentes, en riesgo (dejaron de venir), nuevos e inactivos.
+- **Días de venta:** venta promedio por día de la semana y por mes del año, con sugerencias (mejor día, día para promociones).
+- **Órdenes de compra:** se arman solas por proveedor desde "Compras del mes"; cantidades editables, copiar, enviar por WhatsApp o correo, Excel e historial (enviada / recibida).
+- **Pagos a proveedores:** facturas por pagar con vencimiento; alertas de vencidas y por vencer en 7 días.
+- **Simulador de descuentos:** cuánto más hay que vender para que una promoción convenga (aumento necesario = descuento ÷ (margen − descuento)).
 - **Calculadora de precios:** precio = (costo + cargo fijo) ÷ ((1 − margen) ÷ 1,19 − comisión). Comisiones de tarjeta y Mercado Libre editables en *Ajustes*.
 
 ## 4. Formato de las planillas
@@ -67,7 +72,7 @@ Excel (.xlsx/.xls) o CSV (coma o punto y coma; UTF‑8 o Windows). Los nombres d
 | producto | ✔ | Polera algodón |
 | cantidad | ✔ | 3 |
 | precio_unitario | ✔ | $9.990 |
-| categoria, costo_unitario, boleta, sucursal | opcional | |
+| categoria, costo_unitario, boleta, sucursal, cliente | opcional | |
 
 | Stock | Obligatoria |
 |---|---|
@@ -94,6 +99,9 @@ js/store.js       Cuentas y guardado (Firebase o local)
 js/data.js        Lectura y validación de Excel/CSV
 js/analytics.js   Cálculos de ventas y stock (funciones puras)
 js/finance.js     Gastos, IVA, equilibrio, metas, alertas y precios
+js/ops.js         Clientes, días de venta, descuentos, órdenes y pagos
+js/assistant.js   Asistente: veredicto por producto y análisis de videos
+js/brand.js       Logo, color y fondo de cada empresa
 js/market.js      Recomendaciones de productos virales y calendario comercial
 data/rubros.json  Rubros y palabras clave (editable)
 scripts/          Descarga de tendencias y productos virales
