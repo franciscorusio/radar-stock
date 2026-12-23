@@ -318,6 +318,22 @@ input.qty { width: 90px; text-align: right; padding: .4em .6em; }
 
 .topbar select { width: auto; padding: .45em .8em; font-size: 13px; }
 
+/* ---------- carga adaptable ---------- */
+.navbtn.locked { color: var(--faint); }
+.navbtn.locked svg { opacity: .55; }
+.navbtn .lock { margin-left: auto; font-size: 11px; opacity: .7; }
+.activa { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.detect { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
+.detect .activa { margin: 0; }
+.chip-del { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border-radius: 99px; border: 1px solid var(--line-2); font-size: 12px; }
+.chip-del button { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 2px 6px; border-radius: 99px; font-size: 12px; }
+.chip-del button:hover, .chip-del button.danger { background: rgba(220,60,61,.18); color: #ffb3b3; }
+.btn.danger { border-color: rgba(220,60,61,.6); color: #ffb3b3; }
+details.more summary { cursor: pointer; list-style: none; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: '＋ '; color: var(--accent-2); }
+details.more[open] summary::before { content: '－ '; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) {

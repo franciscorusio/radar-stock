@@ -55,25 +55,44 @@ const icon = (k, sz = 18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 
 const NAV = [
   { sep: 'Análisis' },
   { id: 'resumen', label: 'Resumen', icon: 'home' },
-  { id: 'sii', label: 'SII: compras y ventas', icon: 'bank' },
-  { id: 'asistente', label: 'Asistente de productos', icon: 'bot', need: 'prod' },
-  { id: 'compras', label: 'Compras del mes', icon: 'cart', need: 'prod' },
-  { id: 'eliminar', label: 'Dejar de pedir', icon: 'trash', need: 'prod' },
-  { id: 'pronostico', label: 'Pronóstico', icon: 'trend', need: 'prod' },
-  { id: 'virales', label: 'Productos virales', icon: 'spark', need: 'prod' },
-  { id: 'clientes', label: 'Clientes', icon: 'users' },
-  { id: 'patrones', label: 'Días de venta', icon: 'cal', need: 'prod' },
-  { id: 'mercado', label: 'Mercado y tendencias', icon: 'globe', need: 'prod' },
+  { id: 'sii', label: 'SII: compras y ventas', icon: 'bank', req: 'rcv' },
+  { id: 'asistente', label: 'Asistente de productos', icon: 'bot', prod: true, req: 'stock' },
+  { id: 'compras', label: 'Compras del mes', icon: 'cart', prod: true, req: 'ventasStock' },
+  { id: 'eliminar', label: 'Dejar de pedir', icon: 'trash', prod: true, req: 'stock' },
+  { id: 'pronostico', label: 'Pronóstico', icon: 'trend', prod: true, req: 'ventas' },
+  { id: 'virales', label: 'Productos virales', icon: 'spark', prod: true, req: 'productos' },
+  { id: 'clientes', label: 'Clientes', icon: 'users', req: 'clientes' },
+  { id: 'patrones', label: 'Días de venta', icon: 'cal', prod: true, req: 'ventas' },
+  { id: 'mercado', label: 'Mercado y tendencias', icon: 'globe', prod: true, req: 'productos' },
   { sep: 'Gestión' },
-  { id: 'contabilidad', label: 'Contabilidad', icon: 'money' },
-  { id: 'ordenes', label: 'Órdenes de compra', icon: 'clip', need: 'prod' },
+  { id: 'contabilidad', label: 'Contabilidad', icon: 'money', req: 'contab' },
+  { id: 'ordenes', label: 'Órdenes de compra', icon: 'clip', prod: true, req: 'ventasStock' },
   { id: 'pagos', label: 'Pagos a proveedores', icon: 'wallet' },
   { id: 'gastos', label: 'Gastos y equilibrio', icon: 'receipt' },
-  { id: 'precios', label: 'Calculadora de precios', icon: 'tag', need: 'prod' },
+  { id: 'precios', label: 'Calculadora de precios', icon: 'tag', prod: true, req: 'productos' },
   { id: 'datos', label: 'Cargar datos', icon: 'upload' },
   { id: 'registro', label: 'Registro de actividad', icon: 'list' },
   { id: 'ajustes', label: 'Ajustes', icon: 'gear' },
 ];
+
+// Qué planilla necesita cada sección para funcionar
+const REQ = {
+  ventas: { ok: (c) => c.ventas, falta: 'tu planilla de ventas por producto' },
+  stock: { ok: (c) => c.stock, falta: 'tu planilla de stock' },
+  ventasStock: { ok: (c) => c.ventas && c.stock, falta: (c) => (c.ventas ? 'tu planilla de stock' : c.stock ? 'tu planilla de ventas por producto' : 'tus planillas de ventas y de stock') },
+  productos: { ok: (c) => c.ventas || c.stock, falta: 'tu planilla de ventas o de stock' },
+  rcv: { ok: (c) => c.rcv, falta: 'las planillas del SII (Registro de Compras y Ventas)' },
+  clientes: { ok: (c) => c.rcv || c.clientesCol, falta: 'las planillas del SII o una planilla de ventas con columna "cliente"' },
+  contab: { ok: (c) => c.ventas || c.rcv, falta: 'tu planilla de ventas o las planillas del SII' },
+};
+const datosCargados = () => ({ ventas: state.sales.length > 0, stock: state.stock.length > 0, rcv: state.rcv.length > 0, clientesCol: state.sales.some((r) => r.cliente) });
+// Estado de una sección: 'ok' (se muestra), 'bloq' (falta una planilla) u 'oculta' (no aplica al tipo de empresa)
+function estadoSeccion(n, k = ctx(), c = datosCargados()) {
+  if (n.sep || !n.req) return 'ok';
+  if (n.prod && k.perfil.tipo === 'servicios' && !state.cfg.verTodo) return 'oculta';
+  return REQ[n.req].ok(c) ? 'ok' : 'bloq';
+}
+const faltaDe = (n, c = datosCargados()) => { const f = REQ[n.req].falta; return typeof f === 'function' ? f(c) : f; };
 
 const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], pagos: [], ordenes: [], rcv: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null }, vault: { bloque: null, abierta: null, timer: null } };
 
@@ -354,8 +373,10 @@ const VIEWS = {
         <div class="card stat">${chip('money')}<div class="label">Ventas ${mLabel(last.month)}${s.lastMonthComplete ? '' : ` <span class="faint">(hasta el ${s.to.getDate()})</span>`}</div><div class="value">${money(last.revenue)}</div>
           <div class="hint">${delta == null ? (s.lastMonthComplete ? 'Sin mes anterior para comparar' : 'Mes incompleto: no se compara') : `<span class="${delta >= 0 ? 'delta-up' : 'delta-down'}">${delta >= 0 ? '▲' : '▼'} ${pct(Math.abs(delta))}</span> vs ${mLabel(prev.month)}`}</div></div>
         <div class="card stat">${chip('trend')}<div class="label">Margen bruto (últ. 12 meses, sin IVA)</div><div class="value">${pct(margenNeto)}</div><div class="hint">${eq ? `Equilibrio: vender ${money(eq.conIva)}/mes` : 'Registra gastos para ver tu equilibrio'}</div></div>
-        <div class="card stat">${chip('cart')}<div class="label">Compra sugerida próximo mes</div><div class="value">${state.stock.length ? money(buyCost) : '—'}</div><div class="hint">${state.stock.length ? `${urgent} producto(s) bajo punto de reorden` : 'Requiere planilla de stock'}</div></div>
-        <div class="card stat">${chip('trash')}<div class="label">Capital en productos sin salida</div><div class="value">${state.stock.length ? money(elimCap) : '—'}</div><div class="hint">${state.stock.length ? `${elim.rows.filter((r) => r.level === 'eliminar').length} producto(s) para dejar de pedir` : 'Requiere planilla de stock'}</div></div>
+        ${state.stock.length ? `<div class="card stat">${chip('cart')}<div class="label">Compra sugerida próximo mes</div><div class="value">${money(buyCost)}</div><div class="hint">${urgent} producto(s) bajo punto de reorden</div></div>
+        <div class="card stat">${chip('trash')}<div class="label">Capital en productos sin salida</div><div class="value">${money(elimCap)}</div><div class="hint">${elim.rows.filter((r) => r.level === 'eliminar').length} producto(s) para dejar de pedir</div></div>`
+        : `<div class="card stat">${chip('cart')}<div class="label">Unidades vendidas · ${mLabel(last.month)}</div><div class="value">${nf.format(last.units)}</div><div class="hint">${nf.format(s.units)} en todo el período</div></div>
+        <div class="card stat">${chip('users')}<div class="label">${s.avgTicket != null ? 'Ticket promedio' : 'Productos distintos vendidos'}</div><div class="value">${s.avgTicket != null ? money(s.avgTicket) : nf.format(s.products.length)}</div><div class="hint">${s.avgTicket != null ? `${nf.format(s.tickets)} boletas` : 'en el período'}</div></div>`}
       </div>
       ${metaInfo ? metaCard(metaInfo) : ''}
       ${sugCard(ctx())}
@@ -533,24 +554,64 @@ const VIEWS = {
   },
 
   datos() {
+    const k = ctx(), c = datosCargados();
+    const del = (kind, txt = 'Eliminar planilla') => `<button class="btn btn-sm btn-ghost" data-del="${kind}">${icon('trash', 14)} ${txt}</button>`;
+    const activa = (lista) => `<div class="activa">${lista.map(([lbl, ok]) => `<span class="tag ${ok ? 'good' : 'C'}">${ok ? '✓' : '○'} ${lbl}</span>`).join('')}</div>`;
     const card = (kind) => {
       const m = state.meta[kind], sc = SCHEMAS[kind];
+      const cargado = kind === 'ventas' ? c.ventas : c.stock;
       const req = Object.entries(sc.fields).filter(([, d]) => d.req).map(([f]) => `<code>${f}</code>`).join(' ');
       const opt = Object.entries(sc.fields).filter(([, d]) => !d.req).map(([f]) => `<code>${f}</code>`).join(' ');
-      return `<div class="card"><h3>Planilla de ${sc.label.toLowerCase()}</h3><p class="card-sub">Obligatorias: ${req}<br>Opcionales: ${opt}</p>
-        <label class="drop" data-drop="${kind}"><input type="file" accept=".xlsx,.xls,.csv" data-file="${kind}">${icon('upload', 28)}<b>Arrastra tu archivo o haz clic</b><span class="muted small">Excel (.xlsx, .xls) o CSV · reemplaza la carga anterior</span></label>
-        <div class="status-line" id="st-${kind}">${m ? `<span class="tag good">✓ Cargado</span> ${esc(m.fileName)} · ${nf.format(m.count)} filas · ${fdate(m.updatedAt)}${m.errors ? ` · <span class="tag warn">${m.errors} filas descartadas</span>` : ''}` : '<span class="faint">Sin archivo cargado</span>'}</div>
+      const act = kind === 'ventas'
+        ? [['Pronóstico', c.ventas], ['Días de venta', c.ventas], ['Contabilidad', c.ventas || c.rcv], ['Productos virales', c.ventas || c.stock], ['Compras del mes (+ stock)', c.ventas && c.stock]]
+        : [['Asistente de productos', c.stock], ['Dejar de pedir', c.stock], ['Compras del mes (+ ventas)', c.ventas && c.stock], ['Órdenes de compra (+ ventas)', c.ventas && c.stock]];
+      return `<div class="card"><div class="card-head"><div><h3>Planilla de ${sc.label.toLowerCase()}</h3><p class="card-sub">Obligatorias: ${req}<br>Opcionales: ${opt}</p></div>${cargado ? del(kind) : ''}</div>
+        ${activa(act)}
+        <label class="drop" data-drop="${kind}"><input type="file" accept=".xlsx,.xls,.csv" data-file="${kind}">${icon('upload', 28)}<b>${cargado ? 'Reemplazar con otro archivo' : 'Arrastra tu archivo o haz clic'}</b><span class="muted small">Excel (.xlsx, .xls) o CSV${cargado ? ' · reemplaza la carga anterior' : ''}</span></label>
+        <div class="status-line" id="st-${kind}">${cargado && m ? `<span class="tag good">✓ Cargado</span> ${esc(m.fileName)} · ${nf.format(m.count)} filas · ${fdate(m.updatedAt)}${m.errors ? ` · <span class="tag warn">${m.errors} filas descartadas</span>` : ''}` : '<span class="faint">Sin archivo cargado</span>'}</div>
         <div id="err-${kind}"></div></div>`;
     };
-    return header('Cargar datos', 'Tus planillas son la única fuente de las cifras del panel') +
-      `<div class="banner info">Exporta tus ventas desde tu sistema, caja o tienda online a Excel/CSV. Los nombres de columna pueden variar (ej. <code>codigo</code> en vez de <code>sku</code>); los reconocemos automáticamente. Las filas con errores se muestran y no se usan.
-      <br>Plantillas (se abren en Excel): <a href="data/plantilla-ventas.csv" data-tpl="data/plantilla-ventas.csv">ventas</a> · <a href="data/plantilla-stock.csv" data-tpl="data/plantilla-stock.csv">stock</a></div>
-      <div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>${icon('bank', 18)} Planillas del SII (Registro de Compras y Ventas)</h3><p class="card-sub">Los archivos <code>RCV_VENTA_…csv</code> y <code>RCV_COMPRA_…csv</code> que descargas desde sii.cl. Puedes subir varios meses juntos.</p></div><a href="#" data-go="sii" class="small">¿Cómo los descargo?</a></div>
+    const per = c.rcv ? [...new Set(state.rcv.map((d) => d.periodo))].sort() : [];
+    const siiCard = `<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>${icon('bank', 18)} Planillas del SII (Registro de Compras y Ventas)</h3><p class="card-sub">Los archivos <code>RCV_VENTA_…csv</code> y <code>RCV_COMPRA_…csv</code> que descargas desde sii.cl. Puedes subir varios meses juntos.</p></div>${c.rcv ? del('rcv', 'Eliminar todo lo del SII') : '<a href="#" data-go="sii" class="small">¿Cómo los descargo?</a>'}</div>
+        ${activa([['SII: compras y ventas', c.rcv], ['IVA y F29', c.rcv], ['Clientes por RUT', c.rcv], ['Contabilidad', c.ventas || c.rcv]])}
         <label class="drop" data-drop="rcv"><input type="file" accept=".csv,.xlsx" multiple data-file="rcv">${icon('upload', 28)}<b>Arrastra tus planillas del SII o haz clic</b><span class="muted small">Se juntan con las que ya subiste, sin duplicar documentos</span></label>
-        <div class="status-line" id="st-rcv">${state.meta.rcv?.count ? `<span class="tag good">✓ Cargado</span> ${nf.format(state.meta.rcv.count)} documentos · ${esc((state.meta.rcv.periodos || []).map(periodoLabel).join(', '))}` : '<span class="faint">Sin planillas del SII</span>'}</div><div id="err-rcv"></div></div>
-      <div class="grid g2">${card('ventas')}${card('stock')}</div>`;
+        <div class="status-line" id="st-rcv">${c.rcv ? `<span class="tag good">✓ Cargado</span> ${nf.format(state.rcv.length)} documentos` : '<span class="faint">Sin planillas del SII</span>'}</div>
+        ${per.length ? `<div class="activa" style="margin-top:8px"><span class="faint small">Meses cargados:</span>${per.map((p) => `<span class="chip-del">${perLbl(p)} <button data-delper="${p}" title="Eliminar ${esc(periodoLabel(p))}" aria-label="Eliminar ${esc(periodoLabel(p))}">✕</button></span>`).join('')}</div>` : ''}
+        <div id="err-rcv"></div></div>`;
+    const prodCards = `<div class="grid g2">${card('ventas')}${card('stock')}</div>`;
+    const ninguno = !c.ventas && !c.stock && !c.rcv;
+    const servicios = k.perfil.tipo === 'servicios' && !c.ventas && !c.stock;
+    const estado = `<div class="card detect" style="margin-bottom:18px"><div><div class="faint small">Tu empresa según lo que cargaste</div><b style="font-size:17px">${ninguno ? 'Aún no cargas planillas' : esc(k.perfil.etiqueta)}</b>
+        <div class="small muted">${ninguno ? 'Sube lo que tengas: la página se adapta sola y muestra solo las funciones que sirven con eso.' : `El menú muestra solo lo que funciona con tus datos${k.perfil.razones.length ? ` (${esc(k.perfil.razones.join('; '))})` : ''}.`}</div></div>
+        <div class="activa">${[['Ventas por producto', c.ventas], ['Stock', c.stock], ['SII', c.rcv]].map(([l, ok]) => `<span class="tag ${ok ? 'good' : 'C'}">${ok ? '✓' : '—'} ${l}</span>`).join('')}<a href="#" data-go="ajustes" class="small" style="margin-left:6px">Cambiar tipo</a></div></div>`;
+    return header('Cargar datos', 'Sube solo lo que tengas: la página reconoce qué funciones mostrar') + estado +
+      (servicios
+        ? `${siiCard}<details class="card more"><summary><b>¿También vendes productos?</b> <span class="muted small">Sube tus planillas de ventas y stock para activar compras, stock y pronósticos</span></summary><div style="margin-top:14px">${prodCards}</div></details>`
+        : `${c.ventas || c.stock ? prodCards + '<div style="height:18px"></div>' + siiCard : siiCard + prodCards}`) +
+      `<div class="banner info" style="margin-top:18px">Exporta tus ventas desde tu sistema, caja o tienda online a Excel/CSV. Los nombres de columna pueden variar (ej. <code>codigo</code> en vez de <code>sku</code>); los reconocemos automáticamente. Las filas con errores se muestran y no se usan.
+      <br>Plantillas (se abren en Excel): <a href="data/plantilla-ventas.csv" data-tpl="data/plantilla-ventas.csv">ventas</a> · <a href="data/plantilla-stock.csv" data-tpl="data/plantilla-stock.csv">stock</a></div>`;
   },
   'datos:after'() {
+    const confirmar = (b) => { if (b.dataset.ok) return true; b.dataset.ok = 1; b.innerHTML = '¿Seguro? Toca de nuevo'; b.classList.add('danger'); setTimeout(() => { if (b.isConnected) { delete b.dataset.ok; render('datos'); } }, 5000); return false; };
+    document.querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => {
+      if (!confirmar(b)) return;
+      const kind = b.dataset.del;
+      await state.S.saveDataset(state.user.uid, kind, [], { fileName: '' });
+      if (kind === 'ventas') state.sales = []; else if (kind === 'stock') state.stock = []; else state.rcv = [];
+      state.meta[kind] = null; state._ords = null;
+      log('carga', `Eliminó ${kind === 'rcv' ? 'todas las planillas del SII' : `su planilla de ${kind}`}`);
+      toast(kind === 'rcv' ? 'Datos del SII eliminados' : `Planilla de ${kind} eliminada`); render('datos');
+    }));
+    document.querySelectorAll('[data-delper]').forEach((b) => (b.onclick = async () => {
+      if (!confirmar(b)) return;
+      const p = b.dataset.delper;
+      state.rcv = state.rcv.filter((d) => d.periodo !== p);
+      const periodos = [...new Set(state.rcv.map((d) => d.periodo))].sort();
+      state.meta.rcv = state.rcv.length ? { ...(state.meta.rcv || {}), count: state.rcv.length, periodos } : null;
+      await state.S.saveDataset(state.user.uid, 'rcv', state.rcv, { fileName: state.meta.rcv?.fileName || '', periodos });
+      if (state._per === p) state._per = null;
+      log('carga', `Eliminó del SII el mes ${periodoLabel(p)}`); toast(`${perLbl(p)} eliminado`); render('datos');
+    }));
     document.querySelectorAll('[data-file]').forEach((inp) => inp.addEventListener('change', () => (inp.dataset.file === 'rcv' ? inp.files.length && handleRcv([...inp.files]) : inp.files[0] && handleFile(inp.dataset.file, inp.files[0]))));
     document.querySelectorAll('[data-drop]').forEach((d) => {
       d.addEventListener('dragover', (e) => { e.preventDefault(); d.classList.add('over'); });
@@ -1186,15 +1247,36 @@ async function handleRcv(files) {
 function renderNav(active) {
   const k = ctx();
   const crit = k.alerts.filter((a) => a.level === 'crit').length + k.sug.filter((a) => a.level === 'crit').length;
-  const show = (n) => !n.need || k.perfil.productos || state.cfg.verTodo;
-  $('#nav').innerHTML = NAV.filter((n, i) => (n.sep ? NAV.slice(i + 1).findIndex((x) => x.sep) !== 0 : show(n))).map((n) => (n.sep ? `<div class="nav-sep">${n.sep}</div>` : `<button class="navbtn ${n.id === active ? 'active' : ''}" data-go="${n.id}">${icon(n.icon)}${n.label}${n.id === 'resumen' && crit ? `<span class="badge" title="Alertas urgentes">${crit}</span>` : ''}</button>`)).join('');
+  const c = datosCargados();
+  const btn = (n, locked) => `<button class="navbtn ${n.id === active ? 'active' : ''} ${locked ? 'locked' : ''}" data-go="${n.id}" ${locked ? `title="Se activa al subir ${esc(faltaDe(n, c))}"` : ''}>${icon(n.icon)}${n.label}${locked ? '<span class="lock" aria-label="Por activar">🔒</span>' : ''}${n.id === 'resumen' && crit ? `<span class="badge" title="Alertas urgentes">${crit}</span>` : ''}</button>`;
+  const html = [], bloq = [];
+  let sep = null;
+  for (const n of NAV) {
+    if (n.sep) { sep = n.sep; continue; }
+    const e = estadoSeccion(n, k, c);
+    if (e === 'bloq') bloq.push(n);
+    if (e !== 'ok') continue;
+    if (sep) { html.push(`<div class="nav-sep">${sep}</div>`); sep = null; }
+    html.push(btn(n, false));
+  }
+  // Lo que falta por cargar no se muestra; solo con "Mostrar todas las secciones" aparece como "Por activar"
+  if (bloq.length && state.cfg.verTodo) html.push(`<div class="nav-sep">Por activar</div>${bloq.map((n) => btn(n, true)).join('')}`);
+  $('#nav').innerHTML = html.join('');
 }
 function render(view) {
   if (!VIEWS[view]) view = 'resumen';
   destroyCharts(); state._export = null;
   renderNav(view);
-  $('#main').innerHTML = VIEWS[view]();
-  if (VIEWS[`${view}:after`]) VIEWS[`${view}:after`]();
+  const n = NAV.find((x) => x.id === view), e = n ? estadoSeccion(n) : 'ok';
+  if (e !== 'ok') {
+    $('#main').innerHTML = header(n.label, e === 'oculta' ? 'No aplica a tu tipo de empresa' : 'Función por activar') +
+      `<div class="card empty"><div class="ico">${icon(n.icon, 26)}</div>${e === 'oculta'
+        ? `<h3>Esta sección es para empresas que venden productos</h3><p class="muted" style="max-width:520px;margin:6px auto 18px">Tu empresa está marcada como <b>servicios</b>, así que la ocultamos para simplificar tu menú. Si también vendes productos, sube tu planilla de ventas o stock, o cambia el tipo de empresa en Ajustes.</p><button class="btn btn-primary" data-go="datos">Cargar planillas</button> <button class="btn" data-go="ajustes">Ir a Ajustes</button>`
+        : `<h3>Se activa cuando subas ${esc(faltaDe(n))}</h3><p class="muted" style="max-width:520px;margin:6px auto 18px">No necesitas cargar todo: el menú muestra solo lo que funciona con lo que ya subiste. Si esta función no aplica a tu negocio, simplemente ignórala.</p><button class="btn btn-primary" data-go="datos">Cargar planillas</button>`}</div>`;
+  } else {
+    $('#main').innerHTML = VIEWS[view]();
+    if (VIEWS[`${view}:after`]) VIEWS[`${view}:after`]();
+  }
   $('#sidebar').classList.remove('open');
   if (location.hash.slice(1) !== view) history.replaceState(null, '', `#${view}`);
   window.scrollTo(0, 0);
@@ -1235,8 +1317,8 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
     state.brand.logo = lg?.rows?.[0]?.data || null;
     state.brand.foto = ft?.rows?.[0]?.data || null;
     renderBrand();
-    if (v) { state.sales = deserialize(v.rows).filter((r) => r.fecha); state.meta.ventas = v.meta; }
-    if (s) { state.stock = s.rows; state.meta.stock = s.meta; }
+    if (v?.rows?.length) { state.sales = deserialize(v.rows).filter((r) => r.fecha); state.meta.ventas = v.meta; }
+    if (s?.rows?.length) { state.stock = s.rows; state.meta.stock = s.meta; }
     const getJson = (f) => fetch(f, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     [state.trends, state.viral, state.rubros] = await Promise.all([getJson('data/trends.json'), getJson('data/viral.json'), getJson('data/rubros.json')]);
     state.rubros = state.rubros || [];
