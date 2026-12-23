@@ -1,5 +1,5 @@
 // StockRadar · Landing + registro + nombre de usuario
-import { store } from './store.js';
+import { store } from './store.js?v=202612232159';
 
 const $ = (s) => document.querySelector(s);
 const modal = $('#authModal');

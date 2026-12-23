@@ -3,17 +3,17 @@
 // Cada sección es una función en VIEWS. Para agregar un módulo nuevo:
 //   1) añade una entrada en NAV  2) añade su función en VIEWS.
 // =============================================================
-import { store } from './store.js';
-import { APP } from './config.js';
-import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js';
-import { sellar, abrir, validarMaestra, parseRut } from './vault.js';
-import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js';
-import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js';
-import { detectRubros, recommend, commercialCalendar } from './market.js';
-import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js';
-import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js';
-import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js';
-import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js';
+import { store } from './store.js?v=202612232159';
+import { APP } from './config.js?v=202612232159';
+import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js?v=202612232159';
+import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612232159';
+import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612232159';
+import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612232159';
+import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612232159';
+import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612232159';
+import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612232159';
+import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612232159';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612232159';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -555,7 +555,7 @@ const VIEWS = {
 
   datos() {
     const k = ctx(), c = datosCargados();
-    const del = (kind, txt = 'Eliminar planilla') => `<button class="btn btn-sm btn-ghost" data-del="${kind}">${icon('trash', 14)} ${txt}</button>`;
+    const del = (kind, txt = 'Eliminar planilla') => `<button class="btn btn-sm btn-del" data-del="${kind}" title="Deja este espacio vacío">${icon('trash', 14)} ${txt}</button>`;
     const activa = (lista) => `<div class="activa">${lista.map(([lbl, ok]) => `<span class="tag ${ok ? 'good' : 'C'}">${ok ? '✓' : '○'} ${lbl}</span>`).join('')}</div>`;
     const card = (kind) => {
       const m = state.meta[kind], sc = SCHEMAS[kind];
@@ -568,14 +568,14 @@ const VIEWS = {
       return `<div class="card"><div class="card-head"><div><h3>Planilla de ${sc.label.toLowerCase()}</h3><p class="card-sub">Obligatorias: ${req}<br>Opcionales: ${opt}</p></div>${cargado ? del(kind) : ''}</div>
         ${activa(act)}
         <label class="drop" data-drop="${kind}"><input type="file" accept=".xlsx,.xls,.csv" data-file="${kind}">${icon('upload', 28)}<b>${cargado ? 'Reemplazar con otro archivo' : 'Arrastra tu archivo o haz clic'}</b><span class="muted small">Excel (.xlsx, .xls) o CSV${cargado ? ' · reemplaza la carga anterior' : ''}</span></label>
-        <div class="status-line" id="st-${kind}">${cargado && m ? `<span class="tag good">✓ Cargado</span> ${esc(m.fileName)} · ${nf.format(m.count)} filas · ${fdate(m.updatedAt)}${m.errors ? ` · <span class="tag warn">${m.errors} filas descartadas</span>` : ''}` : '<span class="faint">Sin archivo cargado</span>'}</div>
+        <div class="status-line" id="st-${kind}">${cargado && m ? `<span class="tag good">✓ Cargado</span> ${esc(m.fileName)} · ${nf.format(m.count)} filas · ${fdate(m.updatedAt)}${m.errors ? ` · <span class="tag warn">${m.errors} filas descartadas</span>` : ''}<span style="flex:1"></span>${del(kind, 'Eliminar')}` : '<span class="faint">Espacio vacío: sin planilla cargada</span>'}</div>
         <div id="err-${kind}"></div></div>`;
     };
     const per = c.rcv ? [...new Set(state.rcv.map((d) => d.periodo))].sort() : [];
     const siiCard = `<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>${icon('bank', 18)} Planillas del SII (Registro de Compras y Ventas)</h3><p class="card-sub">Los archivos <code>RCV_VENTA_…csv</code> y <code>RCV_COMPRA_…csv</code> que descargas desde sii.cl. Puedes subir varios meses juntos.</p></div>${c.rcv ? del('rcv', 'Eliminar todo lo del SII') : '<a href="#" data-go="sii" class="small">¿Cómo los descargo?</a>'}</div>
         ${activa([['SII: compras y ventas', c.rcv], ['IVA y F29', c.rcv], ['Clientes por RUT', c.rcv], ['Contabilidad', c.ventas || c.rcv]])}
         <label class="drop" data-drop="rcv"><input type="file" accept=".csv,.xlsx" multiple data-file="rcv">${icon('upload', 28)}<b>Arrastra tus planillas del SII o haz clic</b><span class="muted small">Se juntan con las que ya subiste, sin duplicar documentos</span></label>
-        <div class="status-line" id="st-rcv">${c.rcv ? `<span class="tag good">✓ Cargado</span> ${nf.format(state.rcv.length)} documentos` : '<span class="faint">Sin planillas del SII</span>'}</div>
+        <div class="status-line" id="st-rcv">${c.rcv ? `<span class="tag good">✓ Cargado</span> ${nf.format(state.rcv.length)} documentos<span style="flex:1"></span>${del('rcv', 'Eliminar todo')}` : '<span class="faint">Espacio vacío: sin planillas del SII</span>'}</div>
         ${per.length ? `<div class="activa" style="margin-top:8px"><span class="faint small">Meses cargados:</span>${per.map((p) => `<span class="chip-del">${perLbl(p)} <button data-delper="${p}" title="Eliminar ${esc(periodoLabel(p))}" aria-label="Eliminar ${esc(periodoLabel(p))}">✕</button></span>`).join('')}</div>` : ''}
         <div id="err-rcv"></div></div>`;
     const prodCards = `<div class="grid g2">${card('ventas')}${card('stock')}</div>`;

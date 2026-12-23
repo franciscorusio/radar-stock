@@ -3,8 +3,8 @@
 // Revisa cada producto de tu planilla de stock y dice qué hacer con él,
 // qué productos en tendencia se le parecen y busca un video corto viral real.
 // =============================================================
-import { tokens } from './analytics.js';
-import { detectRubros, ownedMatch } from './market.js';
+import { tokens } from './analytics.js?v=202612232159';
+import { detectRubros, ownedMatch } from './market.js?v=202612232159';
 
 const stem = (w) => (w.length > 4 ? w.replace(/(es|s)$/, '') : w);
 const stk = (t) => tokens(t).map(stem);

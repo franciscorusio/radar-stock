@@ -120,4 +120,6 @@ scripts/          Descarga de tendencias y productos virales
 
 Para agregar una sección nueva al panel: añade una entrada en `NAV` y una función con el mismo id en `VIEWS` dentro de `js/app.js`.
 
+Después de cambiar archivos JS o CSS, ejecuta `sh tools/version.sh` para que los navegadores descarguen la versión nueva (evita que se vea la versión antigua guardada).
+
 Probar en tu computador: `python3 -m http.server 8000` dentro de la carpeta y abre <http://localhost:8000>.
