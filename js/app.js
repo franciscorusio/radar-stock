@@ -9,6 +9,7 @@ import { SCHEMAS, readFile, validateRows, serialize, deserialize } from './data.
 import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js';
 import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js';
 import { detectRubros, recommend, commercialCalendar } from './market.js';
+import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js';
 import { productVerdicts, relatedTrending, tiktokSearchUrl, viralShort } from './assistant.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -61,7 +62,7 @@ const NAV = [
   { id: 'ajustes', label: 'Ajustes', icon: 'gear' },
 ];
 
-const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [] };
+const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null } };
 
 // Todo lo que se calcula a partir de los datos, en un solo lugar
 function ctx() {
@@ -85,6 +86,24 @@ function selectedRubros() {
   const texts = [...state.sales.map((r) => `${r.producto} ${r.categoria || ''}`), ...state.stock.map((r) => `${r.producto || ''} ${r.categoria || ''}`)];
   return detectRubros(state.rubros, [...new Set(texts)]).slice(0, 3);
 }
+// ---------------- marca de la empresa ----------------
+const bizName = () => state.cfg.businessName || state.profile?.business || `@${state.profile?.username || ''}`;
+const brandOf = () => ({ accent: state.cfg.accent, fondo: state.cfg.fondo || 'ninguno', fondoOscuro: state.cfg.fondoOscuro ?? 0.6, logo: state.brand.logo, foto: state.brand.foto });
+const DEFAULT_MARK = '<span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg></span>';
+function renderBrand() {
+  applyBrand(brandOf());
+  const custom = !!(state.cfg.businessName || state.profile?.business);
+  const mark = state.brand.logo ? `<img class="brand-logo" src="${esc(state.brand.logo)}" alt="">` : DEFAULT_MARK;
+  const name = custom ? `<span class="brand-name">${esc(bizName())}<span class="brand-by">con StockRadar</span></span>` : 'StockRadar';
+  document.querySelectorAll('[data-brand]').forEach((a) => { a.innerHTML = mark + name; });
+  document.title = custom ? `${bizName()} · StockRadar` : 'Panel · StockRadar';
+}
+function welcome(sub, actions) {
+  const mark = state.brand.logo ? `<img class="w-logo" src="${esc(state.brand.logo)}" alt="Logo">` : `<div class="w-mono">${esc((bizName().replace('@', '')[0] || 'S').toUpperCase())}</div>`;
+  return `<div class="welcome">${mark}<div class="w-text"><div class="faint small">${new Date().toLocaleDateString(APP.locale, { weekday: 'long', day: 'numeric', month: 'long' })}</div><h1>Hola, ${esc(bizName())}</h1><div class="muted">${sub}</div></div><div class="w-actions">${actions}</div></div>`;
+}
+const chip = (k) => `<span class="chip">${icon(k, 17)}</span>`;
+
 const ALVL = { crit: '<span class="tag crit">● Urgente</span>', warn: '<span class="tag warn">▲ Atención</span>', info: '<span class="tag C">i Sugerencia</span>' };
 
 // ---------------- utilidades UI ----------------
@@ -157,7 +176,7 @@ const VIEWS = {
   resumen() {
     const s = summarize(state.sales, state.stock);
     const name = state.profile.business || `@${state.profile.username}`;
-    if (!s) return header(`Hola, ${esc(name)}`, 'Tu panel se llenará con tus datos reales.') +
+    if (!s) return welcome('Tu panel se llenará con tus datos reales.', `<button class="btn btn-primary btn-sm" data-go="datos">${icon('upload', 15)} Cargar mis datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) +
       emptyState('Aún no hay ventas cargadas', 'Sube tu planilla de ventas (Excel o CSV) y, si puedes, la de stock. StockRadar no muestra cifras inventadas: todo sale de tus archivos.');
     const ms = s.months, last = ms[ms.length - 1], prev = ms[ms.length - 2];
     const delta = s.lastMonthComplete && prev && prev.revenue > 0 ? (last.revenue - prev.revenue) / prev.revenue : null;
@@ -165,13 +184,13 @@ const VIEWS = {
     const urgent = plan.rows.filter((r) => r.urgente).length;
     const buyCost = plan.rows.reduce((a, r) => a + (r.costo || 0), 0);
     const elimCap = elim.rows.filter((r) => r.level === 'eliminar').reduce((a, r) => a + (r.capital || 0), 0);
-    return header(`Hola, ${esc(name)}`, `Datos del ${fdate(s.from)} al ${fdate(s.to)}`, '<button class="btn btn-sm" data-go="datos">' + icon('upload', 15) + ' Actualizar datos</button>') +
+    return welcome(`Datos del ${fdate(s.from)} al ${fdate(s.to)} · ${nf.format(s.products.length)} productos vendidos`, `<button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Actualizar datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) +
       `<div class="grid g4" style="margin-bottom:18px">
-        <div class="card stat"><div class="label">Ventas ${mLabel(last.month)}${s.lastMonthComplete ? '' : ` <span class="faint">(hasta el ${s.to.getDate()})</span>`}</div><div class="value">${money(last.revenue)}</div>
+        <div class="card stat">${chip('money')}<div class="label">Ventas ${mLabel(last.month)}${s.lastMonthComplete ? '' : ` <span class="faint">(hasta el ${s.to.getDate()})</span>`}</div><div class="value">${money(last.revenue)}</div>
           <div class="hint">${delta == null ? (s.lastMonthComplete ? 'Sin mes anterior para comparar' : 'Mes incompleto: no se compara') : `<span class="${delta >= 0 ? 'delta-up' : 'delta-down'}">${delta >= 0 ? '▲' : '▼'} ${pct(Math.abs(delta))}</span> vs ${mLabel(prev.month)}`}</div></div>
-        <div class="card stat"><div class="label">Margen bruto (últ. 12 meses, sin IVA)</div><div class="value">${pct(margenNeto)}</div><div class="hint">${eq ? `Equilibrio: vender ${money(eq.conIva)}/mes` : 'Registra gastos para ver tu equilibrio'}</div></div>
-        <div class="card stat"><div class="label">Compra sugerida próximo mes</div><div class="value">${state.stock.length ? money(buyCost) : '—'}</div><div class="hint">${state.stock.length ? `${urgent} producto(s) bajo punto de reorden` : 'Requiere planilla de stock'}</div></div>
-        <div class="card stat"><div class="label">Capital en productos sin salida</div><div class="value">${state.stock.length ? money(elimCap) : '—'}</div><div class="hint">${state.stock.length ? `${elim.rows.filter((r) => r.level === 'eliminar').length} producto(s) para dejar de pedir` : 'Requiere planilla de stock'}</div></div>
+        <div class="card stat">${chip('trend')}<div class="label">Margen bruto (últ. 12 meses, sin IVA)</div><div class="value">${pct(margenNeto)}</div><div class="hint">${eq ? `Equilibrio: vender ${money(eq.conIva)}/mes` : 'Registra gastos para ver tu equilibrio'}</div></div>
+        <div class="card stat">${chip('cart')}<div class="label">Compra sugerida próximo mes</div><div class="value">${state.stock.length ? money(buyCost) : '—'}</div><div class="hint">${state.stock.length ? `${urgent} producto(s) bajo punto de reorden` : 'Requiere planilla de stock'}</div></div>
+        <div class="card stat">${chip('trash')}<div class="label">Capital en productos sin salida</div><div class="value">${state.stock.length ? money(elimCap) : '—'}</div><div class="hint">${state.stock.length ? `${elim.rows.filter((r) => r.level === 'eliminar').length} producto(s) para dejar de pedir` : 'Requiere planilla de stock'}</div></div>
       </div>
       ${metaInfo ? metaCard(metaInfo) : ''}
       <div class="grid g3">
@@ -560,7 +579,28 @@ const VIEWS = {
     const opt = (v, cur, lbl) => `<option value="${v}" ${Number(cur) === v ? 'selected' : ''}>${lbl}</option>`;
     const auto = !(Array.isArray(c.rubros) && c.rubros.length);
     const sel = new Set(selectedRubros());
-    return header('Ajustes', 'Parámetros del negocio y de las recomendaciones') + `<form id="cfgForm"><div class="grid g2">
+    const b = brandOf();
+    const tileBg = (k) => (k === 'foto' ? (state.brand.foto ? `background-image:url('${esc(state.brand.foto)}')` : '') : FONDOS[k].css ? `background:${FONDOS[k].css}` : '');
+    return header('Ajustes', 'Tu marca, tu negocio y los parámetros de las recomendaciones') + `<div class="card" style="margin-bottom:18px"><h3>Personaliza tu marca</h3><p class="card-sub">Tu logo, color y fondo se aplican al instante y quedan guardados en tu cuenta.</p>
+      <div class="grid g2">
+        <div>
+          <div class="field"><label for="bName">Nombre de tu negocio</label><input id="bName" maxlength="40" value="${esc(state.cfg.businessName || state.profile.business || '')}" placeholder="Ej: Electrónica Los Andes"></div>
+          <div class="field"><label>Logo</label><div style="display:flex;gap:14px;align-items:center">
+            <div class="logo-box">${state.brand.logo ? `<img src="${esc(state.brand.logo)}" alt="Tu logo">` : `<span class="faint small">Sin logo</span>`}</div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="btn btn-sm" style="margin:0">${icon('upload', 15)} Subir logo<input type="file" id="bLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></label>
+            ${state.brand.logo ? '<button class="btn btn-sm btn-ghost" type="button" id="bLogoDel">Quitar logo</button>' : ''}<span class="faint small">PNG con fondo transparente se ve mejor.</span></div></div></div>
+          <div class="field"><label>Color de tu marca</label><div class="swatches">${COLORES.map((c) => `<button type="button" class="swatch ${b.accent === c.hex || (!b.accent && c.hex === '#10b981') ? 'on' : ''}" data-color="${c.hex}" style="background:${c.hex}" title="${c.nombre}" aria-label="${c.nombre}"></button>`).join('')}
+            <input type="color" class="swatch-custom" id="bColor" value="${validHex(b.accent) ? b.accent : '#10b981'}" title="Otro color" aria-label="Elegir otro color"></div></div>
+        </div>
+        <div>
+          <div class="field"><label>Fondo del panel</label><div class="bg-tiles">${Object.keys(FONDOS).map((k) => `<button type="button" class="bg-tile ${b.fondo === k ? 'on' : ''}" data-fondo="${k}" style="${tileBg(k)}">${FONDOS[k].nombre}</button>`).join('')}
+            <label class="bg-tile ${b.fondo === 'foto' ? 'on' : ''}" style="${tileBg('foto')};margin:0" title="Subir tu propia foto">${state.brand.foto ? 'Tu foto' : '+ Tu foto'}<input type="file" id="bFoto" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+            ${state.brand.foto ? '<button class="btn btn-sm btn-ghost" type="button" id="bFotoDel" style="margin-top:8px">Quitar foto</button>' : ''}</div>
+          <div class="field"><label for="bDim">Oscurecer el fondo (para que se lea bien): <b id="bDimV">${Math.round(b.fondoOscuro * 100)}%</b></label><input id="bDim" type="range" min="0.3" max="0.9" step="0.05" value="${b.fondoOscuro}"></div>
+          <p class="faint small" id="bMsg"></p>
+        </div>
+      </div></div>
+      <form id="cfgForm"><div class="grid g2">
       <div class="card"><h3>Tu negocio</h3>
         <div class="field"><label>Rubros (para productos virales)</label><div class="checks">${state.rubros.map((r) => `<label class="chk"><input type="checkbox" name="rubro" value="${r.id}" ${sel.has(r.id) ? 'checked' : ''}> ${esc(r.nombre)}</label>`).join('')}</div>
           <div class="faint small" style="margin-top:6px">${auto ? 'Marcados automáticamente según tus productos. Al guardar quedan fijos.' : 'Elegidos por ti.'}</div></div>
@@ -583,6 +623,48 @@ const VIEWS = {
       <button class="btn btn-primary" type="submit" style="margin-top:18px">Guardar ajustes</button></form>`;
   },
   'ajustes:after'() {
+    let t = null;
+    const persist = (msg) => { clearTimeout(t); t = setTimeout(async () => { await state.S.saveSettings(state.user.uid, state.cfg); log('marca', msg); }, 500); };
+    const status = (m) => { $('#bMsg').textContent = m; };
+    const setColor = (hex) => {
+      state.cfg.accent = hex; renderBrand();
+      document.querySelectorAll('[data-color]').forEach((x) => x.classList.toggle('on', x.dataset.color === hex));
+      $('#bColor').value = hex; persist(`Cambió el color de marca a ${hex}`);
+    };
+    document.querySelectorAll('[data-color]').forEach((x) => (x.onclick = () => setColor(x.dataset.color)));
+    $('#bColor').oninput = (e) => setColor(e.target.value);
+    $('#bName').onchange = (e) => { state.cfg.businessName = e.target.value.trim().slice(0, 40); renderBrand(); persist(`Cambió el nombre del negocio a "${state.cfg.businessName}"`); toast('Nombre guardado'); };
+    document.querySelectorAll('[data-fondo]').forEach((x) => (x.onclick = () => {
+      state.cfg.fondo = x.dataset.fondo; renderBrand(); persist(`Cambió el fondo a ${FONDOS[x.dataset.fondo].nombre}`);
+      document.querySelectorAll('.bg-tile').forEach((y) => y.classList.toggle('on', y === x));
+    }));
+    $('#bDim').oninput = (e) => { state.cfg.fondoOscuro = Number(e.target.value); $('#bDimV').textContent = `${Math.round(state.cfg.fondoOscuro * 100)}%`; renderBrand(); persist('Ajustó el oscurecimiento del fondo'); };
+    const upload = async (kind, file) => {
+      status('Procesando imagen…');
+      try {
+        const data = kind === 'logo'
+          ? await compressImage(file, { max: 320, type: 'image/png', maxBytes: 250_000 })
+          : await compressImage(file, { max: 1800, type: 'image/jpeg', quality: 0.8, maxBytes: 700_000 });
+        await state.S.saveDataset(state.user.uid, kind, [{ data }], { fileName: file.name });
+        state.brand[kind] = data;
+        if (kind === 'foto') state.cfg.fondo = 'foto';
+        await state.S.saveSettings(state.user.uid, state.cfg);
+        log('marca', kind === 'logo' ? `Subió su logo (${file.name})` : `Subió foto de fondo (${file.name})`);
+        renderBrand(); render('ajustes'); toast(kind === 'logo' ? 'Logo guardado' : 'Foto de fondo guardada');
+      } catch (e) { status(e.message); }
+    };
+    $('#bLogo').onchange = (e) => e.target.files[0] && upload('logo', e.target.files[0]);
+    $('#bFoto').onchange = (e) => e.target.files[0] && upload('foto', e.target.files[0]);
+    const del = async (kind) => {
+      await state.S.saveDataset(state.user.uid, kind, [], { fileName: '' });
+      state.brand[kind] = null;
+      if (kind === 'foto' && state.cfg.fondo === 'foto') state.cfg.fondo = 'ninguno';
+      await state.S.saveSettings(state.user.uid, state.cfg);
+      log('marca', kind === 'logo' ? 'Quitó su logo' : 'Quitó la foto de fondo');
+      renderBrand(); render('ajustes');
+    };
+    if ($('#bLogoDel')) $('#bLogoDel').onclick = () => del('logo');
+    if ($('#bFotoDel')) $('#bFotoDel').onclick = () => del('foto');
     $('#cfgForm').onsubmit = async (e) => {
       e.preventDefault();
       const f = e.target;
@@ -671,8 +753,11 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
     const av = $('#meAvatar');
     if (u.photo) { const i = new Image(); i.src = u.photo; i.alt = ''; i.referrerPolicy = 'no-referrer'; av.append(i); } else av.textContent = state.profile.username[0].toUpperCase();
     $('#modeTag').textContent = state.S.mode === 'local' ? 'Modo local · datos solo en este navegador' : 'Sincronizado en la nube';
-    const [v, s, g] = await Promise.all(['ventas', 'stock', 'gastos'].map((k) => state.S.loadDataset(u.uid, k)));
+    const [v, s, g, lg, ft] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
     if (g) state.gastos = g.rows;
+    state.brand.logo = lg?.rows?.[0]?.data || null;
+    state.brand.foto = ft?.rows?.[0]?.data || null;
+    renderBrand();
     if (v) { state.sales = deserialize(v.rows).filter((r) => r.fecha); state.meta.ventas = v.meta; }
     if (s) { state.stock = s.rows; state.meta.stock = s.meta; }
     const getJson = (f) => fetch(f, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
