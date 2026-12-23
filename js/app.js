@@ -9,6 +9,7 @@ import { SCHEMAS, readFile, validateRows, serialize, deserialize } from './data.
 import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js';
 import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js';
 import { detectRubros, recommend, commercialCalendar } from './market.js';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, viralShort } from './assistant.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,6 +35,7 @@ const I = {
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   money: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01M9 18h6"/>',
   spark: '<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>',
   receipt: '<path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
   tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
@@ -44,6 +46,7 @@ const icon = (k, sz = 18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 
 const NAV = [
   { sep: 'Análisis' },
   { id: 'resumen', label: 'Resumen', icon: 'home' },
+  { id: 'asistente', label: 'Asistente de productos', icon: 'bot' },
   { id: 'compras', label: 'Compras del mes', icon: 'cart' },
   { id: 'eliminar', label: 'Dejar de pedir', icon: 'trash' },
   { id: 'pronostico', label: 'Pronóstico', icon: 'trend' },
@@ -357,6 +360,61 @@ const VIEWS = {
       d.addEventListener('dragleave', () => d.classList.remove('over'));
       d.addEventListener('drop', (e) => { e.preventDefault(); d.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) handleFile(d.dataset.drop, f); });
     });
+  },
+
+  asistente() {
+    const { s: sum, plan, elim } = ctx();
+    if (!state.stock.length) return header('Asistente de productos', 'Revisa tu stock producto por producto') + emptyState('Sube tu planilla de stock', 'El asistente revisa cada producto de tu stock y te dice qué hacer con él, qué productos parecidos están en tendencia y te muestra un video viral real.');
+    const ver = productVerdicts({ summary: sum, plan, elim, stock: state.stock });
+    const prods = [...new Set([...state.sales.map((r) => r.producto), ...state.stock.map((r) => r.producto).filter(Boolean)])];
+    state._ver = ver; state._prods = prods;
+    const conn = state.viral?.sources?.ml?.fetchedAt || state.viral?.sources?.aliexpress?.fetchedAt;
+    const tagL = { crit: 'crit', warn: 'warn', good: 'good', info: 'C' };
+    return header('Asistente de productos', 'Analiza tu planilla de stock y te recomienda qué hacer con cada producto') +
+      `<div class="chat">
+        <div class="msg bot"><div class="avatar">${icon('bot', 18)}</div><div class="bubble">Revisé tus <b>${nf.format(state.stock.length)} productos</b> en stock. <b>${ver.filter((v) => v.level === 'crit').length}</b> conviene reemplazarlos, <b>${ver.filter((v) => v.level === 'warn').length}</b> necesitan atención y <b>${ver.filter((v) => v.level === 'good').length}</b> son tus estrellas.
+          ${conn ? 'Para cada uno te muestro productos parecidos que se están vendiendo mucho.' : '<br><span class="faint small">Los productos en tendencia aparecerán cuando conectes Mercado Libre o AliExpress (ver README).</span>'}
+          ${APP.youtubeKey ? 'Toca <b>"Video viral"</b> para ver un video corto real del producto.' : '<br><span class="faint small">Los videos virales se activan al poner la clave de YouTube en js/config.js. Mientras tanto te dejo el enlace a la búsqueda en TikTok.</span>'}</div></div>
+        <form class="msg me" id="askForm"><div class="bubble ask"><input id="askQ" placeholder="Pregúntame por cualquier producto, ej: freidora de aire" maxlength="80" aria-label="Producto a consultar"><button class="btn btn-primary btn-sm" type="submit">Analizar</button></div></form>
+        <div id="askOut"></div>
+        ${ver.slice(0, 30).map((v, i) => `<div class="msg bot"><div class="avatar">${icon('bot', 18)}</div><div class="bubble prod">
+          <div class="card-head"><div><b>${esc(v.name)}</b> <span class="faint small">${esc(v.sku)}</span></div><span class="tag ${tagL[v.level]}">${esc(v.verdict)}</span></div>
+          <p class="small muted" style="margin:6px 0 10px">${esc(v.why)}</p>
+          <div data-rel="${i}"></div>
+          <div class="vid-slot" id="vs-${i}"></div>
+          <div class="row-actions">${APP.youtubeKey ? `<button class="btn btn-sm" data-vid="${i}">▶ Video viral</button>` : ''}<a class="btn btn-sm btn-ghost" href="${esc(tiktokSearchUrl(v.name))}" target="_blank" rel="noopener">Ver en TikTok ↗</a></div></div></div>`).join('')}
+      </div>`;
+  },
+  'asistente:after'() {
+    if (!state.stock.length) return;
+    const relHtml = (name, cat) => {
+      const r = relatedTrending({ name, cat, rubros: state.rubros, viral: state.viral, productNames: state._prods });
+      if (!r.items.length) return r.connected ? `<p class="faint small">No encontré productos en tendencia parecidos${r.rubros.length ? ` en ${esc(r.rubros.join(', '))}` : ''}.</p>` : '';
+      return `<div class="sub-h" style="margin-top:4px">Productos en tendencia parecidos</div>${r.items.map((x) => `<div class="ev"><span class="faint small">${esc(x.src)} · ${esc(x.detail)}</span> <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.price ? ` <span class="muted">${money(x.price)}</span>` : ''}</div>`).join('')}`;
+    };
+    document.querySelectorAll('[data-rel]').forEach((el) => { const v = state._ver[Number(el.dataset.rel)]; el.innerHTML = relHtml(v.name, v.cat); });
+    const showVid = async (q, slot, btn) => {
+      if (btn) btn.disabled = true;
+      slot.innerHTML = '<span class="loader"></span>';
+      try {
+        const v = await viralShort(q, APP.youtubeKey);
+        slot.innerHTML = v ? `<div class="vid-embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+          <p class="faint small">${esc(v.title)} · ${esc(v.channel)} · <b>${nf.format(v.views)}</b> vistas · ${fdate(v.publishedAt)} · fuente: YouTube</p>`
+          : '<p class="faint small">No encontré videos cortos virales de este producto en los últimos 6 meses.</p>';
+        log('asistente', `Buscó video viral: ${q}`);
+      } catch (e) { slot.innerHTML = `<p class="faint small">No pude buscar el video: ${esc(e.message)}</p>`; if (btn) btn.disabled = false; }
+    };
+    document.querySelectorAll('[data-vid]').forEach((b) => (b.onclick = () => { const i = Number(b.dataset.vid); showVid(state._ver[i].name, $(`#vs-${i}`), b); }));
+    $('#askForm').onsubmit = (e) => {
+      e.preventDefault();
+      const q = $('#askQ').value.trim(); if (q.length < 3) return;
+      const owned = state._prods.find((p) => p.toLowerCase().includes(q.toLowerCase()));
+      $('#askOut').innerHTML = `<div class="msg me"><div class="bubble">${esc(q)}</div></div><div class="msg bot"><div class="avatar">${icon('bot', 18)}</div><div class="bubble prod">
+        ${owned ? `<p>Ya vendes <b>${esc(owned)}</b>: lo encuentras más abajo con su recomendación.</p>` : `<p>No está en tu stock. Esto es lo que encontré sobre <b>${esc(q)}</b>:</p>`}
+        ${relHtml(q, '') || '<p class="faint small">Conecta Mercado Libre o AliExpress para ver productos en tendencia parecidos.</p>'}
+        <div class="vid-slot" id="vs-ask"></div><div class="row-actions"><a class="btn btn-sm btn-ghost" href="${esc(tiktokSearchUrl(q))}" target="_blank" rel="noopener">Ver en TikTok ↗</a></div></div></div>`;
+      if (APP.youtubeKey) showVid(q, $('#vs-ask'));
+    };
   },
 
   virales() {

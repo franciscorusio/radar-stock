@@ -22,4 +22,8 @@ export const APP = {
   country: 'Chile',
   currency: 'CLP',
   locale: 'es-CL',
+  // Clave de YouTube Data API v3 para el asistente (videos virales de prueba).
+  // Créala en console.cloud.google.com y RESTRÍNGELA a tu sitio
+  // (Restricciones de aplicación → Sitios web → franciscorusio.github.io/*).
+  youtubeKey: '',
 };
