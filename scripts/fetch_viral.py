@@ -36,6 +36,10 @@ def get_json(url, data=None, headers=None):
         return json.loads(r.read())
 
 
+# Videos que no sirven para vender (música, juegos, noticias…): se descartan
+NOISE = ["official music video", "video oficial", "lyrics", "letra", "trailer", "gameplay", "capitulo", "episodio", "noticias", "en vivo", "karaoke", "remix"]
+
+
 def norm(s):
     return unicodedata.normalize("NFD", str(s or "").lower()).encode("ascii", "ignore").decode()
 
@@ -69,7 +73,8 @@ def youtube(key):
             q = urllib.parse.urlencode({"part": "id", "type": "video", "q": r["yt_q"], "order": "viewCount", "publishedAfter": after,
                                         "regionCode": "CL", "relevanceLanguage": "es", "maxResults": 15, "key": key})
             ids = [i["id"]["videoId"] for i in get_json(f"{base}/search?{q}").get("items", [])]
-            by_rubro[r["id"]] = stats(ids)[:10]
+            vids = [v for v in stats(ids) if not any(n in norm(v["title"]) for n in NOISE)]
+            by_rubro[r["id"]] = vids[:10]
         except Exception as e:  # noqa: BLE001
             errors.append(f"youtube {r['id']}: {e}")
     general = {}

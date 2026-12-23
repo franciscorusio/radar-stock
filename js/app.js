@@ -10,7 +10,7 @@ import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTren
 import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js';
 import { detectRubros, recommend, commercialCalendar } from './market.js';
 import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js';
-import { productVerdicts, relatedTrending, tiktokSearchUrl, viralShort } from './assistant.js';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -395,13 +395,16 @@ const VIEWS = {
           ${conn ? 'Para cada uno te muestro productos parecidos que se están vendiendo mucho.' : '<br><span class="faint small">Los productos en tendencia aparecerán cuando conectes Mercado Libre o AliExpress (ver README).</span>'}
           ${APP.youtubeKey ? 'Toca <b>"Video viral"</b> para ver un video corto real del producto.' : '<br><span class="faint small">Los videos virales se activan al poner la clave de YouTube en js/config.js. Mientras tanto te dejo el enlace a la búsqueda en TikTok.</span>'}</div></div>
         <form class="msg me" id="askForm"><div class="bubble ask"><input id="askQ" placeholder="Pregúntame por cualquier producto, ej: freidora de aire" maxlength="80" aria-label="Producto a consultar"><button class="btn btn-primary btn-sm" type="submit">Analizar</button></div></form>
+        ${APP.youtubeKey ? `<div class="vid-filters"><span class="faint small">Filtrar videos:</span>
+          <select id="fDays" aria-label="Periodo"><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="180" selected>Últimos 6 meses</option></select>
+          <select id="fRegion" aria-label="Región"><option value="CL" selected>Populares en Chile</option><option value="">Todo el mundo</option></select></div>` : ''}
         <div id="askOut"></div>
         ${ver.slice(0, 30).map((v, i) => `<div class="msg bot"><div class="avatar">${icon('bot', 18)}</div><div class="bubble prod">
           <div class="card-head"><div><b>${esc(v.name)}</b> <span class="faint small">${esc(v.sku)}</span></div><span class="tag ${tagL[v.level]}">${esc(v.verdict)}</span></div>
           <p class="small muted" style="margin:6px 0 10px">${esc(v.why)}</p>
           <div data-rel="${i}"></div>
           <div class="vid-slot" id="vs-${i}"></div>
-          <div class="row-actions">${APP.youtubeKey ? `<button class="btn btn-sm" data-vid="${i}">▶ Video viral</button>` : ''}<a class="btn btn-sm btn-ghost" href="${esc(tiktokSearchUrl(v.name))}" target="_blank" rel="noopener">Ver en TikTok ↗</a></div></div></div>`).join('')}
+          <div class="row-actions">${APP.youtubeKey ? `<button class="btn btn-sm" data-vid="${i}">▶ Analizar videos virales</button>` : ''}<a class="btn btn-sm btn-ghost" href="${esc(tiktokSearchUrl(v.name))}" target="_blank" rel="noopener">Ver en TikTok ↗</a></div></div></div>`).join('')}
       </div>`;
   },
   'asistente:after'() {
@@ -412,16 +415,25 @@ const VIEWS = {
       return `<div class="sub-h" style="margin-top:4px">Productos en tendencia parecidos</div>${r.items.map((x) => `<div class="ev"><span class="faint small">${esc(x.src)} · ${esc(x.detail)}</span> <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.price ? ` <span class="muted">${money(x.price)}</span>` : ''}</div>`).join('')}`;
     };
     document.querySelectorAll('[data-rel]').forEach((el) => { const v = state._ver[Number(el.dataset.rel)]; el.innerHTML = relHtml(v.name, v.cat); });
+    const vidCard = (v, main) => `<div class="vcard ${main ? 'main' : ''}">
+        ${main ? `<div class="vid-embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : ''}
+        <div class="vmeta"><span class="tag ${v.level === 'Muy viral' ? 'good' : v.level === 'Viral' ? 'warn' : 'C'}">${esc(v.level)}</span>
+          <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><b>${esc(v.title)}</b></a>
+          <div class="faint small">${esc(v.channel)} · hace ${nf.format(v.days)} días</div>
+          <div class="vstats"><span><b>${nf.format(v.views)}</b> vistas</span><span><b>${nf.format(v.vpd)}</b> por día</span><span><b>${v.likes != null ? nf1.format(v.engagement * 100) + '%' : '—'}</b> interacción</span></div>
+          <div class="small muted">Por qué: ${esc(v.reasons.join(' · '))}</div></div></div>`;
     const showVid = async (q, slot, btn) => {
       if (btn) btn.disabled = true;
-      slot.innerHTML = '<span class="loader"></span>';
+      slot.innerHTML = '<span class="loader"></span> <span class="faint small">Analizando videos…</span>';
       try {
-        const v = await viralShort(q, APP.youtubeKey);
-        slot.innerHTML = v ? `<div class="vid-embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-          <p class="faint small">${esc(v.title)} · ${esc(v.channel)} · <b>${nf.format(v.views)}</b> vistas · ${fdate(v.publishedAt)} · fuente: YouTube</p>`
-          : '<p class="faint small">No encontré videos cortos virales de este producto en los últimos 6 meses.</p>';
-        log('asistente', `Buscó video viral: ${q}`);
-      } catch (e) { slot.innerHTML = `<p class="faint small">No pude buscar el video: ${esc(e.message)}</p>`; if (btn) btn.disabled = false; }
+        const r = await analyzeVideos(q, APP.youtubeKey, { days: Number($('#fDays')?.value || 180), region: $('#fRegion')?.value ?? 'CL' });
+        slot.innerHTML = r.best.length
+          ? `<div class="sub-h" style="margin-top:10px">Analicé ${r.total} videos · los ${r.best.length} mejores para vender</div>${r.best.map((v, k) => vidCard(v, k === 0)).join('')}
+             ${r.dropped.length ? `<details class="how"><summary>${r.dropped.length} videos descartados</summary><ul class="small">${r.dropped.slice(0, 10).map((v) => `<li>${esc(v.title)} — <span class="faint">${esc(v.drop.join(', '))}</span></li>`).join('')}</ul></details>` : ''}`
+          : `<p class="faint small">Analicé ${r.total} videos y ninguno pasó el filtro (deben hablar del producto, tener más de 1.000 vistas y no ser música ni noticias). Prueba con "Todo el mundo" o un periodo más largo.</p>`;
+        if (btn) btn.disabled = false;
+        log('asistente', `Analizó videos de: ${q} (${r.total} revisados, ${r.best.length} seleccionados)`);
+      } catch (e) { slot.innerHTML = `<p class="faint small">No pude analizar los videos: ${esc(e.message)}</p>`; if (btn) btn.disabled = false; }
     };
     document.querySelectorAll('[data-vid]').forEach((b) => (b.onclick = () => { const i = Number(b.dataset.vid); showVid(state._ver[i].name, $(`#vs-${i}`), b); }));
     $('#askForm').onsubmit = (e) => {
