@@ -15,6 +15,9 @@ export const FIN_DEFAULTS = {
   cargoFijoML: 0,       // cargo fijo por unidad en ML, si aplica
   margenObjetivo: 30,   // % de margen neto deseado sobre el precio sin IVA
   rubros: null,         // rubros elegidos por el usuario (null = detectar automáticamente)
+  tipoEmpresa: 'auto',  // auto | comercio | servicios | mixto
+  verTodo: 0,           // 1 = mostrar todas las secciones aunque no apliquen a tu tipo de empresa
+  ppmTasa: 0,           // % de PPM (pagos provisionales mensuales) para estimar el F29; 0 = no se calcula
 };
 
 export const GASTO_CATS = ['Arriendo', 'Sueldos', 'Servicios básicos', 'Internet y teléfono', 'Marketing', 'Contador', 'Transporte', 'Software', 'Otros'];

@@ -9,6 +9,7 @@ import { SCHEMAS, readFile, validateRows, serialize, deserialize } from './data.
 import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js';
 import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js';
 import { detectRubros, recommend, commercialCalendar } from './market.js';
+import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js';
 import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js';
 import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js';
 import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js';
@@ -38,6 +39,7 @@ const I = {
   money: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01M9 18h6"/>',
+  bank: '<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   clip: '<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 11h6M9 15h6"/>',
@@ -52,26 +54,27 @@ const icon = (k, sz = 18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 
 const NAV = [
   { sep: 'Análisis' },
   { id: 'resumen', label: 'Resumen', icon: 'home' },
-  { id: 'asistente', label: 'Asistente de productos', icon: 'bot' },
-  { id: 'compras', label: 'Compras del mes', icon: 'cart' },
-  { id: 'eliminar', label: 'Dejar de pedir', icon: 'trash' },
-  { id: 'pronostico', label: 'Pronóstico', icon: 'trend' },
-  { id: 'virales', label: 'Productos virales', icon: 'spark' },
+  { id: 'sii', label: 'SII: compras y ventas', icon: 'bank' },
+  { id: 'asistente', label: 'Asistente de productos', icon: 'bot', need: 'prod' },
+  { id: 'compras', label: 'Compras del mes', icon: 'cart', need: 'prod' },
+  { id: 'eliminar', label: 'Dejar de pedir', icon: 'trash', need: 'prod' },
+  { id: 'pronostico', label: 'Pronóstico', icon: 'trend', need: 'prod' },
+  { id: 'virales', label: 'Productos virales', icon: 'spark', need: 'prod' },
   { id: 'clientes', label: 'Clientes', icon: 'users' },
-  { id: 'patrones', label: 'Días de venta', icon: 'cal' },
-  { id: 'mercado', label: 'Mercado y tendencias', icon: 'globe' },
+  { id: 'patrones', label: 'Días de venta', icon: 'cal', need: 'prod' },
+  { id: 'mercado', label: 'Mercado y tendencias', icon: 'globe', need: 'prod' },
   { sep: 'Gestión' },
   { id: 'contabilidad', label: 'Contabilidad', icon: 'money' },
-  { id: 'ordenes', label: 'Órdenes de compra', icon: 'clip' },
+  { id: 'ordenes', label: 'Órdenes de compra', icon: 'clip', need: 'prod' },
   { id: 'pagos', label: 'Pagos a proveedores', icon: 'wallet' },
   { id: 'gastos', label: 'Gastos y equilibrio', icon: 'receipt' },
-  { id: 'precios', label: 'Calculadora de precios', icon: 'tag' },
+  { id: 'precios', label: 'Calculadora de precios', icon: 'tag', need: 'prod' },
   { id: 'datos', label: 'Cargar datos', icon: 'upload' },
   { id: 'registro', label: 'Registro de actividad', icon: 'list' },
   { id: 'ajustes', label: 'Ajustes', icon: 'gear' },
 ];
 
-const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], pagos: [], ordenes: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null } };
+const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], pagos: [], ordenes: [], rcv: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null } };
 
 // Todo lo que se calcula a partir de los datos, en un solo lugar
 function ctx() {
@@ -83,13 +86,21 @@ function ctx() {
   const resComp = s ? resultadoMensual(s.completeMonths, state.gastos, cfg) : [];
   const last12 = resComp.slice(-12);
   const vn = last12.reduce((a, m) => a + m.ventasNetas, 0), mb = last12.reduce((a, m) => a + m.margenBruto, 0);
-  const margenNeto = vn > 0 ? mb / vn : null;
+  const rcv = state.rcv.length ? resumenRCV(state.rcv) : null;
+  // Sin planilla por producto: margen aproximado con el RCV (ventas netas − compras netas)
+  let margenNeto = vn > 0 ? mb / vn : null;
+  if (margenNeto == null && rcv) {
+    const ps = rcv.porPeriodo.slice(-12), v = ps.reduce((a, p) => a + p.ventasNetas, 0), c = ps.reduce((a, p) => a + p.comprasNetas, 0);
+    margenNeto = v > 0 ? (v - c) / v : null;
+  }
   const fijos = gastosFijosMensuales(state.gastos);
   const eq = puntoEquilibrio(fijos, margenNeto, cfg);
   const metaInfo = s ? avanceMeta(cfg.metaMensual, s.months[s.months.length - 1], s.to, s.lastMonthComplete) : null;
   const pagos = resumenPagos(state.pagos);
   const al = alertas({ summary: s, plan, elim, gastos: state.gastos, cfg, metaInfo, eq, pagos });
-  return { s, plan, elim, res, margenNeto, fijos, eq, metaInfo, alerts: al, pagos };
+  const perfil = perfilEmpresa({ elegido: cfg.tipoEmpresa, haySalesProductos: state.sales.length > 0, hayStock: state.stock.length > 0, rcv });
+  const sug = sugerenciasEmpresa({ perfil, rcv, gastos: state.gastos, pagos: state.pagos, hayStock: state.stock.length > 0, haySalesProductos: state.sales.length > 0, money });
+  return { s, plan, elim, res, margenNeto, fijos, eq, metaInfo, alerts: al, pagos, rcv, perfil, sug };
 }
 function selectedRubros() {
   if (Array.isArray(state.cfg.rubros) && state.cfg.rubros.length) return state.cfg.rubros;
@@ -174,6 +185,39 @@ function baseOpts(extra = {}) {
 const moneyTick = (v) => (Math.abs(v) >= 1e6 ? `$${nf1.format(v / 1e6)}M` : Math.abs(v) >= 1e3 ? `$${nf.format(v / 1e3)}k` : `$${v}`);
 
 // ---------------- VISTAS ----------------
+// ---------------- SII / tipo de empresa ----------------
+function sugCard(k, max = 8) {
+  if (!k.sug.length) return '';
+  return `<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>Recomendado para tu empresa</h3><p class="card-sub">Tipo detectado: <b>${esc(k.perfil.etiqueta)}</b>${k.perfil.razones.length ? ` · ${esc(k.perfil.razones.join('; '))}` : ''} · <a href="#" data-go="ajustes">cambiar</a></p></div></div>
+    <ul class="list">${k.sug.slice(0, max).map((a) => `<li style="align-items:flex-start"><span style="white-space:normal">${ALVL[a.level]} ${esc(a.text)}</span><a href="#" data-go="${a.go}" style="flex:none">Ver →</a></li>`).join('')}</ul></div>`;
+}
+const perLbl = (p) => { const l = periodoLabel(p); return l[0].toUpperCase() + l.slice(1); };
+function rcvResumen() {
+  const k = ctx(), r = k.rcv, u = r.ultimo, prev = r.porPeriodo[r.porPeriodo.length - 2];
+  const delta = prev && prev.ventasNetas > 0 ? (u.ventasNetas - prev.ventasNetas) / prev.ventasNetas : null;
+  const gastosMes = gastosDelMes(state.gastos, `${u.periodo.slice(0, 4)}-${u.periodo.slice(4)}`).reduce((a, g) => a + Number(g.monto || 0), 0);
+  const resultado = u.ventasNetas - u.comprasNetas - gastosMes;
+  const vence = venceF29(u.periodo);
+  return welcome(`${esc(k.perfil.etiqueta)} · datos del SII ${r.periodos.length > 1 ? `de ${periodoLabel(r.periodos[0])} a ${periodoLabel(u.periodo)}` : `de ${periodoLabel(u.periodo)}`}`, `<button class="btn btn-sm" data-go="sii">${icon('bank', 15)} Ver detalle SII</button><button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Cargar más meses</button>`) +
+    `<div class="grid g4" style="margin-bottom:18px">
+      <div class="card stat">${chip('money')}<div class="label">Facturación neta · ${periodoLabel(u.periodo)}</div><div class="value">${money(u.ventasNetas)}</div><div class="hint">${delta == null ? `${u.ventas.length} documentos de venta` : `<span class="${delta >= 0 ? 'delta-up' : 'delta-down'}">${delta >= 0 ? '▲' : '▼'} ${pct(Math.abs(delta))}</span> vs ${periodoLabel(prev.periodo)}`}</div></div>
+      <div class="card stat">${chip('bank')}<div class="label">IVA estimado a pagar (F29)</div><div class="value">${money(u.ivaPagar)}</div><div class="hint">Vence el ${vence.toLocaleDateString(APP.locale, { day: 'numeric', month: 'short' })}${u.remanente ? ` · remanente ${money(u.remanente)}` : ''}</div></div>
+      <div class="card stat">${chip('cart')}<div class="label">Compras netas</div><div class="value">${money(u.comprasNetas)}</div><div class="hint">${u.compras.length} documentos de compra</div></div>
+      <div class="card stat">${chip('trend')}<div class="label">Resultado aproximado</div><div class="value ${resultado < 0 ? 'delta-down' : ''}">${money(resultado)}</div><div class="hint">${gastosMes ? 'Ventas − compras − gastos' : 'Ventas − compras (sin gastos registrados)'}</div></div>
+    </div>
+    ${sugCard(k)}
+    <div class="grid g3">
+      <div class="card span2"><h3>Facturación neta por mes</h3><p class="card-sub">Según el Registro de Compras y Ventas del SII (notas de crédito descontadas)</p><div class="chart-box"><canvas id="cRcv"></canvas></div></div>
+      <div class="card"><h3>Principales clientes</h3><p class="card-sub">Facturación neta acumulada</p><ul class="list">${r.clientes.slice(0, 6).map((c) => `<li><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(c.razon)}<div class="faint small">${esc(c.rut)}</div></span><span style="text-align:right"><b class="num">${money(c.neto)}</b><div class="faint small">${pct(c.share)}</div></span></li>`).join('')}</ul></div>
+    </div>`;
+}
+function rcvChart() {
+  const r = ctx().rcv; if (!r || !$('#cRcv')) return;
+  const o = baseOpts();
+  chart($('#cRcv'), { type: 'bar', data: { labels: r.porPeriodo.map((p) => mLabel(`${p.periodo.slice(0, 4)}-${p.periodo.slice(4)}`)), datasets: [{ label: 'Facturación neta', data: r.porPeriodo.map((p) => p.ventasNetas), backgroundColor: C.s1, borderRadius: 4, maxBarThickness: 46 }] },
+    options: { ...o, scales: { ...o.scales, y: { ...o.scales.y, ticks: { ...o.scales.y.ticks, callback: moneyTick } } }, plugins: { ...o.plugins, tooltip: { ...o.plugins.tooltip, callbacks: { label: (c) => ` Neto: ${money(c.raw)}`, afterLabel: (c) => ` Compras: ${money(r.porPeriodo[c.dataIndex].comprasNetas)}` } } } } });
+}
+
 function promoDefaults() {
   const { margenNeto, res, s } = ctx();
   const lastC = s ? res.filter((m) => s.completeMonths.some((c) => c.month === m.month)).slice(-1)[0] : null;
@@ -191,6 +235,7 @@ const VIEWS = {
   resumen() {
     const s = summarize(state.sales, state.stock);
     const name = state.profile.business || `@${state.profile.username}`;
+    if (!s && state.rcv.length) return rcvResumen();
     if (!s) return welcome('Tu panel se llenará con tus datos reales.', `<button class="btn btn-primary btn-sm" data-go="datos">${icon('upload', 15)} Cargar mis datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) +
       emptyState('Aún no hay ventas cargadas', 'Sube tu planilla de ventas (Excel o CSV) y, si puedes, la de stock. StockRadar no muestra cifras inventadas: todo sale de tus archivos.');
     const ms = s.months, last = ms[ms.length - 1], prev = ms[ms.length - 2];
@@ -208,6 +253,7 @@ const VIEWS = {
         <div class="card stat">${chip('trash')}<div class="label">Capital en productos sin salida</div><div class="value">${state.stock.length ? money(elimCap) : '—'}</div><div class="hint">${state.stock.length ? `${elim.rows.filter((r) => r.level === 'eliminar').length} producto(s) para dejar de pedir` : 'Requiere planilla de stock'}</div></div>
       </div>
       ${metaInfo ? metaCard(metaInfo) : ''}
+      ${sugCard(ctx())}
       <div class="grid g3">
         <div class="card span2"><div class="card-head"><div><h3>Ventas por mes</h3><p class="card-sub">Ingresos en ${APP.currency}${s.lastMonthComplete ? '' : ` · ${mLabel(last.month)} incompleto (barra clara)`} · pasa el cursor para ver el detalle</p></div></div><div class="chart-box"><canvas id="cMonth"></canvas></div></div>
         <div class="card"><h3>Top productos</h3><p class="card-sub">Por ingresos en el período</p>
@@ -221,7 +267,8 @@ const VIEWS = {
       </div><p class="faint small" style="margin-top:16px">${dataSourceNote()}</p>`;
   },
   'resumen:after'() {
-    const s = summarize(state.sales, state.stock); if (!s) return;
+    const s = summarize(state.sales, state.stock);
+    if (!s) { rcvChart(); return; }
     chart($('#cMonth'), { type: 'bar', data: { labels: s.months.map((m) => mLabel(m.month)), datasets: [{ label: 'Ventas', data: s.months.map((m) => m.revenue), backgroundColor: s.months.map((m, i) => (i === s.months.length - 1 && !s.lastMonthComplete ? 'rgba(51,140,237,.45)' : C.s1)), borderRadius: 4, maxBarThickness: 38 }] },
       options: baseOpts({ scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...baseOpts().scales.y.ticks, callback: moneyTick } } },
         plugins: { ...baseOpts().plugins, tooltip: { ...baseOpts().plugins.tooltip, callbacks: { label: (c) => ` Ventas: ${money(c.raw)}`, afterLabel: (c) => ` Unidades: ${nf.format(s.months[c.dataIndex].units)}` } } } }) });
@@ -347,7 +394,15 @@ const VIEWS = {
 
   contabilidad() {
     const { s, res, margenNeto } = ctx();
-    if (!s) return header('Contabilidad', 'Ingresos, costos, gastos y utilidad') + emptyState('Sin movimientos', 'Carga tus ventas para ver tu estado de resultados mensual.');
+    const kr = ctx().rcv;
+    if (!s && kr) {
+      const rows = kr.porPeriodo.map((p) => { const g = gastosDelMes(state.gastos, `${p.periodo.slice(0, 4)}-${p.periodo.slice(4)}`).reduce((a, x) => a + Number(x.monto || 0), 0); return { ...p, gastos: g, resultado: p.ventasNetas - p.comprasNetas - g }; });
+      return header('Contabilidad', 'Según el Registro de Compras y Ventas del SII · montos netos') +
+        `<div class="banner info">El RCV no incluye sueldos, honorarios ni otros gastos sin factura. Regístralos en <a href="#" data-go="gastos">Gastos</a> para ver tu resultado real.</div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Mes</th><th class="r">Ventas netas</th><th class="r">Compras netas</th><th class="r">Gastos registrados</th><th class="r">Resultado</th><th class="r">IVA a pagar</th></tr></thead><tbody>
+        ${[...rows].reverse().map((p) => `<tr><td>${perLbl(p.periodo)}</td><td class="r">${money(p.ventasNetas)}</td><td class="r">${money(p.comprasNetas)}</td><td class="r">${money(p.gastos)}</td><td class="r ${p.resultado < 0 ? 'delta-down' : ''}">${money(p.resultado)}</td><td class="r">${money(p.ivaPagar)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    }
+    if (!s) return header('Contabilidad', 'Ingresos, costos, gastos y utilidad') + emptyState('Sin movimientos', 'Carga tus ventas o las planillas del SII para ver tu estado de resultados mensual.');
     const c = state.cfg, rows = [...res].reverse();
     const sum = (k) => res.reduce((a, m) => a + m[k], 0);
     const lastC = resultadoMensual(s.completeMonths.slice(-1), state.gastos, c)[0];
@@ -385,14 +440,17 @@ const VIEWS = {
     return header('Cargar datos', 'Tus planillas son la única fuente de las cifras del panel') +
       `<div class="banner info">Exporta tus ventas desde tu sistema, caja o tienda online a Excel/CSV. Los nombres de columna pueden variar (ej. <code>codigo</code> en vez de <code>sku</code>); los reconocemos automáticamente. Las filas con errores se muestran y no se usan.
       <br>Plantillas (se abren en Excel): <a href="data/plantilla-ventas.csv" data-tpl="data/plantilla-ventas.csv">ventas</a> · <a href="data/plantilla-stock.csv" data-tpl="data/plantilla-stock.csv">stock</a></div>
+      <div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>${icon('bank', 18)} Planillas del SII (Registro de Compras y Ventas)</h3><p class="card-sub">Los archivos <code>RCV_VENTA_…csv</code> y <code>RCV_COMPRA_…csv</code> que descargas desde sii.cl. Puedes subir varios meses juntos.</p></div><a href="#" data-go="sii" class="small">¿Cómo los descargo?</a></div>
+        <label class="drop" data-drop="rcv"><input type="file" accept=".csv,.xlsx" multiple data-file="rcv">${icon('upload', 28)}<b>Arrastra tus planillas del SII o haz clic</b><span class="muted small">Se juntan con las que ya subiste, sin duplicar documentos</span></label>
+        <div class="status-line" id="st-rcv">${state.meta.rcv?.count ? `<span class="tag good">✓ Cargado</span> ${nf.format(state.meta.rcv.count)} documentos · ${esc((state.meta.rcv.periodos || []).map(periodoLabel).join(', '))}` : '<span class="faint">Sin planillas del SII</span>'}</div><div id="err-rcv"></div></div>
       <div class="grid g2">${card('ventas')}${card('stock')}</div>`;
   },
   'datos:after'() {
-    document.querySelectorAll('[data-file]').forEach((inp) => inp.addEventListener('change', () => inp.files[0] && handleFile(inp.dataset.file, inp.files[0])));
+    document.querySelectorAll('[data-file]').forEach((inp) => inp.addEventListener('change', () => (inp.dataset.file === 'rcv' ? inp.files.length && handleRcv([...inp.files]) : inp.files[0] && handleFile(inp.dataset.file, inp.files[0]))));
     document.querySelectorAll('[data-drop]').forEach((d) => {
       d.addEventListener('dragover', (e) => { e.preventDefault(); d.classList.add('over'); });
       d.addEventListener('dragleave', () => d.classList.remove('over'));
-      d.addEventListener('drop', (e) => { e.preventDefault(); d.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) handleFile(d.dataset.drop, f); });
+      d.addEventListener('drop', (e) => { e.preventDefault(); d.classList.remove('over'); const fs = [...e.dataTransfer.files]; if (!fs.length) return; if (d.dataset.drop === 'rcv') handleRcv(fs); else handleFile(d.dataset.drop, fs[0]); });
     });
   },
 
@@ -612,8 +670,78 @@ const VIEWS = {
     sim();
   },
 
+  sii() {
+    const k = ctx(), r = k.rcv;
+    const como = `<details class="how" ${r ? '' : 'open'}><summary>¿Cómo descargo el Registro de Compras y Ventas del SII?</summary><ol style="margin:8px 0 0;padding-left:18px;line-height:1.8">
+      <li>Entra a <a href="https://www.sii.cl" target="_blank" rel="noopener">sii.cl</a> con el RUT y la clave tributaria de la empresa.</li>
+      <li>Ve a <b>Servicios online → Factura electrónica → Registro de Compras y Ventas</b>.</li>
+      <li>Elige el mes y, en las pestañas <b>Venta</b> y <b>Compra</b>, toca <b>Descargar detalles</b>. Se bajan archivos <code>RCV_VENTA_…csv</code> y <code>RCV_COMPRA_…csv</code>.</li>
+      <li>Súbelos aquí en <a href="#" data-go="datos">Cargar datos</a>. Puedes subir varios meses a la vez: se juntan sin duplicar.</li></ol></details>`;
+    if (!r) return header('SII: compras y ventas', 'Facturación, IVA, clientes y proveedores desde el Registro de Compras y Ventas') +
+      `<div class="card empty"><div class="ico">${icon('bank', 26)}</div><h3>Sube las planillas del SII</h3><p class="muted" style="max-width:520px;margin:6px auto 18px">Con el Registro de Compras y Ventas calculo tu IVA del mes, tus clientes y proveedores principales, detecto facturas reclamadas y te sugiero qué revisar según tu tipo de empresa.</p><button class="btn btn-primary" data-go="datos">Cargar planillas del SII</button>${como}</div>`;
+    const per = state._per && r.periodos.includes(state._per) ? state._per : r.ultimo.periodo;
+    const u = r.porPeriodo.find((p) => p.periodo === per);
+    const vence = venceF29(per);
+    const ppm = state.cfg.ppmTasa > 0 ? Math.round((u.ventasNetas * state.cfg.ppmTasa) / 100) : null;
+    const estado = (d) => {
+      if (d.ref && [60, 61, 112].includes(d.tipo)) return `<span class="tag C">Anula/corrige folio ${esc(d.ref.folio)}</span>`;
+      if (d.reclamo) { const nc = u.ventas.find((x) => [60, 61, 112].includes(x.tipo) && x.ref && String(x.ref.folio) === d.folio); return nc ? `<span class="tag C">Reclamada · anulada con NC ${esc(nc.folio)}</span>` : '<span class="tag crit">Reclamada</span>'; }
+      if (d.ref) return `<span class="tag C">Anula/corrige folio ${esc(d.ref.folio)}</span>`;
+      return '';
+    };
+    const docRows = (arr) => arr.map((d) => `<tr><td>${esc(d.nombreTipo)}</td><td class="r">${esc(d.folio)}</td><td>${fdate(d.fecha + 'T00:00:00')}</td><td style="white-space:normal;min-width:180px">${esc(d.razon)}<div class="faint small">${esc(d.rut)}</div></td><td class="r ${d.neto + d.exento < 0 ? 'delta-down' : ''}">${money(d.neto + d.exento)}</td><td class="r">${money(d.iva)}</td><td class="r">${money(d.total)}</td><td>${estado(d)}</td></tr>`).join('');
+    const rank = (list, label) => `<div class="card"><h3>${label}</h3><p class="card-sub">Neto acumulado de todos los meses cargados</p><ul class="list">${list.slice(0, 8).map((x) => `<li style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><span style="min-width:0">${esc(x.razon)} <span class="faint small">${esc(x.rut)}</span></span><b class="num">${money(x.neto)}</b></div><div class="bar" style="height:6px;margin-top:6px"><div class="bar-fill" style="width:${Math.round(x.share * 100)}%"></div></div><div class="faint small">${pct(x.share)} · ${x.docs} doc. · último ${fdate(x.ultima + 'T00:00:00')}</div></li>`).join('') || '<li class="muted">Sin documentos</li>'}</ul></div>`;
+    state._export = () => exportXlsx([...u.ventas, ...u.compras].map((d) => ({ Libro: d.lado === 'venta' ? 'Ventas' : 'Compras', Tipo: d.nombreTipo, Folio: d.folio, Fecha: d.fecha, RUT: d.rut, 'Razón social': d.razon, Exento: d.exento, Neto: d.neto, IVA: d.iva, Total: d.total, Reclamo: d.reclamo || '' })), `rcv-${per}`);
+    return header('SII: compras y ventas', `${esc(k.perfil.etiqueta)} · ${state.meta.rcv?.fileName ? esc(state.meta.rcv.fileName) : ''}`,
+      `<select id="perSel" aria-label="Período">${[...r.periodos].reverse().map((p) => `<option value="${p}" ${p === per ? 'selected' : ''}>${perLbl(p)}</option>`).join('')}</select><button class="btn btn-sm" data-export>${icon('upload', 15)} Excel</button><button class="btn btn-sm" data-go="datos">Cargar más meses</button>`) +
+      `<div class="grid g4" style="margin-bottom:18px">
+        <div class="card stat">${chip('money')}<div class="label">Ventas netas</div><div class="value">${money(u.ventasNetas)}</div><div class="hint">Facturado ${money(u.facturadoBruto)}${u.anulado ? ` · anulado ${money(u.anulado)}` : ''}</div></div>
+        <div class="card stat">${chip('cart')}<div class="label">Compras netas</div><div class="value">${money(u.comprasNetas)}</div><div class="hint">${u.compras.length} documentos</div></div>
+        <div class="card stat">${chip('bank')}<div class="label">IVA a pagar estimado</div><div class="value">${money(u.ivaPagar)}</div><div class="hint">F29 vence el ${vence.toLocaleDateString(APP.locale, { day: 'numeric', month: 'long' })}</div></div>
+        <div class="card stat">${chip('trend')}<div class="label">Ventas − compras</div><div class="value ${u.ventasNetas - u.comprasNetas < 0 ? 'delta-down' : ''}">${money(u.ventasNetas - u.comprasNetas)}</div><div class="hint">${u.ventasNetas ? pct((u.ventasNetas - u.comprasNetas) / u.ventasNetas) : '—'} de las ventas</div></div></div>
+      <div class="grid g2" style="margin-bottom:18px">
+        <div class="card"><h3>Estimación del F29 · ${perLbl(per)}</h3><p class="card-sub">Referencial. Confírmalo con tu contador antes de declarar.</p><ul class="list">
+          <li><span>IVA débito (ventas)</span><span class="num">${money(u.debito)}</span></li>
+          ${u.retenidoCli ? `<li><span>− IVA que te retuvieron tus clientes</span><span class="num">−${money(u.retenidoCli)}</span></li>` : ''}
+          <li><span>− IVA crédito (compras)</span><span class="num">−${money(u.credito)}</span></li>
+          ${u.retenciones ? `<li><span>+ IVA que tú retuviste (facturas de compra / cambio de sujeto)</span><span class="num">+${money(u.retenciones)}</span></li>` : ''}
+          <li><b>${u.remanente ? 'Remanente de crédito para el mes siguiente' : 'IVA a pagar'}</b><b class="num">${money(u.remanente || u.ivaPagar)}</b></li>
+          ${ppm != null ? `<li><span>+ PPM (${state.cfg.ppmTasa.toLocaleString(APP.locale, { maximumFractionDigits: 3 })}% de ventas netas)</span><span class="num">+${money(ppm)}</span></li><li><b>Total estimado F29</b><b class="num">${money(u.ivaPagar + ppm)}</b></li>` : '<li><span class="faint small">Agrega tu tasa de PPM en <a href="#" data-go="ajustes">Ajustes</a> para incluirla.</span><span></span></li>'}
+        </ul><p class="faint small">No incluye retenciones de honorarios ni impuesto único de trabajadores, porque no aparecen en el RCV.${u.ivaNoRec ? ` IVA no recuperable del mes: ${money(u.ivaNoRec)}.` : ''}</p></div>
+        ${sugCard(k, 6) || '<div class="card"><h3>Recomendado para tu empresa</h3><p class="muted">Todo en orden por ahora.</p></div>'}
+      </div>
+      <div class="grid g2" style="margin-bottom:18px">${rank(r.clientes, 'Clientes')}${rank(r.proveedores, 'Proveedores')}</div>
+      <div class="card" style="margin-bottom:18px"><div class="card-head"><h3>Documentos de ${periodoLabel(per)}</h3><div class="tabs" style="margin:0;min-width:240px"><button class="active" data-docs="venta">Ventas (${u.ventas.length})</button><button data-docs="compra">Compras (${u.compras.length})</button></div></div>
+        <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Tipo</th><th class="r">Folio</th><th>Fecha</th><th>Cliente / proveedor</th><th class="r">Neto + exento</th><th class="r">IVA</th><th class="r">Total</th><th>Estado</th></tr></thead>
+        <tbody id="docsV">${docRows(u.ventas) || '<tr><td colspan="8" class="muted">Sin documentos</td></tr>'}</tbody><tbody id="docsC" class="hidden">${docRows(u.compras) || '<tr><td colspan="8" class="muted">Sin documentos</td></tr>'}</tbody></table></div></div>
+      <div class="card">${como}<div class="row-actions"><button class="btn btn-sm btn-ghost" id="rcvDel">Borrar los datos del SII cargados</button></div></div>`;
+  },
+  'sii:after'() {
+    if ($('#perSel')) $('#perSel').onchange = (e) => { state._per = e.target.value; render('sii'); };
+    document.querySelectorAll('[data-docs]').forEach((b) => (b.onclick = () => {
+      document.querySelectorAll('[data-docs]').forEach((x) => x.classList.toggle('active', x === b));
+      $('#docsV').classList.toggle('hidden', b.dataset.docs !== 'venta'); $('#docsC').classList.toggle('hidden', b.dataset.docs !== 'compra');
+    }));
+    if ($('#rcvDel')) $('#rcvDel').onclick = async () => {
+      if (!$('#rcvDel').dataset.ok) { $('#rcvDel').dataset.ok = 1; $('#rcvDel').textContent = '¿Seguro? Toca de nuevo para borrar'; return; }
+      state.rcv = []; state.meta.rcv = null;
+      await state.S.saveDataset(state.user.uid, 'rcv', [], { fileName: '' });
+      log('sii', 'Borró los datos del SII cargados'); toast('Datos del SII borrados'); render('sii');
+    };
+  },
+
   clientes() {
-    if (!state.sales.length) return header('Clientes', 'Quién te compra y a quién recontactar') + emptyState('Faltan tus ventas', 'Sube tu planilla de ventas con una columna "cliente" para analizar a tus clientes.');
+    const kk = ctx();
+    if ((!state.sales.length || !clientes(state.sales)) && kk.rcv) {
+      const r = kk.rcv;
+      state._export = () => exportXlsx(r.clientes.map((x) => ({ RUT: x.rut, 'Razón social': x.razon, 'Neto facturado': x.neto, '% del total': Math.round(x.share * 1000) / 10, Documentos: x.docs, 'Último documento': x.ultima })), 'clientes-sii');
+      return header('Clientes', `Según el Registro de Compras y Ventas del SII · ${r.clientes.length} cliente(s)`, `<button class="btn btn-sm" data-export>${icon('upload', 15)} Descargar Excel</button>`) +
+        (r.clientes[0]?.share >= 0.5 ? `<div class="banner">${pct(r.clientes[0].share)} de tu facturación viene de <b>${esc(r.clientes[0].razon)}</b>. Si ese cliente se va o paga tarde, tu caja queda en riesgo.</div>` : '') +
+        `<div class="card"><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>RUT</th><th class="r">Neto facturado</th><th class="r">% del total</th><th class="r">Documentos</th><th>Último documento</th></tr></thead><tbody>
+        ${r.clientes.map((x) => `<tr><td>${esc(x.razon)}</td><td>${esc(x.rut)}</td><td class="r">${money(x.neto)}</td><td class="r">${pct(x.share)}</td><td class="r">${x.docs}</td><td>${fdate(x.ultima + 'T00:00:00')}</td></tr>`).join('')}</tbody></table></div>
+        <p class="faint small">Para ver frecuencia de compra y clientes en riesgo, sube también tu planilla de ventas con una columna <code>cliente</code>.</p></div>`;
+    }
+    if (!state.sales.length) return header('Clientes', 'Quién te compra y a quién recontactar') + emptyState('Faltan tus ventas', 'Sube tu planilla de ventas con una columna "cliente", o las planillas del SII, para analizar a tus clientes.');
     const c = clientes(state.sales);
     if (!c) return header('Clientes', 'Quién te compra y a quién recontactar') + `<div class="card empty"><div class="ico">${icon('users', 26)}</div><h3>Agrega la columna "cliente" a tu planilla de ventas</h3>
       <p class="muted" style="max-width:520px;margin:6px auto 18px">Puede ser el nombre, el RUT o el correo del cliente. Con eso verás tus mejores clientes, quiénes dejaron de comprar y a quién conviene escribirle. Las ventas sin cliente (boletas anónimas) simplemente no se cuentan aquí.</p>
@@ -807,6 +935,10 @@ const VIEWS = {
         <div class="field"><label>Rubros (para productos virales)</label><div class="checks">${state.rubros.map((r) => `<label class="chk"><input type="checkbox" name="rubro" value="${r.id}" ${sel.has(r.id) ? 'checked' : ''}> ${esc(r.nombre)}</label>`).join('')}</div>
           <div class="faint small" style="margin-top:6px">${auto ? 'Marcados automáticamente según tus productos. Al guardar quedan fijos.' : 'Elegidos por ti.'}</div></div>
         <div class="field"><label for="metaMensual">Meta de ventas mensual (CLP, como cobras)</label><input id="metaMensual" name="metaMensual" type="number" min="0" step="1000" value="${c.metaMensual || ''}" placeholder="0 = sin meta"></div>
+        <div class="field"><label for="tipoEmpresa">Tipo de empresa</label><select id="tipoEmpresa" name="tipoEmpresa">${[['auto', `Detectar automáticamente (ahora: ${ctx().perfil.etiqueta})`], ['comercio', 'Comercio: vendo productos'], ['servicios', 'Servicios / B2B: facturo a empresas'], ['mixto', 'Mixto: productos y servicios']].map(([v, l]) => `<option value="${v}" ${(c.tipoEmpresa || 'auto') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+          <div class="faint small" style="margin-top:6px">Según el tipo, el menú muestra solo las secciones que te sirven.</div></div>
+        <label class="chk"><input type="checkbox" name="verTodo" ${c.verTodo ? 'checked' : ''}> Mostrar todas las secciones en el menú</label>
+        <div class="field"><label for="ppmTasa">Tasa de PPM (%) para estimar el F29</label><input id="ppmTasa" name="ppmTasa" type="text" inputmode="decimal" value="${c.ppmTasa ? String(c.ppmTasa).replace('.', ',') : ''}" placeholder="Ej: 0,25 — pregúntale a tu contador"></div>
         <label class="chk"><input type="checkbox" name="preciosConIva" ${c.preciosConIva ? 'checked' : ''}> Mis precios de venta incluyen IVA</label>
         <label class="chk"><input type="checkbox" name="costosConIva" ${c.costosConIva ? 'checked' : ''}> Mis costos en la planilla incluyen IVA</label>
       </div>
@@ -872,11 +1004,14 @@ const VIEWS = {
       const f = e.target;
       for (const k of ['serviceLevel', 'deadDays', 'maxCoverMonths', 'defaultLeadDays', 'margenObjetivo', 'comisionTarjeta', 'comisionML', 'cargoFijoML', 'metaMensual']) state.cfg[k] = Number(f.elements[k].value || 0);
       state.cfg.preciosConIva = f.elements.preciosConIva.checked ? 1 : 0;
+      state.cfg.tipoEmpresa = f.elements.tipoEmpresa.value;
+      state.cfg.verTodo = f.elements.verTodo.checked ? 1 : 0;
+      state.cfg.ppmTasa = Number(String(f.elements.ppmTasa.value || 0).replace(',', '.')) || 0;
       state.cfg.costosConIva = f.elements.costosConIva.checked ? 1 : 0;
       state.cfg.rubros = [...f.querySelectorAll('input[name=rubro]:checked')].map((x) => x.value);
       await state.S.saveSettings(state.user.uid, state.cfg);
       log('ajustes', `Ajustes guardados: meta ${money(state.cfg.metaMensual)}, margen objetivo ${state.cfg.margenObjetivo}%, rubros ${state.cfg.rubros.join(', ') || 'automáticos'}, servicio ${pct(state.cfg.serviceLevel)}`);
-      toast('Ajustes guardados');
+      toast('Ajustes guardados'); renderNav('ajustes');
     };
   },
 };
@@ -889,6 +1024,7 @@ async function handleFile(kind, file) {
     if (file.size > 25 * 1024 * 1024) throw new Error('El archivo supera 25 MB.');
     const raw = await readFile(file);
     if (!raw.length) throw new Error('El archivo no tiene filas.');
+    if (rcvKind(Object.keys(raw[0]), file.name)) { st.innerHTML = '<span class="faint">Es una planilla del SII: la cargo en la sección del SII…</span>'; return handleRcv([file]); }
     const v = validateRows(raw, kind);
     if (v.missing.length) throw new Error(`Faltan columnas obligatorias: ${v.missing.join(', ')}. Columnas encontradas: ${Object.keys(raw[0]).join(', ')}`);
     if (!v.ok.length) throw new Error('Ninguna fila es válida. Revisa el formato.');
@@ -914,10 +1050,38 @@ async function handleFile(kind, file) {
   }
 }
 
+async function handleRcv(files) {
+  const st = $('#st-rcv'), errBox = $('#err-rcv');
+  if (st) st.innerHTML = '<span class="loader"></span> Leyendo planillas del SII…';
+  if (errBox) errBox.innerHTML = '';
+  const nuevos = [], errores = [], leidos = [];
+  for (const f of files) {
+    try {
+      if (f.size > 25 * 1024 * 1024) throw new Error('supera 25 MB');
+      const r = parseRCV(await readFile(f), f.name);
+      if (!r.lado) throw new Error(r.errors[0]);
+      nuevos.push(...r.docs); leidos.push(`${f.name} (${r.lado === 'venta' ? 'ventas' : 'compras'}, ${r.docs.length} doc.)`);
+      errores.push(...r.errors.map((e) => `${f.name}: ${e}`));
+    } catch (e) { errores.push(`${f.name}: ${e.message}`); }
+  }
+  if (nuevos.length) {
+    state.rcv = mergeDocs(state.rcv, nuevos);
+    const periodos = [...new Set(state.rcv.map((d) => d.periodo))].sort();
+    state.meta.rcv = { fileName: leidos.map((x) => x.split(' (')[0]).join(', '), count: state.rcv.length, periodos, updatedAt: new Date().toISOString() };
+    await state.S.saveDataset(state.user.uid, 'rcv', state.rcv, { fileName: state.meta.rcv.fileName, periodos });
+    log('sii', `Cargó planillas del SII: ${leidos.join('; ')}`);
+    toast(`SII: ${nf.format(nuevos.length)} documentos cargados`);
+  }
+  render('datos');
+  if ($('#err-rcv')) $('#err-rcv').innerHTML = (leidos.length ? `<div class="banner ok" style="margin-top:12px">Leí: ${esc(leidos.join(' · '))}. <a href="#" data-go="sii">Ver análisis del SII →</a></div>` : '') + (errores.length ? `<div class="banner" style="margin-top:12px">${errores.slice(0, 8).map(esc).join('<br>')}</div>` : '');
+}
+
 // ---------------- navegación ----------------
 function renderNav(active) {
-  const crit = ctx().alerts.filter((a) => a.level === 'crit').length;
-  $('#nav').innerHTML = NAV.map((n) => (n.sep ? `<div class="nav-sep">${n.sep}</div>` : `<button class="navbtn ${n.id === active ? 'active' : ''}" data-go="${n.id}">${icon(n.icon)}${n.label}${n.id === 'resumen' && crit ? `<span class="badge" title="Alertas urgentes">${crit}</span>` : ''}</button>`)).join('');
+  const k = ctx();
+  const crit = k.alerts.filter((a) => a.level === 'crit').length + k.sug.filter((a) => a.level === 'crit').length;
+  const show = (n) => !n.need || k.perfil.productos || state.cfg.verTodo;
+  $('#nav').innerHTML = NAV.filter((n, i) => (n.sep ? NAV.slice(i + 1).findIndex((x) => x.sep) !== 0 : show(n))).map((n) => (n.sep ? `<div class="nav-sep">${n.sep}</div>` : `<button class="navbtn ${n.id === active ? 'active' : ''}" data-go="${n.id}">${icon(n.icon)}${n.label}${n.id === 'resumen' && crit ? `<span class="badge" title="Alertas urgentes">${crit}</span>` : ''}</button>`)).join('');
 }
 function render(view) {
   if (!VIEWS[view]) view = 'resumen';
@@ -955,7 +1119,8 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
     const av = $('#meAvatar');
     if (u.photo) { const i = new Image(); i.src = u.photo; i.alt = ''; i.referrerPolicy = 'no-referrer'; av.append(i); } else av.textContent = state.profile.username[0].toUpperCase();
     $('#modeTag').textContent = state.S.mode === 'local' ? 'Modo local · datos solo en este navegador' : 'Sincronizado en la nube';
-    const [v, s, g, lg, ft, py, od] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto', 'pagos', 'ordenes'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
+    const [v, s, g, lg, ft, py, od, rc] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto', 'pagos', 'ordenes', 'rcv'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
+    if (rc?.rows?.length) { state.rcv = rc.rows; state.meta.rcv = { ...rc.meta, count: rc.rows.length, periodos: [...new Set(rc.rows.map((d) => d.periodo))].sort() }; }
     if (g) state.gastos = g.rows;
     if (py) state.pagos = py.rows;
     if (od) state.ordenes = od.rows;
