@@ -1,178 +1,178 @@
 {
- "updatedAt": "2026-12-23T10:57:20+00:00",
+ "updatedAt": "2026-12-24T11:01:50+00:00",
  "sources": {
   "google_cl": {
    "label": "Google Trends · Chile",
    "url": "https://trends.google.com/trending?geo=CL",
-   "fetchedAt": "2026-12-23T10:57:18+00:00",
+   "fetchedAt": "2026-12-24T11:01:49+00:00",
    "items": [
     {
-     "title": "visviri",
+     "title": "lider horario",
      "traffic": "200+",
-     "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/kast-responde-a-criticas-por-crisis-en-los-bronces-y-asegura-que-anglo-american-tendra-que-indemnizar.shtml",
+     "url": "https://www.latercera.com/servicios/noticia/a-que-hora-cierran-los-supermercados-el-jueves-24-de-diciembre/",
      "news": [
       {
-       "title": "Kast responde a críticas por crisis en Los Bronces y asegura que Anglo American tendrá que indemnizar",
-       "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/kast-responde-a-criticas-por-crisis-en-los-bronces-y-asegura-que-anglo-american-tendra-que-indemnizar.shtml",
-       "source": "BioBioChile"
-      },
-      {
-       "title": "“Algunos se preguntan ¿dónde está el Presidente? Ocupado“: el comentado discurso de Kast tras arribar al norte",
-       "url": "https://www.lacuarta.com/chile/noticia/algunos-se-preguntan-donde-esta-el-presidente-ocupado-el-comentado-discurso-de-kast-tras-arribar-al-norte/",
-       "source": "La Cuarta"
-      }
-     ]
-    },
-    {
-     "title": "bono por hijo 50 mil",
-     "traffic": "100+",
-     "url": "https://www.24horas.cl/actualidad/nacional/confirman-fecha-de-pago-del-nuevo-bono-por-hijo-hasta-16-anos",
-     "news": [
-      {
-       "title": "Confirman fecha de pago del nuevo bono por hijo ampliado",
-       "url": "https://www.24horas.cl/actualidad/nacional/confirman-fecha-de-pago-del-nuevo-bono-por-hijo-hasta-16-anos",
-       "source": "24horas"
-      },
-      {
-       "title": "Gasto adicional por el plan de subsidios laborales presionará cumplir la meta fiscal en 2027",
-       "url": "https://www.df.cl/economia-y-politica/macro/gasto-adicional-por-el-plan-de-subsidios-laborales-presionara-cumplir-la",
-       "source": "Diario Financiero"
-      }
-     ]
-    },
-    {
-     "title": "club universidad de chile",
-     "traffic": "100+",
-     "url": "https://www.udechile.cl/noticias/comunicado-de-prensa-resolucion-del-tas",
-     "news": [
-      {
-       "title": "Comunicado de prensa: resolución del TAS",
-       "url": "https://www.udechile.cl/noticias/comunicado-de-prensa-resolucion-del-tas",
-       "source": "Club Universidad de Chile"
-      },
-      {
-       "title": "Los millones de dólares que la U dejará de recibir por jugar sin público de local en la Copa Libertadores",
-       "url": "https://www.latercera.com/el-deportivo/noticia/los-millones-de-dolares-que-la-u-dejara-de-recibir-por-jugar-sin-publico-de-local-en-la-copa-libertadores/",
+       "title": "¿A qué hora cierran los supermercados el jueves 24 de diciembre?",
+       "url": "https://www.latercera.com/servicios/noticia/a-que-hora-cierran-los-supermercados-el-jueves-24-de-diciembre/",
        "source": "La Tercera"
+      },
+      {
+       "title": "Regalos a última hora: estos son los horarios de los principales centros comerciales y supermercados del país en vísperas de Navidad",
+       "url": "https://www.theclinic.cl/2026/12/23/regalos-a-ultima-hora-estos-son-los-horarios-de-los-principales-centros-comerciales-y-supermercados-del-pais-en-visperas-de-navidad/",
+       "source": "The Clinic"
       }
      ]
     },
     {
-     "title": "tiempo santiago",
+     "title": "clint eastwood causa de muerte",
+     "traffic": "1000+",
+     "url": "https://www.bbc.com/mundo/articles/cqwyy90ddew4o",
+     "news": [
+      {
+       "title": "Clint Eastwood: \"Million Dollar Baby\" y otras 5 películas emblemáticas del cineasta y actor",
+       "url": "https://www.bbc.com/mundo/articles/cqwyy90ddew4o",
+       "source": "BBC"
+      },
+      {
+       "title": "Sale a la luz la causa de la muerte de Clint Eastwood a los 96 años",
+       "url": "https://www.marca.com/tiramillas/cine/2026/12/24/sale-luz-causa-muerte-clint-eastwood-96-anos.html",
+       "source": "MARCA"
+      }
+     ]
+    },
+    {
+     "title": "cambio de gabinete",
      "traffic": "200+",
-     "url": "https://www.megatiempo.cl/pronostico/15812-tiempo-en-santiago-miercoles-23-diciembre-1ab.html",
+     "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/kast-prepara-nuevo-cambio-de-gabinete-en-enero-los-nombres-y-las-carteras-que-estan-en-juego.shtml",
      "news": [
       {
-       "title": "\"Vuelve a cambiar el panorama\" en Santiago: Pronóstico actualizado desde este miércoles hasta el viernes 1 de enero",
-       "url": "https://www.megatiempo.cl/pronostico/15812-tiempo-en-santiago-miercoles-23-diciembre-1ab.html",
-       "source": "Megatiempo"
-      },
-      {
-       "title": "Revisa el pronóstico del tiempo para este miércoles 23 de diciembre",
-       "url": "https://www.t13.cl/videos/el-tiempo/revisa-el-pronostico-del-tiempo-para-este-miercoles-23-de-diciembre-2026",
-       "source": "Teletrece"
-      }
-     ]
-    },
-    {
-     "title": "sismo",
-     "traffic": "100+",
-     "url": "https://www.adnradio.cl/2026/12/22/temblor-se-percibio-en-el-sur-de-chile-hoy-martes-revisa-aca-la-magnitud-y-el-epicentro-del-sismo/",
-     "news": [
-      {
-       "title": "Temblor se percibió en el sur de Chile hoy martes: revisa acá la magnitud y el epicentro del sismo",
-       "url": "https://www.adnradio.cl/2026/12/22/temblor-se-percibio-en-el-sur-de-chile-hoy-martes-revisa-aca-la-magnitud-y-el-epicentro-del-sismo/",
-       "source": "ADN Radio"
-      },
-      {
-       "title": "Fuerte sismo remece al norte del país: revisa la magnitud y el epicentro",
-       "url": "https://www.chilevision.cl/noticias/nacional/fuerte-sismo-remece-al-norte-del-pais-revisa-la-magnitud-y-el-epicentro-13/",
-       "source": "Chilevisión"
-      }
-     ]
-    },
-    {
-     "title": "christmas 2026",
-     "traffic": "1000+",
-     "url": "https://www.king5.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-     "news": [
-      {
-       "title": "Severe storms threaten to disrupt holiday travel; Seattle faces lingering power outages",
-       "url": "https://www.king5.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-       "source": "KING5.com"
-      },
-      {
-       "title": "Christmas week storm brings South threat of strong tornadoes",
-       "url": "https://weather.com/2026/12/22/storms/severe/christmas-week-severe-storms-forecast",
-       "source": "The Weather Channel"
-      }
-     ]
-    },
-    {
-     "title": "warriors - mavericks",
-     "traffic": "1000+",
-     "url": "https://dknetwork.draftkings.com/2026/12/22/nba-best-bets-top-mavericks-vs-warriors-prop-bets-for-tuesday-12-22-26/",
-     "news": [
-      {
-       "title": "NBA Best Bets: Top Mavericks vs. Warriors prop bets for Tuesday 12/22/26",
-       "url": "https://dknetwork.draftkings.com/2026/12/22/nba-best-bets-top-mavericks-vs-warriors-prop-bets-for-tuesday-12-22-26/",
-       "source": "DraftKings Network"
-      },
-      {
-       "title": "Mavs make season-best 18 treys, sink Stephen Curry-less Warriors",
-       "url": "https://www.reuters.com/sports/basketball/mavs-make-season-best-18-treys-sink-stephen-curry-less-warriors--flm-2026-12-23/",
-       "source": "Reuters"
-      }
-     ]
-    },
-    {
-     "title": "martin palermo",
-     "traffic": "100+",
-     "url": "https://www.biobiochile.cl/noticias/deportes/futbol-internacional/notas-futbol-internacional/2026/12/22/milei-enloquecio-al-ver-a-palermo-freno-caravana-presidencial-y-bajo-a-cantarle-hasta-casi-llorar.shtml",
-     "news": [
-      {
-       "title": "Milei ’enloqueció’ al ver a Palermo: frenó caravana presidencial y bajó a cantarle hasta casi llorar",
-       "url": "https://www.biobiochile.cl/noticias/deportes/futbol-internacional/notas-futbol-internacional/2026/12/22/milei-enloquecio-al-ver-a-palermo-freno-caravana-presidencial-y-bajo-a-cantarle-hasta-casi-llorar.shtml",
+       "title": "Kast prepara nuevo cambio de gabinete en enero: los nombres y las carteras que están en juego",
+       "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/kast-prepara-nuevo-cambio-de-gabinete-en-enero-los-nombres-y-las-carteras-que-estan-en-juego.shtml",
        "source": "BioBioChile"
       },
       {
-       "title": "Camino a la Rosada, un eufórico Milei se bajó de la camioneta para saludar a Palermo y le agradeció por sus goles en Boca",
-       "url": "https://www.clarin.com/politica/camino-rosada-euforico-milei-camioneta-saludar-palermo-agradecio-goles-boca_0_3dKj7TUqAM.html",
+       "title": "Kast prepara segunda ronda del cambio de gabinete: Saldría Lincolao y el MOP tendrá ministro propio",
+       "url": "https://www.ex-ante.cl/politica/kast-nuevo-cambio-gabinete-lincolao-mop/",
+       "source": "Ex-ante"
+      }
+     ]
+    },
+    {
+     "title": "islas malvinas",
+     "traffic": "200+",
+     "url": "https://www.biobiochile.cl/noticias/internacional/america-latina/2026/12/24/milei-cree-que-argentina-podra-recuperar-las-malvinas-gracias-a-su-cercania-con-trump.shtml",
+     "news": [
+      {
+       "title": "Milei cree que Argentina podrá recuperar las Malvinas gracias a su cercanía con Trump",
+       "url": "https://www.biobiochile.cl/noticias/internacional/america-latina/2026/12/24/milei-cree-que-argentina-podra-recuperar-las-malvinas-gracias-a-su-cercania-con-trump.shtml",
+       "source": "BioBioChile"
+      },
+      {
+       "title": "Javier Milei: “El alineamiento con EE.UU. va a derivar en que podamos recuperar las Malvinas”",
+       "url": "https://www.clarin.com/politica/bancan-alguien-viene-abajo-llegado-llego-milei-apunto-gorilaje-argentino-criticas-gobierno_0_cq3gBwOYik.html",
        "source": "Clarin.com"
       }
      ]
     },
     {
-     "title": "lvbp",
-     "traffic": "200+",
-     "url": "https://elextrabase.com/2026/12/23/tiburones-dejan-en-el-terreno-a-leones-y-dan-un-paso-hacia-la-clasificacion/",
+     "title": "x",
+     "traffic": "100+",
+     "url": "https://x.com/MarioNawfal/status/2136026594728722520",
      "news": [
       {
-       "title": "Tiburones dejan en el terreno a Leones y dan un paso hacia la clasificación",
-       "url": "https://elextrabase.com/2026/12/23/tiburones-dejan-en-el-terreno-a-leones-y-dan-un-paso-hacia-la-clasificacion/",
-       "source": "El ExtraBase"
+       "title": "🤯 AI just found a way to beat Super Mario Bros in under 90 SECONDS. People have been speedrunning this game for decades, and the human record is 4 minutes and 54 seconds. This trick skips almost everything and jumps straight to the credits. No human",
+       "url": "https://x.com/MarioNawfal/status/2136026594728722520",
+       "source": "X"
       },
       {
-       "title": "Resumen Leones vs Tiburones | 22/12/2026",
-       "url": "https://www.beisbolplay.com/lvbp/resumen-leones-vs-tiburones-22-12-2026-136848",
-       "source": "BeisbolPlay"
+       "title": "Five Xbox Games Are Releasing Today, Including The XCOM-Inspired 'Warhounds' (December 23)",
+       "url": "https://www.purexbox.com/news/2026/12/five-xbox-games-are-releasing-today-including-the-xcom-inspired-warhounds-december-23",
+       "source": "Pure Xbox"
       }
      ]
     },
     {
-     "title": "josé luis rodríguez",
-     "traffic": "500+",
-     "url": "https://www.univision.com/famosos/hijas-jose-luis-rodriguez-el-puma-liliana-lilibeth-morillo-luto",
+     "title": "gedeón díaz",
+     "traffic": "200+",
+     "url": "https://www.emol.com/noticias/Deportes/2026/12/21/1220602/chile-gedeon-diaz-explicacion-venezuela.html",
      "news": [
       {
-       "title": "Hijas de José Luis Rodríguez 'El Puma' están de luto: \"Nos dejas el corazón roto\"",
-       "url": "https://www.univision.com/famosos/hijas-jose-luis-rodriguez-el-puma-liliana-lilibeth-morillo-luto",
-       "source": "Univision"
+       "title": "La \"Roja\" cuenta su versión del caso de Gedeón Díaz, explica la jugada de Venezuela y le deja un claro mensaje al futbolista",
+       "url": "https://www.emol.com/noticias/Deportes/2026/12/21/1220602/chile-gedeon-diaz-explicacion-venezuela.html",
+       "source": "Emol"
       },
       {
-       "title": "Lilibeth Morillo",
-       "url": "https://www.univision.com/temas/lilibeth-morillo",
-       "source": "Univision"
+       "title": "El emblemático caso de Robbie Robinson y su rechazo a jugar por Chile: “Todo esto creo que terminó influyendo en su carrera”",
+       "url": "https://www.adnradio.cl/2026/12/21/el-emblematico-caso-de-robbie-robinson-y-su-rechazo-a-jugar-por-chile-todo-esto-creo-que-termino-influyendo-en-su-carrera/",
+       "source": "ADN Radio"
+      }
+     ]
+    },
+    {
+     "title": "super luna llena",
+     "traffic": "200+",
+     "url": "https://www.latercera.com/servicios/noticia/ultima-superluna-del-ano-cuando-ver-el-evento-astronomico-de-diciembre/",
+     "news": [
+      {
+       "title": "Última Superluna del año: ¿Cuándo ver el evento astronómico de diciembre?",
+       "url": "https://www.latercera.com/servicios/noticia/ultima-superluna-del-ano-cuando-ver-el-evento-astronomico-de-diciembre/",
+       "source": "La Tercera"
+      },
+      {
+       "title": "Superluna de diciembre: ¿por qué la Luna estará más cerca de la Tierra en Noche Buena?",
+       "url": "https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/astronomia/2026/12/23/superluna-de-diciembre-por-que-la-luna-estara-mas-cerca-de-la-tierra-en-noche-buena.shtml",
+       "source": "BioBioChile"
+      }
+     ]
+    },
+    {
+     "title": "gabriel urzúa",
+     "traffic": "200+",
+     "url": "https://merida.es/agenda/cenicienta-el-musical-2026/",
+     "news": [
+      {
+       "title": "Cenicienta, el musical",
+       "url": "https://merida.es/agenda/cenicienta-el-musical-2026/",
+       "source": "Ayuntamiento Mérida"
+      },
+      {
+       "title": "Mijas, un cuento de Navidad ofrece la obra ‘Cenicienta, el musical’ en Las Lagunas",
+       "url": "https://mijascomunicacion.com/actualidad/40446/mijas-un-cuento-de-navidad-ofrece-la-obra-cenicienta-el-musical-en-las-lagunas/",
+       "source": "Mijas Comunicación"
+      }
+     ]
+    },
+    {
+     "title": "matías oviedo",
+     "traffic": "200+",
+     "url": "https://www.biobiochile.cl/noticias/dopamina/2026/12/23/matias-oviedo-recordo-su-paso-por-fiebre-de-canto-con-comentario-sobre-el-jurado-no-les-crei-nada.shtml",
+     "news": [
+      {
+       "title": "Matías Oviedo recordó su paso por Fiebre de Canto con comentario sobre el jurado: \"No les creí nada\"",
+       "url": "https://www.biobiochile.cl/noticias/dopamina/2026/12/23/matias-oviedo-recordo-su-paso-por-fiebre-de-canto-con-comentario-sobre-el-jurado-no-les-crei-nada.shtml",
+       "source": "BioBioChile"
+      },
+      {
+       "title": "\"Me querían sacar, pero no les di en el gusto\": Matías Oviedo impacta con inesperada reflexión tras su paso por Fiebre de Canto",
+       "url": "https://www.fmdos.cl/noticias/me-querian-sacar-pero-no-les-di-en-el-gusto-matias-oviedo-impacta-con-inesperada-reflexion-tras-su-paso-por-fiebre-de-canto/",
+       "source": "FMDOS — La radio de los dos"
+      }
+     ]
+    },
+    {
+     "title": "josé antonio neme",
+     "traffic": "200+",
+     "url": "https://www.lacuarta.com/chile/noticia/neme-enfrenta-a-la-justicia-y-alcanza-millonario-acuerdo-con-victima-de-accidente-en-las-condes-se-revela-cifra/",
+     "news": [
+      {
+       "title": "Neme enfrenta a la justicia y alcanza millonario acuerdo con víctima de accidente en Las Condes: se revela cifra",
+       "url": "https://www.lacuarta.com/chile/noticia/neme-enfrenta-a-la-justicia-y-alcanza-millonario-acuerdo-con-victima-de-accidente-en-las-condes-se-revela-cifra/",
+       "source": "La Cuarta"
+      },
+      {
+       "title": "José Antonio Neme es formalizado por cuasidelito de lesiones graves: acuerda pago de $75 millones a víctima de accidente",
+       "url": "https://www.latercera.com/nacional/noticia/jose-antonio-neme-es-formalizado-por-cuasidelito-de-lesiones-graves-acuerda-pago-de-75-millones-a-victima-de-accidente/",
+       "source": "La Tercera"
       }
      ]
     }
@@ -181,713 +181,719 @@
   "google_world": {
    "label": "Google Trends · EE.UU., México, España, Brasil, Argentina, Reino Unido",
    "url": "https://trends.google.com/trending",
-   "fetchedAt": "2026-12-23T10:57:20+00:00",
+   "fetchedAt": "2026-12-24T11:01:50+00:00",
    "items": [
     {
-     "title": "navidad",
-     "traffic": "50000+",
-     "url": "https://www.lavanguardia.com/loterias/20261222/11714688/loteria-navidad-2026-el-gordo-comprobar-numeros-en-directo.html",
-     "news": [
-      {
-       "title": "Comprobar Lotería de Navidad 2026: los números premiados del sorteo, la pedrea y la última hora en directo",
-       "url": "https://www.lavanguardia.com/loterias/20261222/11714688/loteria-navidad-2026-el-gordo-comprobar-numeros-en-directo.html",
-       "source": "La Vanguardia"
-      },
-      {
-       "title": "“El Gordo” de la Lotería española reparte 2,900 millones de euros en comienzo de fiestas navideñas",
-       "url": "https://es-us.noticias.yahoo.com/gordo-loter%C3%ADa-espa%C3%B1ola-reparte-2-215231434.html",
-       "source": "Yahoo"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "weather new york",
+     "title": "mozo de espadas",
      "traffic": "10000+",
-     "url": "https://abc7ny.com/live-updates/christmas-eve-storm-nyc-flood-watch-heavy-rain-strong-winds/20187751/",
+     "url": "https://www.elmundo.es/madrid/2026/12/24/6b2cbbd921efa0756e8b45ac.html",
      "news": [
       {
-       "title": "Christmas Eve storm: Flood watch, strong winds for NYC area | Live updates",
-       "url": "https://abc7ny.com/live-updates/christmas-eve-storm-nyc-flood-watch-heavy-rain-strong-winds/20187751/",
-       "source": "ABC7 New York"
-      },
-      {
-       "title": "Christmas Eve storm to bring heavy rain, strong winds to mid-Hudson Valley",
-       "url": "https://www.yahoo.com/news/weather-news/articles/christmas-eve-storm-bring-heavy-100352290.html",
-       "source": "Yahoo"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "madrid",
-     "traffic": "10000+",
-     "url": "https://elpais.com/espana/madrid/2026-12-23/madrid-entierra-la-a-5-despues-de-seis-decadas-y-se-convierte-en-la-obra-mas-cara-de-la-era-almeida-entre-aplausos-y-quejas.html",
-     "news": [
-      {
-       "title": "Madrid entierra la A-5 después de seis décadas y se convierte en la obra más cara de la ‘era Almeida’ entre aplausos y quejas",
-       "url": "https://elpais.com/espana/madrid/2026-12-23/madrid-entierra-la-a-5-despues-de-seis-decadas-y-se-convierte-en-la-obra-mas-cara-de-la-era-almeida-entre-aplausos-y-quejas.html",
-       "source": "EL PAÍS"
-      },
-      {
-       "title": "Fin a la 'pesadilla' de las obras también en el intercambiador de Príncipe Pío: \"Hemos perdido un 70% de las ventas\"",
-       "url": "https://www.elmundo.es/madrid/2026/12/23/6b2a5c23e4d4d8c7218b45ac.html",
+       "title": "El Supremo da la razón a un torero que reclamó el desahucio de una casa que cedió a su mozo de espadas en 1971 y ocupaban los hijos",
+       "url": "https://www.elmundo.es/madrid/2026/12/24/6b2cbbd921efa0756e8b45ac.html",
        "source": "El Mundo"
+      },
+      {
+       "title": "Un torero cede una casa a su mozo de espadas en 1971 y, más de 50 años después, el Supremo obliga a los hijos a dejarla: “Está acreditado que es titular”",
+       "url": "https://www.lavanguardia.com/vida/20261224/11716247/torero-cede-casa-mozo-espadas-1971-mas-50-anos-supremo-obliga-hijos-dejarla-esta-acreditado-titular.html",
+       "source": "La Vanguardia"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "christmas 2026",
+     "title": "super luna llena",
      "traffic": "5000+",
-     "url": "https://www.king5.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
+     "url": "https://cnnespanol.cnn.com/2026/12/24/mundo/video/luna-fria-superluna-grande-orix",
      "news": [
       {
-       "title": "Severe storms threaten to disrupt holiday travel; Seattle faces lingering power outages",
-       "url": "https://www.king5.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-       "source": "KING5.com"
+       "title": "La “luna fría” despide el año: así se ha visto la superluna más grande de 2026",
+       "url": "https://cnnespanol.cnn.com/2026/12/24/mundo/video/luna-fria-superluna-grande-orix",
+       "source": "CNN en Español"
       },
       {
-       "title": "Christmas week storm brings South threat of strong tornadoes",
-       "url": "https://weather.com/2026/12/22/storms/severe/christmas-week-severe-storms-forecast",
-       "source": "The Weather Channel"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "pepa millan",
-     "traffic": "2000+",
-     "url": "https://www.eldebate.com/espana/20261223/pepa-millan-deja-portavoz-vox-congreso-convertirse-vicepresidenta-alvarez-toledo_494741.html",
-     "news": [
-      {
-       "title": "Pepa Millán deja de ser portavoz de Vox en el Congreso para convertirse en vicepresidenta con Álvarez de Toledo",
-       "url": "https://www.eldebate.com/espana/20261223/pepa-millan-deja-portavoz-vox-congreso-convertirse-vicepresidenta-alvarez-toledo_494741.html",
-       "source": "El Debate"
-      },
-      {
-       "title": "PP y Vox coordinan sus votos para llevar a Pepa Millán a la Mesa del Congreso",
-       "url": "https://www.elconstitucional.es/es/nacional/pp-vox-coordinan-sus-votos-llevar-pepa-millan-mesa-congreso_12816_102.html",
-       "source": "El Constitucional"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "fátima báñez",
-     "traffic": "2000+",
-     "url": "https://www.hola.com/actualidad/20261223942651/funeral-fatima-banez-madrid-susanna-griso-feijoo/",
-     "news": [
-      {
-       "title": "Alberto Núñez Feijóo, Susanna Griso y Joaquín Torres asisten en Madrid al funeral en recuerdo de Fátima Báñez: \"Era una persona muy querida\"",
-       "url": "https://www.hola.com/actualidad/20261223942651/funeral-fatima-banez-madrid-susanna-griso-feijoo/",
-       "source": "HOLA"
-      },
-      {
-       "title": "Susanna Griso recuerda con cariño a Fátima Báñez en su misa funeral: \"Una amiga que se dejaba la piel\"",
-       "url": "https://www.semana.es/corazon/video/susanna-griso-recuerda-carino-fatima-banez-su-misa-funeral-amiga-que-se-dejaba-piel_2824188",
-       "source": "Semana"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "alberto asarta",
-     "traffic": "2000+",
-     "url": "https://www.lavanguardia.com/politica/20261223/11715543/mirada-isabel-fernando-presidente-mesa-edad-camiseta-indepe-secretario-segundo.html",
-     "news": [
-      {
-       "title": "Del “bajo la mirada de Isabel y Fernando” del presidente de la mesa de edad a la camiseta independentista del secretario",
-       "url": "https://www.lavanguardia.com/politica/20261223/11715543/mirada-isabel-fernando-presidente-mesa-edad-camiseta-indepe-secretario-segundo.html",
-       "source": "La Vanguardia"
-      },
-      {
-       "title": "Constituida la Mesa de Edad que dirigirá la sesión constitutiva del nuevo Congreso",
-       "url": "https://www.abc.es/espana/constituida-mesa-edad-dirigira-sesion-constitutiva-nuevo-20261223112747-nt.html",
-       "source": "ABC"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "fiscalía europea",
-     "traffic": "2000+",
-     "url": "https://www.elmundo.es/espana/2026/12/23/6b2b9b81e85ececc678b459f.html",
-     "news": [
-      {
-       "title": "La Fiscalía Europea pide al Supremo un juez que supervise la investigación sobre Vox por presunto fraude",
-       "url": "https://www.elmundo.es/espana/2026/12/23/6b2b9b81e85ececc678b459f.html",
-       "source": "El Mundo"
-      },
-      {
-       "title": "La Fiscalía Europea pide al Supremo investigar al diputado de Vox salpicado por el presunto fraude en la contratación de asesores",
-       "url": "https://elpais.com/espana/2026-12-23/la-fiscalia-europea-pide-al-supremo-investigar-al-diputado-de-vox-salpicado-por-el-presunto-fraude-en-la-contratacion-de-asesores.html",
-       "source": "EL PAÍS"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "quien gano en es mi sueño",
-     "traffic": "2000+",
-     "url": "https://www.eltrecetv.com.ar/es-mi-sueno/2026/12/21/es-mi-sueno-cuatro-duos-fueron-eliminados-y-quedaron-definidos-los-ocho-finalistas-de-la-segunda-temporada/",
-     "news": [
-      {
-       "title": "Es mi sueño: cuatro dúos fueron eliminados y quedaron definidos los ocho finalistas de la segunda temporada",
-       "url": "https://www.eltrecetv.com.ar/es-mi-sueno/2026/12/21/es-mi-sueno-cuatro-duos-fueron-eliminados-y-quedaron-definidos-los-ocho-finalistas-de-la-segunda-temporada/",
-       "source": "eltrecetv"
-      },
-      {
-       "title": "Ailén Peralta y Leonel Riviere se consagraron ganadores de Es mi sueño: cuánto rating midió la final de la segunda temporada",
-       "url": "https://www.lanacion.com.ar/espectaculos/ailen-peralta-y-leonel-riviere-se-consagraron-ganadores-de-es-mi-sueno-cuanto-rating-midio-la-final-nid23122026/",
-       "source": "La Nación"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "pronostico",
-     "traffic": "2000+",
-     "url": "https://www.eldestapeweb.com/sociedad/clima-en-buenos-aires-hoy-pronostico-del-tiempo-en-vivo-de-este-miercoles-23-de-diciembre-202612233036",
-     "news": [
-      {
-       "title": "Clima en Buenos Aires hoy: pronóstico del tiempo en vivo",
-       "url": "https://www.eldestapeweb.com/sociedad/clima-en-buenos-aires-hoy-pronostico-del-tiempo-en-vivo-de-este-miercoles-23-de-diciembre-202612233036",
-       "source": "El Destape"
-      },
-      {
-       "title": "Días de calor y tormentas en el AMBA: qué dice el pronóstico para Nochebuena y Navidad",
-       "url": "https://www.infobae.com/sociedad/2026/12/23/dias-de-calor-y-tormentas-en-el-amba-que-dice-el-pronostico-para-nochebuena-y-navidad/",
-       "source": "Infobae"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "francina armengol",
-     "traffic": "1000+",
-     "url": "https://www.lavanguardia.com/politica/20261222/11715231/armengol-inyecta-animo-psoe-travesia-desierto-adversidad-tendremos-mas-garra.html",
-     "news": [
-      {
-       "title": "Armengol inyecta ánimo al PSOE para la travesía del desierto: “Ante la adversidad, tendremos más garra”",
-       "url": "https://www.lavanguardia.com/politica/20261222/11715231/armengol-inyecta-animo-psoe-travesia-desierto-adversidad-tendremos-mas-garra.html",
-       "source": "La Vanguardia"
-      },
-      {
-       "title": "Armengol pide realizar una oposición ejemplar frente al perfil “radical” del PP con Álvarez de Toledo",
-       "url": "https://elpais.com/espana/2026-12-22/armengol-pide-realizar-una-oposicion-ejemplar-frente-al-perfil-radical-del-pp-con-alvarez-de-toledo.html",
-       "source": "EL PAÍS"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "constitucion de las cortes",
-     "traffic": "1000+",
-     "url": "https://www.abc.es/espana/constitucion-cortes-formacion-nuevo-congreso-senado-directo-20261223091839-di.html",
-     "news": [
-      {
-       "title": "Constitución de las Cortes y formación del nuevo Congreso y Senado, en directo: últimas noticias del inicio...",
-       "url": "https://www.abc.es/espana/constitucion-cortes-formacion-nuevo-congreso-senado-directo-20261223091839-di.html",
-       "source": "ABC"
-      },
-      {
-       "title": "Constitución de las Cortes, en directo | Última hora de la XVI legislatura con la elección de las Mesas del Congreso y el Senado",
-       "url": "https://www.lavanguardia.com/politica/20261223/11715406/constitucion-cortes-generales-presidencia-congreso-ultima-hora-hoy-en-directo.html",
-       "source": "La Vanguardia"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "gobierno de españa",
-     "traffic": "1000+",
-     "url": "https://elpais.com/espana/2026-12-22/el-pp-rompe-el-cordon-sanitario-a-vox-en-ceuta-y-allana-el-camino-al-pacto-de-gobierno-en-espana.html",
-     "news": [
-      {
-       "title": "El PP rompe el cordón sanitario a Vox en Ceuta y allana el camino al pacto de Gobierno en España",
-       "url": "https://elpais.com/espana/2026-12-22/el-pp-rompe-el-cordon-sanitario-a-vox-en-ceuta-y-allana-el-camino-al-pacto-de-gobierno-en-espana.html",
-       "source": "EL PAÍS"
-      },
-      {
-       "title": "PP y Vox: dos ideas de Europa",
-       "url": "https://www.elmundo.es/opinion/2026/12/22/6b290fe0fdddff13268b4599.html",
-       "source": "El Mundo"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "eliminado masterchef profissionais",
-     "traffic": "1000+",
-     "url": "https://vejasp.abril.com.br/coluna/arnaldo-lorencato/masterchef-profissionais-chefs-sem-panela-estudantes-no-fogao-e-um-natal-de-arroz-duro/",
-     "news": [
-      {
-       "title": "MasterChef Profissionais: chefs sem panela, estudantes no fogão e um Natal de arroz duro",
-       "url": "https://vejasp.abril.com.br/coluna/arnaldo-lorencato/masterchef-profissionais-chefs-sem-panela-estudantes-no-fogao-e-um-natal-de-arroz-duro/",
-       "source": "VEJA SÃO PAULO"
-      },
-      {
-       "title": "MasterChef desta terça-feira (22): assista ao vivo na Band",
-       "url": "https://www.band.com.br/entretenimento/realities/masterchef/masterchef-desta-terca-feira-22-assista-ao-vivo-na-band",
-       "source": "Band"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "clima hoy",
-     "traffic": "1000+",
-     "url": "https://www.lanacion.com.ar/clima/tucuman/clima-en-san-miguel-de-tucuman-hoy-cual-es-el-pronostico-del-tiempo-para-el-23-de-diciembre-de-2026-nid22122026/",
-     "news": [
-      {
-       "title": "Clima en San Miguel de Tucumán hoy: cuál es el pronóstico del tiempo para el 23 de diciembre de 2026",
-       "url": "https://www.lanacion.com.ar/clima/tucuman/clima-en-san-miguel-de-tucuman-hoy-cual-es-el-pronostico-del-tiempo-para-el-23-de-diciembre-de-2026-nid22122026/",
-       "source": "La Nación"
-      },
-      {
-       "title": "Clima hoy en Tucumán, el pronóstico del tiempo para este 23 diciembre 2026",
-       "url": "https://www.infocampo.com.ar/clima-hoy-en-tucuman-el-pronostico-del-tiempo-para-este-23-diciembre-2026/",
-       "source": "Infocampo"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "export",
-     "traffic": "1000+",
-     "url": "https://fortune.com/2026/12/22/nvidias-300-billion-day-meets-a-331-0-vote-and-a-156-billion-dip-tech-chips-geopolitics-china/",
-     "news": [
-      {
-       "title": "Nvidia’s $300 billion day meets a 331-0 vote — and a $150 billion dip",
-       "url": "https://fortune.com/2026/12/22/nvidias-300-billion-day-meets-a-331-0-vote-and-a-156-billion-dip-tech-chips-geopolitics-china/",
-       "source": "Fortune"
-      },
-      {
-       "title": "Why new US chip controls will be all but impossible to enforce",
-       "url": "https://www.yahoo.com/news/world/articles/why-us-chip-controls-impossible-095705389.html",
-       "source": "Yahoo"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "weather edinburgh",
-     "traffic": "1000+",
-     "url": "https://www.bbc.co.uk/weather/articles/ck300l8rm0reo",
-     "news": [
-      {
-       "title": "Exceptionally mild weather could break Christmas temperature records",
-       "url": "https://www.bbc.co.uk/weather/articles/ck300l8rm0reo",
-       "source": "BBC"
-      },
-      {
-       "title": "Temperatures could break century-old record on Christmas Day",
-       "url": "https://news.sky.com/story/wet-and-windy-start-to-week-expected-while-christmas-day-somewhat-uncertain-met-office-says-13625970",
-       "source": "Sky News"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "coronavirus mers cov",
-     "traffic": "500+",
-     "url": "https://www.reforma.com/que-debes-sobre-el-coronavirus-mers-en-china/ar3337646",
-     "news": [
-      {
-       "title": "Qué debes sobre el coronavirus MERS en China",
-       "url": "https://www.reforma.com/que-debes-sobre-el-coronavirus-mers-en-china/ar3337646",
-       "source": "Reforma"
-      },
-      {
-       "title": "¿Una nueva pandemia? Doctor Alejandro Macías analiza casos de MERS en China",
-       "url": "https://www.eluniversal.com.mx/mundo/una-nueva-pandemia-doctor-alejandro-macias-analiza-casos-de-mers-en-china-esto-dijo-sobre-mexico/",
+       "title": "¿Cómo tomar la mejor foto de la Superluna con tu celular?; trucos clave para iPhone, Samsung y Xiaomi",
+       "url": "https://www.eluniversal.com.mx/tendencias/como-tomar-la-mejor-foto-de-la-superluna-con-tu-celular-trucos-clave-para-iphone-samsung-y-xiaomi/",
        "source": "El Universal"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "sorteos lotería nacional",
-     "traffic": "500+",
-     "url": "https://www.marca.com/mx/actualidad/loteria/2026/12/22/resultados-melate-retro-1697-numeros-ganadores-martes-22-diciembre-2026.html",
+     "title": "isabel perelló",
+     "traffic": "2000+",
+     "url": "https://www.libertaddigital.com/espana/2026-12-24/marlaska-presiona-a-perello-para-entrar-en-el-gabinete-de-la-sala-del-supremo-que-decidiria-la-imputacion-de-sanchez-7508805/",
      "news": [
       {
-       "title": "Resultados Melate Retro 1697: Números ganadores del martes 22 de diciembre 2026",
-       "url": "https://www.marca.com/mx/actualidad/loteria/2026/12/22/resultados-melate-retro-1697-numeros-ganadores-martes-22-diciembre-2026.html",
+       "title": "Marlaska presiona a Perelló para entrar en el Gabinete de la Sala del Supremo que decidiría la imputación de Sánchez",
+       "url": "https://www.libertaddigital.com/espana/2026-12-24/marlaska-presiona-a-perello-para-entrar-en-el-gabinete-de-la-sala-del-supremo-que-decidiria-la-imputacion-de-sanchez-7508805/",
+       "source": "Libertad Digital"
+      },
+      {
+       "title": "Marlaska presiona para entrar en el Gabinete Penal del Supremo",
+       "url": "https://beritajejaring.co.id/es/marlaska-gabinete-penal-supremo",
+       "source": "BeritaJejaring.co.id"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "road conditions mn",
+     "traffic": "1000+",
+     "url": "https://www.fox9.com/live-blog/news/minnesota-weather-winter-storm-dec-23-2026",
+     "news": [
+      {
+       "title": "Live updates on Minnesota weather: Snow emergencies, road conditions, blizzard warning",
+       "url": "https://www.fox9.com/live-blog/news/minnesota-weather-winter-storm-dec-23-2026",
+       "source": "FOX 9 Minneapolis-St. Paul"
+      },
+      {
+       "title": "Minnesota's 1st major winter storm underway: Latest forecast, travel impacts and more",
+       "url": "https://www.cbsnews.com/minnesota/live-updates/minnesota-weather-winter-storm-dec-23-2026/",
+       "source": "CBS News"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "vanessa kirby",
+     "traffic": "1000+",
+     "url": "https://www.yahoo.com/lifestyle/videos/vanessa-kirby-crown-motherhood-marvel-180000835.html",
+     "news": [
+      {
+       "title": "Vanessa Kirby: From 'The Crown' to Motherhood in Marvel",
+       "url": "https://www.yahoo.com/lifestyle/videos/vanessa-kirby-crown-motherhood-marvel-180000835.html",
+       "source": "Yahoo"
+      },
+      {
+       "title": "Vanessa Kirby Movies and TV Shows, and Where to Watch Each",
+       "url": "https://adigitalboom.com/culture/vanessa-kirby-movies-and-tv-shows/",
+       "source": "Digital Boom"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "charlie sheen",
+     "traffic": "1000+",
+     "url": "https://ew.com/jennifer-grey-so-sick-of-being-asked-about-famous-costar-12411346",
+     "news": [
+      {
+       "title": "Jennifer Grey admits she got ‘so sick’ of being asked about this famous costar",
+       "url": "https://ew.com/jennifer-grey-so-sick-of-being-asked-about-famous-costar-12411346",
+       "source": "Entertainment Weekly"
+      },
+      {
+       "title": "Jennifer Grey reveals which of her A-list co-stars she’s ‘so sick’ of being asked about",
+       "url": "https://pagesix.com/2026/12/23/celebrity-news/jennifer-grey-reveals-which-co-star-shes-sick-of-being-asked-about/",
+       "source": "Page Six"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "michael olise",
+     "traffic": "1000+",
+     "url": "https://www.marca.com/futbol/real-madrid/2026/12/24/alemania-ponen-fecha-fichaje-olise-real-madrid.html",
+     "news": [
+      {
+       "title": "En Alemania ponen fecha al fichaje de Olise por el Real Madrid",
+       "url": "https://www.marca.com/futbol/real-madrid/2026/12/24/alemania-ponen-fecha-fichaje-olise-real-madrid.html",
        "source": "MARCA"
       },
       {
-       "title": "Resultados del sorteo Melate Retro de Pronósticos, hoy 22 de diciembre",
-       "url": "https://www.debate.com.mx/economia/resultados-del-sorteo-melate-retro-de-pronosticos-hoy-22-de-diciembre-20261222-0203.html",
+       "title": "'Sky Sports' da por hecho el fichaje de Olise por el Real Madrid: \"Cuestión de tiempo\"",
+       "url": "https://www.sport.es/es/noticias/real-madrid/sky-sports-da-hecho-fichaje-137803290",
+       "source": "SPORT"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "mercado",
+     "traffic": "1000+",
+     "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/23/mercado-da-bola-principais-novidades-hoje-quarta-feira-2312.ghtm",
+     "news": [
+      {
+       "title": "Mercado: técnico no Bota, novidades no São Paulo e renovação de 'Vingador'",
+       "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/23/mercado-da-bola-principais-novidades-hoje-quarta-feira-2312.ghtm",
+       "source": "UOL"
+      },
+      {
+       "title": "Botafogo anuncia contratação de técnico Paulo Pezzolano",
+       "url": "https://oglobo.globo.com/esportes/futebol/botafogo/noticia/2026/12/23/botafogo-anuncia-contratacao-de-paulo-pezzolano.ghtml",
+       "source": "O GLOBO"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "quini 6 tu jugada",
+     "traffic": "1000+",
+     "url": "https://www.lacapital.com.ar/informacion-general/un-ganador-del-quini-6-festeja-navidad-tres-mil-millones-pesos-n10299314.html",
+     "news": [
+      {
+       "title": "Un ganador del Quini 6 festeja Navidad con tres mil millones de pesos",
+       "url": "https://www.lacapital.com.ar/informacion-general/un-ganador-del-quini-6-festeja-navidad-tres-mil-millones-pesos-n10299314.html",
+       "source": "La Capital"
+      },
+      {
+       "title": "QUINI 6 de HOY: sorteo, controlar cartón y los resultados del miércoles 23 de diciembre",
+       "url": "https://www.tycsports.com/interes-general/quini-6-de-hoy-sorteo-controlar-carton-y-los-resultados-del-miercoles-23-de-diciembre-id776190.html",
+       "source": "TyC Sports"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "automovilismo",
+     "traffic": "1000+",
+     "url": "https://www.infobae.com/deportes/2026/12/24/dolor-en-el-automovilismo-murio-a-los-27-anos-ricardo-degoumois-expiloto-de-tc-pista-y-tc-mouras/",
+     "news": [
+      {
+       "title": "Dolor en el automovilismo: murió a los 27 años Ricardo Degoumois, expiloto de TC Pista y TC Mouras",
+       "url": "https://www.infobae.com/deportes/2026/12/24/dolor-en-el-automovilismo-murio-a-los-27-anos-ricardo-degoumois-expiloto-de-tc-pista-y-tc-mouras/",
+       "source": "Infobae"
+      },
+      {
+       "title": "Conmoción en el automovilismo: murió el expiloto de TC Pista Ricardo Degoumois a los 27 años",
+       "url": "https://www.lanueva.com/puntaalta/nota/2026-12-23-17-1-0-conmocion-en-el-automovilismo-murio-el-expiloto-de-tc-pista-ricardo-degoumois-a-los-27-anos",
+       "source": "La Nueva Provincia"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "morrisons car park rules change",
+     "traffic": "1000+",
+     "url": "https://www.express.co.uk/life-style/cars/2276763/morrisons-introduces-blue-badge-rule",
+     "news": [
+      {
+       "title": "Morrisons introduces Blue Badge rule change at all UK supermarkets",
+       "url": "https://www.express.co.uk/life-style/cars/2276763/morrisons-introduces-blue-badge-rule",
+       "source": "Daily Express"
+      },
+      {
+       "title": "Driving home for Christmas? New parking rules take effect",
+       "url": "https://www.gov.uk/government/news/driving-home-for-christmas-new-parking-rules-take-effect",
+       "source": "GOV.UK"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "clima mexicali",
+     "traffic": "500+",
+     "url": "https://oem.com.mx/lavozdelafrontera/local/sensacion-termica-llegara-a-los-0-grados-centigrados-en-mexicali-advierte-proteccion-civil-33695116",
+     "news": [
+      {
+       "title": "Sensación térmica llegará a los 0 grados centígrados en Mexicali, advierte Protección Civil",
+       "url": "https://oem.com.mx/lavozdelafrontera/local/sensacion-termica-llegara-a-los-0-grados-centigrados-en-mexicali-advierte-proteccion-civil-33695116",
+       "source": "El Sol de México"
+      },
+      {
+       "title": "Pronóstico del clima en Mexicali hoy 23 de diciembre de 2026",
+       "url": "https://www.debate.com.mx/clima/pronostico-del-clima-en-mexicali-hoy-23-de-diciembre-de-2026-20261223-0016.html",
        "source": "Debate"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "álvaro benito",
+     "title": "desayuno",
      "traffic": "500+",
-     "url": "https://www.marca.com/futbol/real-madrid/2026/12/23/alvaro-benito-le-pone-nombre-unico-inconveniente-real-madrid.html",
+     "url": "https://okdiario.com/cool/famosos/maximo-huerta-escritor-55-anos-desayuno-par-rebanadas-pan-hogaza-chorro-aceite-oliva-virgen-extra-21457874",
      "news": [
       {
-       "title": "Álvaro Benito le pone nombre al \"único inconveniente del Real Madrid\"",
-       "url": "https://www.marca.com/futbol/real-madrid/2026/12/23/alvaro-benito-le-pone-nombre-unico-inconveniente-real-madrid.html",
-       "source": "MARCA"
+       "title": "Máximo Huerta, escritor de 55 años: «Desayuno un par de rebanadas de pan de hogaza con un chorro de aceite ...",
+       "url": "https://okdiario.com/cool/famosos/maximo-huerta-escritor-55-anos-desayuno-par-rebanadas-pan-hogaza-chorro-aceite-oliva-virgen-extra-21457874",
+       "source": "OkDiario"
       },
       {
-       "title": "El gran problema de Mourinho es el Barcelona",
-       "url": "https://elpais.com/deportes/futbol/2026-12-22/el-gran-problema-de-mourinho-es-el-barcelona.html",
-       "source": "EL PAÍS"
+       "title": "Máximo Huerta, 55 años: \"Desayuno un par de rebanadas de pan de hogaza con un chorro de aceite de oliva virgen extra y un café con leche sin lactosa\"",
+       "url": "https://www.thewatmag.com/politica/maximo-huerta-55-anos-desayuno-par-rebanadas-pan-hogaza-chorro-aceite-oliva-virgen-extra-cafe-leche-lactosa",
+       "source": "WATmag"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "mato grosso",
+     "title": "diésel",
      "traffic": "500+",
-     "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/22/chuva-provoca-estragos-em-mais-de-80percent-das-cidades-do-mato-grosso-do-sul-duas-pessoas-estao-desaparecidas.ghtml",
+     "url": "https://elpais.com/economia/2026-12-24/el-precio-de-la-gasolina-y-del-diesel-siguen-su-tendencia-a-la-baja-en-plena-temporada-de-fiestas.html",
      "news": [
       {
-       "title": "Chuva provoca estragos em mais de 80% das cidades do Mato Grosso do Sul; duas pessoas estão desaparecidas",
-       "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/22/chuva-provoca-estragos-em-mais-de-80percent-das-cidades-do-mato-grosso-do-sul-duas-pessoas-estao-desaparecidas.ghtml",
-       "source": "G1"
+       "title": "El precio de la gasolina y del diésel siguen su tendencia a la baja en plena temporada de fiestas",
+       "url": "https://elpais.com/economia/2026-12-24/el-precio-de-la-gasolina-y-del-diesel-siguen-su-tendencia-a-la-baja-en-plena-temporada-de-fiestas.html",
+       "source": "EL PAÍS"
       },
       {
-       "title": "Bombeiros buscam dois desaparecidos após chuvas em Mato Grosso do Sul",
-       "url": "https://g1.globo.com/jornal-da-globo/video/bombeiros-buscam-dois-desaparecidos-apos-chuvas-em-mato-grosso-do-sul-15357651.ghtml",
-       "source": "G1"
+       "title": "Papá Noel trae el diésel más barato del año: su precio despide 2026 en mínimos y en enero mantiene las rebajas",
+       "url": "https://www.elespanol.com/invertia/empresas/energia/20261224/papa-noel-trae-diesel-barato-ano-precio-despide-minimos-enero-mantiene-rebajas/1003744505918_0.html",
+       "source": "El Español"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "frases de feliz natal",
+     "traffic": "500+",
+     "url": "https://economia.uol.com.br/noticias/redacao/2026/12/23/mensagem-corporativa-de-natal-41-frases-perfeitas-para-usar.ghtm",
+     "news": [
+      {
+       "title": "Mensagem corporativa de Natal: 41 frases perfeitas para usar",
+       "url": "https://economia.uol.com.br/noticias/redacao/2026/12/23/mensagem-corporativa-de-natal-41-frases-perfeitas-para-usar.ghtm",
+       "source": "UOL Economia"
+      },
+      {
+       "title": "14 lindas mensagens de Natal para emocionar quem você ama pelo WhatsApp",
+       "url": "https://claudia.abril.com.br/lifestyle/mensagens-feliz-natal-imagens-whatsapp/",
+       "source": "CLAUDIA - o sentido feminino"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "robinho",
+     "title": "bet365",
      "traffic": "500+",
-     "url": "https://g1.globo.com/sp/piracicaba-regiao/noticia/2026/12/23/com-robinho-na-lista-de-beneficiados-na-regiao-de-piracicaba-saidinha-de-presos-comeca-nesta-quarta.ghtml",
+     "url": "https://www.bbc.com/sport/boxing/articles/c8933y353ygxo",
      "news": [
       {
-       "title": "Com Robinho na lista de beneficiados na região de Piracicaba, saidinha de presos começa nesta quarta",
-       "url": "https://g1.globo.com/sp/piracicaba-regiao/noticia/2026/12/23/com-robinho-na-lista-de-beneficiados-na-regiao-de-piracicaba-saidinha-de-presos-comeca-nesta-quarta.ghtml",
-       "source": "G1"
-      },
-      {
-       "title": "Saidão de Natal libera 1.521 presidiários no DF entre 23 e 28 de dezembro",
-       "url": "https://www.metropoles.com/distrito-federal/na-mira/saidao-de-natal-libera-1-521-presidiarios-no-df-entre-23-e-28-de-dezembro",
-       "source": "Metrópoles"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "tiempo en rosario",
-     "traffic": "500+",
-     "url": "https://www.lacapital.com.ar/la-ciudad/el-tiempo-rosario-alerta-amarillo-el-miercoles-y-tambien-el-jueves-n10299100.html",
-     "news": [
-      {
-       "title": "El tiempo en Rosario: alerta amarillo para el miércoles y también el jueves",
-       "url": "https://www.lacapital.com.ar/la-ciudad/el-tiempo-rosario-alerta-amarillo-el-miercoles-y-tambien-el-jueves-n10299100.html",
-       "source": "La Capital"
-      },
-      {
-       "title": "Santa Fe: rige una alerta amarilla por tormentas y el SMN anticipa cómo seguirá el tiempo",
-       "url": "https://www.ellitoral.com/area-metropolitana/santafe-alertaamarilla-tormentas-smn-serviciometeorologiconacional-pronostico_0_8Hlg9Nipk9.html",
-       "source": "El Litoral"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "emmerdale",
-     "traffic": "500+",
-     "url": "https://www.thesun.co.uk/tv/41481301/coronation-street-christmas-schedule-itv/",
-     "news": [
-      {
-       "title": "When is Coronation Street on this week? ITV soap schedule and what time the Christmas special is on",
-       "url": "https://www.thesun.co.uk/tv/41481301/coronation-street-christmas-schedule-itv/",
-       "source": "The Sun"
-      },
-      {
-       "title": "ITV confirms schedule changes for Coronation Street and Emmerdale tonight",
-       "url": "https://www.liverpoolecho.co.uk/news/tv/itv-confirms-schedule-changes-coronation-35089260",
-       "source": "Liverpool Echo"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "ps4",
-     "traffic": "200+",
-     "url": "https://screenrant.com/playstation-5-free-golf-game-no-ps-plus-required/",
-     "news": [
-      {
-       "title": "PlayStation 5 Gamers Can Grab A New Free-To-Play Game Now Without PS Plus",
-       "url": "https://screenrant.com/playstation-5-free-golf-game-no-ps-plus-required/",
-       "source": "ScreenRant"
-      },
-      {
-       "title": "PS Store Adds Batch of Free PS5, PS4 Games Ahead of Holiday",
-       "url": "https://www.playstationlifestyle.net/2026/12/22/free-ps5-ps4-games-ps-store-december-22-2026",
-       "source": "PlayStation LifeStyle"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "grindr",
-     "traffic": "200+",
-     "url": "https://www.bbc.com/news/articles/cjqllvyeql4yo",
-     "news": [
-      {
-       "title": "Sixth man jailed for sexual abuse of Joanne Young",
-       "url": "https://www.bbc.com/news/articles/cjqllvyeql4yo",
+       "title": "Doumbe charges Paul at chaotic weigh-in",
+       "url": "https://www.bbc.com/sport/boxing/articles/c8933y353ygxo",
        "source": "BBC"
       },
       {
-       "title": "Joanne Young praised for 'remarkable' volunteering during court case",
-       "url": "https://www.yahoo.com/news/us/articles/joanne-young-praised-remarkable-volunteering-093435134.html",
-       "source": "Yahoo"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "earthquake today",
-     "traffic": "200+",
-     "url": "https://patch.com/california/lakeelsinore-wildomar/early-morning-quake-rocks-socal-did-you-feel-it",
-     "news": [
-      {
-       "title": "Early Morning Quake Rocks Inland Empire: Did You Feel It?",
-       "url": "https://patch.com/california/lakeelsinore-wildomar/early-morning-quake-rocks-socal-did-you-feel-it",
-       "source": "Patch"
-      },
-      {
-       "title": "2 earthquakes, magnitude 3.1 and 3.4, hit California",
-       "url": "https://www.usatoday.com/story/news/nation/2026/12/22/earthquake-ontario-california/93344559007/",
+       "title": "Jake Paul returns to boxing after broken jaw. Is he ready?",
+       "url": "https://www.usatoday.com/story/sports/boxing/2026/12/24/jake-paul-returns-to-boxing-after-broken-jaw-suffered-in-joshua-ko/93363452007/",
        "source": "USA Today"
       }
      ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "tribunal rulings lower landlord rents",
+     "traffic": "500+",
+     "url": "https://www.telegraph.co.uk/money/property/buy-to-let/judges-force-landlords-cut-rent-far-below-market-rate/",
+     "news": [
+      {
+       "title": "Judges force landlords to slash rents far below market rate",
+       "url": "https://www.telegraph.co.uk/money/property/buy-to-let/judges-force-landlords-cut-rent-far-below-market-rate/",
+       "source": "The Telegraph"
+      },
+      {
+       "title": "Judges force landlords to slash rents far below market rate",
+       "url": "https://www.aol.com/articles/judges-force-landlords-slash-rents-090000000.html",
+       "source": "AOL.com"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "pittsburgh weather",
+     "traffic": "200+",
+     "url": "https://www.post-gazette.com/weather/pittsburgh-weather-holiday-travel-PU226YGBRVHHNAOJHWEG5XAV7Q/",
+     "news": [
+      {
+       "title": "A cross-country storm could snarl Christmas travel. How will Pittsburgh be affected?",
+       "url": "https://www.post-gazette.com/weather/pittsburgh-weather-holiday-travel-PU226YGBRVHHNAOJHWEG5XAV7Q/",
+       "source": "Pittsburgh Post-Gazette"
+      },
+      {
+       "title": "Impact Day: Early morning thunder, falling temperatures",
+       "url": "https://www.wtae.com/article/impact-day-early-morning-thunder-falling-temperatures/74788543",
+       "source": "WTAE"
+      }
+     ],
      "geo": "EE.UU."
     },
     {
-     "title": "desalojo",
+     "title": "history",
      "traffic": "200+",
-     "url": "https://www.telemadrid.es/noticias/madrid/desalojo-discoteca-calle-barcelo-madrid-exceso-aforo_1_2890472.html",
+     "url": "https://www.baltimoresun.com/2026/12/24/today-in-history-december-24-2026/",
      "news": [
       {
-       "title": "Desalojo de madrugada en una discoteca del centro de Madrid tras varios altercados y denuncias por exceso de aforo",
-       "url": "https://www.telemadrid.es/noticias/madrid/desalojo-discoteca-calle-barcelo-madrid-exceso-aforo_1_2890472.html",
-       "source": "Telemadrid"
+       "title": "Today in History: December 24, 2026",
+       "url": "https://www.baltimoresun.com/2026/12/24/today-in-history-december-24-2026/",
+       "source": "Baltimore Sun"
       },
       {
-       "title": "Desalojada de madrugada la sala But por exceso de aforo",
-       "url": "https://www.ultimahora.es/noticias/comunidades/2026/12/23/2775725/desalojada-madrugada-sala-but-por-exceso-aforo.html",
-       "source": "Ultima Hora"
+       "title": "Tolerating War, Peace and the Christmas Truce of 1914",
+       "url": "https://www.counterpunch.org/2026/12/23/tolerating-war-peace-and-the-christmas-truce-of-1914/",
+       "source": "CounterPunch.org"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "power outage near me",
+     "traffic": "200+",
+     "url": "https://www.fox5vegas.com/2026/12/21/mylar-balloon-hits-power-lines-ignites-pole-causes-outage-spring-mountain-road/",
+     "news": [
+      {
+       "title": "Mylar balloon hits power lines, ignites pole and causes outage on Spring Mountain Road",
+       "url": "https://www.fox5vegas.com/2026/12/21/mylar-balloon-hits-power-lines-ignites-pole-causes-outage-spring-mountain-road/",
+       "source": "FOX5 Vegas"
+      },
+      {
+       "title": "Mylar balloon blamed for outage that left 1,500 customers, Fashion Show Mall without power",
+       "url": "https://www.ktnv.com/news/mylar-balloon-blamed-for-outage-that-left-1-500-customers-fashion-show-mall-without-power",
+       "source": "KTNV Las Vegas"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "24 de diciembre",
+     "traffic": "200+",
+     "url": "https://www.ambito.com/mexico/informacion-general/tormenta-nochebuena-llega-4-estados-mexico-hoy-jueves-24-diciembre-2026-que-entidades-habra-lluvias-intensas-granizo-n6359212",
+     "news": [
+      {
+       "title": "Tormenta de Nochebuena llega a 4 estados de México hoy, jueves 24 de diciembre 2026: en qué entidades habrá lluvias intensas con granizo",
+       "url": "https://www.ambito.com/mexico/informacion-general/tormenta-nochebuena-llega-4-estados-mexico-hoy-jueves-24-diciembre-2026-que-entidades-habra-lluvias-intensas-granizo-n6359212",
+       "source": "Ambito"
+      },
+      {
+       "title": "Así estará el clima hoy en CDMX",
+       "url": "https://www.eluniversal.com.mx/metropoli/asi-estara-el-clima-hoy-en-cdmx-pronostican-ambiente-caluroso-2/",
+       "source": "El Universal"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "que se celebra el 24 de diciembre",
+     "traffic": "200+",
+     "url": "https://www.univision.com/shows/primer-impacto/conoce-el-santo-que-se-conmemora-hoy-jueves-24-de-diciembre",
+     "news": [
+      {
+       "title": "Descubre a quién tienes que felicitar hoy con el santoral de este jueves 24 de diciembre",
+       "url": "https://www.univision.com/shows/primer-impacto/conoce-el-santo-que-se-conmemora-hoy-jueves-24-de-diciembre",
+       "source": "Univision"
+      },
+      {
+       "title": "Qué santo se celebra hoy 24 de diciembre: Santa Tarsila y su oración para la serenidad",
+       "url": "https://www.excelsior.com.mx/cultura/que-santo-celebra-hoy-24-diciembre-santa-tarsila-y-oracion-para-serenidad",
+       "source": "Excélsior"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "clima los mochis",
+     "traffic": "200+",
+     "url": "https://www.debate.com.mx/clima/pronostico-del-clima-en-los-mochis-hoy-23-de-diciembre-de-2026-20261223-0014.html",
+     "news": [
+      {
+       "title": "Pronóstico del clima en Los Mochis hoy 23 de diciembre de 2026",
+       "url": "https://www.debate.com.mx/clima/pronostico-del-clima-en-los-mochis-hoy-23-de-diciembre-de-2026-20261223-0014.html",
+       "source": "Debate"
+      },
+      {
+       "title": "Clima en Los Mochis: pronostican lluvias ligeras y fuertes rachas de viento para este martes 22 de diciembre",
+       "url": "https://www.luznoticias.mx/2026-12-22/sinaloa/clima-en-los-mochis-pronostican-lluvias-ligeras-y-fuertes-rachas-de-viento-para-este-martes-22-de-diciembre/320316",
+       "source": "Luz Noticias"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "partido popular",
+     "traffic": "200+",
+     "url": "https://www.eldebate.com/espana/20261224/pp-abandona-pleno-berriozar-navarra-censura-alcalde-bildu-portavoz_495058.html",
+     "news": [
+      {
+       "title": "El PP abandona el pleno de Berriozar (Navarra) tras la censura del alcalde de Bildu a su portavoz",
+       "url": "https://www.eldebate.com/espana/20261224/pp-abandona-pleno-berriozar-navarra-censura-alcalde-bildu-portavoz_495058.html",
+       "source": "El Debate"
+      },
+      {
+       "title": "EH Bildu impide al PP intervenir en el pleno de Berriozar y sus concejales abandonan la sesión: \"No nos van a quitar la voz\"",
+       "url": "https://navarra.okdiario.com/navarra/eh-bildu-impide-pp-intervenir-pleno-berriozar-nos-podran-quitar-palabra-pleno-nos-van-quitar-voz/20261224093412672248.html",
+       "source": "Navarra.com"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "pegadinha",
+     "title": "josué caicedo",
      "traffic": "200+",
-     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/23/jovens-que-viralizaram-com-pegadinha-com-policial-mineira-em-trem-de-sp-dizem-que-so-querem-fazer-as-pessoas-sorrirem-e-sair-da-favela.ghtml",
+     "url": "https://www.sport.es/es/noticias/barca/ecuador-dan-hecho-fichaje-caicedo-137806944",
      "news": [
       {
-       "title": "Jovens que viralizaram com pegadinha com policial mineira em trem de SP dizem que só querem 'fazer as pessoas sorrirem e sair da favela'",
-       "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/23/jovens-que-viralizaram-com-pegadinha-com-policial-mineira-em-trem-de-sp-dizem-que-so-querem-fazer-as-pessoas-sorrirem-e-sair-da-favela.ghtml",
-       "source": "G1"
+       "title": "En Ecuador dan por hecho el fichaje de Caicedo por el Barça",
+       "url": "https://www.sport.es/es/noticias/barca/ecuador-dan-hecho-fichaje-caicedo-137806944",
+       "source": "SPORT"
       },
       {
-       "title": "Policial mineira repreende influenciador por falso assalto no metrô de SP",
-       "url": "https://www.metropoles.com/minas-gerais/policial-mineira-repreende-influenciador-por-falso-assalto-no-metro-de-sp",
-       "source": "Metrópoles"
+       "title": "Josue Caicedo recuperado de su lesion y el FC Barcelona esta listo para ejecutar su compra",
+       "url": "https://www.futbolecuador.com/site/noticia/josue-caicedo-recuperado-de-su-lesion-y-el-fc-barcelona-esta-listo-para-ejecutar-su-compra/172933",
+       "source": "futbolecuador.com"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "gildas",
+     "traffic": "200+",
+     "url": "https://elfarodeceuta.es/actualidad/tardebuena-cenas-familiares-planes-nochebuena-ceuta/",
+     "news": [
+      {
+       "title": "La ‘tardebuena’ y las cenas familiares marcan los planes de la Nochebuena en Ceuta",
+       "url": "https://elfarodeceuta.es/actualidad/tardebuena-cenas-familiares-planes-nochebuena-ceuta/",
+       "source": "El Faro de Ceuta"
+      },
+      {
+       "title": "NAVIDAD: Colas, prisas y buen marisco en el Mercado antes de la cena de Nochebuena",
+       "url": "https://www.elpueblodeceuta.es/sec/sociedad/colas-prisas-buen-marisco-mercado_1_1204841.html",
+       "source": "El Pueblo de Ceuta"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "humberto morais",
+     "traffic": "200+",
+     "url": "https://noticiasdatv.uol.com.br/noticia/novelas/nao-basta-ser-pai-aroldo-surta-ao-descobrir-que-tera-de-pagar-pensao-em-por-voce-161158",
+     "news": [
+      {
+       "title": "Não basta ser pai: Aroldo surta ao descobrir que terá de pagar pensão em Por Você",
+       "url": "https://noticiasdatv.uol.com.br/noticia/novelas/nao-basta-ser-pai-aroldo-surta-ao-descobrir-que-tera-de-pagar-pensao-em-por-voce-161158",
+       "source": "Notícias da TV"
+      },
+      {
+       "title": "Por Você: Bela dá tapa na cara de Aroldo após ele colocar a paternidade de Samuca em dúvida",
+       "url": "https://gshow.globo.com/novelas/por-voce/vem-por-ai/noticia/por-voce-bela-da-tapa-na-cara-de-aroldo-apos-ele-colocar-a-paternidade-de-samuca-em-duvida.ghtml",
+       "source": "Gshow"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "estado de inundación cerca de río paraná",
+     "title": "os bancos abrem dia 24 de dezembro",
      "traffic": "200+",
-     "url": "https://trends.google.com/trending?geo=AR",
-     "news": [],
-     "geo": "Argentina"
-    },
-    {
-     "title": "paro de colectivos en córdoba",
-     "traffic": "200+",
-     "url": "https://eldoce.tv/politica/2026/12/23/uta-lanzo-un-paro-que-afectara-a-todas-las-lineas-de-coniferal-los-motivos-de-la-medida-de-fuerza/",
+     "url": "https://www1.folha.uol.com.br/mercado/2026/12/bancos-terao-horario-especial-no-natal-e-no-ano-novo-veja-como-ficam-os-pagamentos.shtml",
      "news": [
       {
-       "title": "UTA lanzó un paro que afectará a todas las líneas de Coniferal: los motivos de la medida de fuerza",
-       "url": "https://eldoce.tv/politica/2026/12/23/uta-lanzo-un-paro-que-afectara-a-todas-las-lineas-de-coniferal-los-motivos-de-la-medida-de-fuerza/",
-       "source": "eldoce"
+       "title": "Bancos terão horário especial no Natal e no Ano-Novo; veja como ficam os pagamentos",
+       "url": "https://www1.folha.uol.com.br/mercado/2026/12/bancos-terao-horario-especial-no-natal-e-no-ano-novo-veja-como-ficam-os-pagamentos.shtml",
+       "source": "Folha de S.Paulo"
       },
       {
-       "title": "Paro de colectivos en Córdoba: qué líneas estarán afectadas este miércoles",
-       "url": "https://viapais.com.ar/cordoba/paro-colectivos-cordoba-uta-anuncio-medida-fuerza-miercoles_0_ZGtdt63Baz.html",
-       "source": "Vía País"
+       "title": "Natal 2026: veja o que funciona e o que terá atendimento suspenso no dia 25 de dezembro",
+       "url": "https://cbn.globo.com/brasil/noticia/2026/12/24/natal-2026-veja-o-que-funciona-e-o-que-tera-atendimento-suspenso-no-dia-25-de-dezembro.ghtml",
+       "source": "CBN"
       }
      ],
-     "geo": "Argentina"
+     "geo": "Brasil"
     },
     {
-     "title": "tiempo de hoy",
+     "title": "gaziantep fk x balıkesirspor",
      "traffic": "200+",
-     "url": "https://www.lanacion.com.ar/clima/la-pampa/clima-en-santa-rosa-hoy-cual-es-el-pronostico-del-tiempo-para-el-23-de-diciembre-de-2026-nid22122026/",
+     "url": "https://www.aspor.com.tr/turkiye-kupasi/2026/12/24/gaziantep-fk-balikesirspor-canli-izle-ziraat-turkiye-kupasi-a-spor-canli-yayin",
      "news": [
       {
-       "title": "Clima en Santa Rosa hoy: cuál es el pronóstico del tiempo para el 23 de diciembre de 2026",
-       "url": "https://www.lanacion.com.ar/clima/la-pampa/clima-en-santa-rosa-hoy-cual-es-el-pronostico-del-tiempo-para-el-23-de-diciembre-de-2026-nid22122026/",
+       "title": "Gaziantep FK - Balıkesirspor CANLI İZLE | Ziraat Türkiye Kupası A SPOR CANLI YAYIN",
+       "url": "https://www.aspor.com.tr/turkiye-kupasi/2026/12/24/gaziantep-fk-balikesirspor-canli-izle-ziraat-turkiye-kupasi-a-spor-canli-yayin",
+       "source": "A Spor"
+      },
+      {
+       "title": "Gaziantep F.K. - Balikesirspor Maçında Gol: Sontje Hansen (19. dakika)",
+       "url": "https://www.ensondakika.com.tr/gaziantep-fk-balikesirspor-macinda-gol-sontje-hansen-19-dakika/769167/",
+       "source": "https://www.ensondakika.com.tr/"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "alexandre portela soares filho",
+     "traffic": "200+",
+     "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/23/mainha-nunca-vai-soltar-sua-mao-mae-de-empresario-morto-apos-ser-atropelado-por-utv-faz-homenagem-ao-filho.ghtml",
+     "news": [
+      {
+       "title": "'Mainha nunca vai soltar sua mão': mãe de empresário morto após ser atropelado por UTV faz homenagem ao filho",
+       "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/23/mainha-nunca-vai-soltar-sua-mao-mae-de-empresario-morto-apos-ser-atropelado-por-utv-faz-homenagem-ao-filho.ghtml",
+       "source": "G1"
+      },
+      {
+       "title": "O que são UTVs e como conduzir esses veículos com segurança?",
+       "url": "https://www.estadao.com.br/jornal-do-carro/servicos-automotivos/o-que-sao-utvs-e-como-conduzir-esses-veiculos-com-seguranca/",
+       "source": "Estadão"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "júlio lancellotti",
+     "traffic": "200+",
+     "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/23/padre-julio-lancellotti-e-mulher-discutem-apos-missa-em-igreja-de-sp-e-registram-boletins-de-ocorrencia.ghtml",
+     "news": [
+      {
+       "title": "Padre Júlio Lancellotti e mulher discutem após missa em igreja de SP e registram boletins de ocorrência",
+       "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/23/padre-julio-lancellotti-e-mulher-discutem-apos-missa-em-igreja-de-sp-e-registram-boletins-de-ocorrencia.ghtml",
+       "source": "G1"
+      },
+      {
+       "title": "Padre Júlio Lancellotti e frequentadora registram BOs após discussão em missa em SP",
+       "url": "https://www.diariodocentrodomundo.com.br/padre-julio-lancellotti-denuncia-a-policia-mulher-por-stalking-em-sua-paroquia/",
+       "source": "Diário do Centro do Mundo"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "clima tandil",
+     "traffic": "200+",
+     "url": "https://www.lanacion.com.ar/clima/buenos-aires/tandil/clima-en-tandil-hoy-cual-es-el-pronostico-del-tiempo-para-el-24-de-diciembre-de-2026-nid23122026/",
+     "news": [
+      {
+       "title": "Clima en Tandil hoy: cuál es el pronóstico del tiempo para el 24 de diciembre de 2026",
+       "url": "https://www.lanacion.com.ar/clima/buenos-aires/tandil/clima-en-tandil-hoy-cual-es-el-pronostico-del-tiempo-para-el-24-de-diciembre-de-2026-nid23122026/",
        "source": "La Nación"
       },
       {
-       "title": "Santa Rosa: el calor superará los 30 grados esta semana",
-       "url": "https://impactocastex.com.ar/la-pampa/22176/santa-rosa-el-calor-superara-los-30-grados-esta-semana",
-       "source": "Impacto Castex"
+       "title": "¿Se podrá brindar al aire libre?: el pronóstico del SMN para Nochebuena y Navidad en Tandil",
+       "url": "https://www.eleco.com.ar/la-ciudad/se-podra-brindar-al-aire-libre-el-pronostico-del-smn-para-nochebuena-y-navidad-en-tandil",
+       "source": "El Eco"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "will best",
+     "title": "russell hoult",
      "traffic": "200+",
-     "url": "https://www.thesun.co.uk/tvandshowbiz/41484219/strictly-come-dancing-shake-up-tour-will-best/",
+     "url": "https://www.thesun.co.uk/sport/41495843/russell-hoult-dead-west-brom-tribute/",
      "news": [
       {
-       "title": "Strictly Come Dancing shake-up for tour as Will Best gets new partner and WON'T dance with Dianne again",
-       "url": "https://www.thesun.co.uk/tvandshowbiz/41484219/strictly-come-dancing-shake-up-tour-will-best/",
+       "title": "Russell Hoult dead at 54: Former Premier League goalkeeper dies after cancer battle as tributes paid",
+       "url": "https://www.thesun.co.uk/sport/41495843/russell-hoult-dead-west-brom-tribute/",
        "source": "The Sun"
       },
       {
-       "title": "Will Best lands huge new ITV show alongside Josie Gibson after impressive stint on Strictly Come Dancing",
-       "url": "https://www.mirror.co.uk/tv/tv-news/best-lands-huge-new-itv-37993556",
-       "source": "The Mirror"
+       "title": "A tribute to Russell Hoult",
+       "url": "https://www.wba.co.uk/news/tribute-russell-hoult",
+       "source": "West Bromwich Albion"
       }
      ],
-     "geo": "Reino Unido"
+     "geo": "Argentina"
     },
     {
-     "title": "dillian whyte",
+     "title": "kings - mavericks",
      "traffic": "200+",
-     "url": "https://www.skysports.com/boxing/news/13626915/dillian-whyte-says-he-would-demolish-johnny-fisher-in-a-quick-fight-after-returning-with-a-first-round-ko-win",
+     "url": "https://cwibc.co.id/en/mavericks-face-kings-road-matchup",
      "news": [
       {
-       "title": "Dillian Whyte says he would demolish Johnny Fisher in a 'quick fight' after returning with a first-round KO win",
-       "url": "https://www.skysports.com/boxing/news/13626915/dillian-whyte-says-he-would-demolish-johnny-fisher-in-a-quick-fight-after-returning-with-a-first-round-ko-win",
-       "source": "Sky Sports"
+       "title": "Mavericks Face Kings in Wednesday Road Matchup",
+       "url": "https://cwibc.co.id/en/mavericks-face-kings-road-matchup",
+       "source": "cwibc.co.id"
       },
       {
-       "title": "Dillian Whyte KOs journeyman in low-key comeback fight to end 16-month layoff since Moses Itauma loss",
-       "url": "https://talksport.com/boxing/4782077/dillian-whyte-ko-comeback-fight-moses-itauma/",
-       "source": "talkSPORT"
+       "title": "Cooper Flagg: “I don’t really care” about player rankings",
+       "url": "https://www.talkbasket.net/236099-cooper-flagg-i-dont-really-care-about-player-rankings",
+       "source": "TalkBasket.net"
       }
      ],
-     "geo": "Reino Unido"
+     "geo": "Argentina"
     },
     {
-     "title": "coventry city football club",
+     "title": "greatest hits radio",
      "traffic": "200+",
-     "url": "https://www.ccfc.co.uk/news/2026/december/22/everton-leeds-h-fixtures-ticket-details-revealed",
+     "url": "https://www.hellorayo.co.uk/greatest-hits/station/on-air/christmas-schedule-is-here",
      "news": [
       {
-       "title": "Everton & Leeds (H) fixtures: Ticket details revealed",
-       "url": "https://www.ccfc.co.uk/news/2026/december/22/everton-leeds-h-fixtures-ticket-details-revealed",
-       "source": "Coventry City Football Club"
+       "title": "Christmas on Greatest Hits Radio 🎄",
+       "url": "https://www.hellorayo.co.uk/greatest-hits/station/on-air/christmas-schedule-is-here",
+       "source": "Rayo"
       },
       {
-       "title": "Coventry v Everton Ticket News",
-       "url": "https://www.evertonfc.com/news/2026/december/18/coventry-v-everton-ticket-news/",
-       "source": "Everton FC"
+       "title": "Your festive celebration starts here on Hits Radio 🎄",
+       "url": "https://www.hellorayo.co.uk/hits-radio/station/on-air/your-festive-celebration-starts-here-on-hits-radio",
+       "source": "Rayo"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "billie jean king",
+     "title": "roberto fernández",
      "traffic": "200+",
-     "url": "https://www.lta.org.uk/fan-zone/billie-jean-king-cup/news/great-britain-draw-brazil-at-home-in-qualifiers",
+     "url": "https://www.sport.es/es/noticias/barca/desvelan-clausula-anti-barca-roberto-137795013",
      "news": [
       {
-       "title": "Billie Jean King Cup 2027: Great Britain draw Brazil at home in Qualifiers",
-       "url": "https://www.lta.org.uk/fan-zone/billie-jean-king-cup/news/great-britain-draw-brazil-at-home-in-qualifiers",
-       "source": "LTA"
+       "title": "Desvelan la cláusula anti-Barça de Roberto Fernández",
+       "url": "https://www.sport.es/es/noticias/barca/desvelan-clausula-anti-barca-roberto-137795013",
+       "source": "SPORT"
       },
       {
-       "title": "Billie Jean King Cup Finals 2027: United States to host event from next year",
-       "url": "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo",
-       "source": "BBC"
+       "title": "Matteo Moretto: \"Hay un equipo de la Premier a punto de presentar una oferta formal por Roberto Fernández\"",
+       "url": "https://www.marca.com/radio/2026/12/24/matteo-moretto-hay-equipo-premier-punto-presentar-oferta-formal-roberto-fernandez.html",
+       "source": "MARCA"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "daniel farke",
+     "title": "masked singer christmas special judge",
      "traffic": "200+",
-     "url": "https://motleedsnews.com/transfers/adam-pope-shares-leeds-united-transfer-prediction-for-january-as-concern-raised",
+     "url": "https://www.independent.co.uk/arts-entertainment/tv/news/masked-singer-christmas-special-dermot-oleary-b3107970.html",
      "news": [
       {
-       "title": "Adam Pope shares Leeds United transfer prediction for January as 'concern' raised",
-       "url": "https://motleedsnews.com/transfers/adam-pope-shares-leeds-united-transfer-prediction-for-january-as-concern-raised",
-       "source": "MOT Leeds News"
+       "title": "Masked Singer judge recognised Christmas special contestant ‘straight away’",
+       "url": "https://www.independent.co.uk/arts-entertainment/tv/news/masked-singer-christmas-special-dermot-oleary-b3107970.html",
+       "source": "The Independent"
       },
       {
-       "title": "“I’m expecting…” – David Ornstein reveals Leeds United’s January transfer plans",
-       "url": "https://www.leedsallover.com/im-expecting-david-ornstein-reveals-leeds-uniteds-january-transfer-plans/",
-       "source": "LeedsAllOver"
+       "title": "Dermot O’Leary Returns To The Masked Singer For Some Boxing Day Fun",
+       "url": "https://soaplandtv.co.uk/article/dermot-oleary-returns-to-the-masked-singer-for-some-boxing-day-fun",
+       "source": "SoaplandTV"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "weather atlanta",
+     "title": "cat deeley",
+     "traffic": "200+",
+     "url": "https://uk.style.yahoo.com/cat-first-christmas-her-man-090000847.html",
+     "news": [
+      {
+       "title": "Cat’s first Christmas with her new man",
+       "url": "https://uk.style.yahoo.com/cat-first-christmas-her-man-090000847.html",
+       "source": "Yahoo Life UK"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "florida",
      "traffic": "100+",
-     "url": "https://www.fox5atlanta.com/news/christmas-eve-flakes-metro-atlanta-gets-snow-chance",
+     "url": "https://www.tampabay.com/viewpoints/2026/12/24/florida-vintage-cars-title-hotrods-pickups/",
      "news": [
       {
-       "title": "Timeline: When storms, Christmas Eve snow flurries could hit North Georgia",
-       "url": "https://www.fox5atlanta.com/news/christmas-eve-flakes-metro-atlanta-gets-snow-chance",
-       "source": "FOX 5 Atlanta"
+       "title": "Florida’s rules about old vehicles need an overhaul | Column",
+       "url": "https://www.tampabay.com/viewpoints/2026/12/24/florida-vintage-cars-title-hotrods-pickups/",
+       "source": "Tampa Bay Times"
       },
       {
-       "title": "Multiple rounds of heavy rain with flood watch in effect; risk for severe weather today",
-       "url": "https://www.wsbtv.com/news/local/multiple-rounds-heavy-rain-with-flood-watch-effect-risk-severe-weather-today/LJQYSTYXA5FVTDY6JBHJR7CN6E/",
-       "source": "WSB-TV"
+       "title": "Bok Tower Gardens mourns longtime protector of Florida's rarest plants",
+       "url": "https://www.theledger.com/story/news/environment/2026/12/24/cheryl-peterson-protector-of-floridas-rarest-plants-dies-at-64/93360288007/",
+       "source": "Lakeland Ledger"
       }
      ],
      "geo": "EE.UU."
     },
     {
-     "title": "melbourne united",
+     "title": "to",
      "traffic": "100+",
-     "url": "https://beritajejaring.co.id/en/illawarra-hawks-defeat-melbourne-united",
+     "url": "https://www.cnn.com/2026/12/24/business/mortgage-rates-adjustable-risk",
      "news": [
       {
-       "title": "Illawarra Hawks End Melbourne United Streak With 112-97 Win",
-       "url": "https://beritajejaring.co.id/en/illawarra-hawks-defeat-melbourne-united",
-       "source": "BeritaJejaring.co.id"
+       "title": "A wave of homeowners are about to see their mortgage payments jump. Here’s why",
+       "url": "https://www.cnn.com/2026/12/24/business/mortgage-rates-adjustable-risk",
+       "source": "CNN"
       },
       {
-       "title": "United learn lessons from streak snapping defeat",
-       "url": "https://nbl.com.au/news/melbourne-united-learn-lessons-from-streak-snapping-defeat",
-       "source": "NBL Australia"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "new york",
-     "traffic": "100+",
-     "url": "https://www.wsj.com/real-estate/commercial/the-skys-the-limit-for-manhattans-trophy-offices-32985b08",
-     "news": [
-      {
-       "title": "The Sky’s the Limit for Manhattan’s Trophy Offices",
-       "url": "https://www.wsj.com/real-estate/commercial/the-skys-the-limit-for-manhattans-trophy-offices-32985b08",
-       "source": "WSJ"
-      },
-      {
-       "title": "Rising interest rates in 2027 could threaten NY real estate’s ‘golden age’",
-       "url": "https://www.crainsnewyork.com/real-estate/commercial/cny-rising-interest-rates-real-estate-golden-age-20261218/",
-       "source": "Crain's New York Business"
+       "title": "Canada Mortgage Renewals in 2027: How Homeowners Can Prepare for Higher Payments",
+       "url": "https://kalkine.ca/education/personal-finance/canada-mortgage-renewals-in-2027-how-homeowners-can-prepare-for-higher-payments",
+       "source": "kalkine.ca"
       }
      ],
      "geo": "EE.UU."
