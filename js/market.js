@@ -4,7 +4,7 @@
 // AliExpress y Google Trends (data/viral.json, data/trends.json).
 // Nada se inventa: cada recomendación lista su evidencia y enlace.
 // =============================================================
-import { tokens } from './analytics.js?v=202612260145';
+import { tokens } from './analytics.js?v=202612260151';
 
 // palabras sin plural simple (zapatillas → zapatilla, cargadores → cargador)
 const stem = (w) => (w.length > 4 ? w.replace(/(es|s)$/, '') : w);

@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612260145">
+<link rel="stylesheet" href="css/styles.css?v=202612260151">
 </head>
 <body>
 
@@ -102,7 +102,7 @@
   <button class="btn btn-primary" data-auth="signup">Crear mi cuenta</button> <a class="btn" href="app.html?demo=comercio">Probar la demo</a>
 </section>
 
-<footer><span>© <span id="yr"></span> StockRadar</span><span>Hecho en Chile 🇨🇱</span></footer>
+<footer><span>© <span id="yr"></span> StockRadar · <a href="terminos.html">Términos de uso</a> · <a href="privacidad.html">Privacidad</a></span><span>Hecho en Chile 🇨🇱</span></footer>
 
 <!-- Modal de acceso -->
 <div class="modal-wrap hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -118,6 +118,7 @@
       <form id="emailForm" novalidate>
         <div class="field"><label for="email">Correo</label><input id="email" type="email" autocomplete="email" required placeholder="tu@correo.cl"></div>
         <div class="field"><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo 6 caracteres"></div>
+        <label class="chk" id="legalRow" style="align-items:flex-start;font-size:13px"><input type="checkbox" id="legalOk" style="margin-top:3px"> <span>Acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos de uso</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></span></label>
         <button class="btn btn-primary btn-block" type="submit" id="emailBtn">Crear cuenta</button>
         <p class="error-msg" id="authErr"></p>
         <p class="small" style="text-align:center;margin:0"><a href="#" id="forgot" class="hidden">¿Olvidaste tu contraseña?</a></p>
@@ -139,6 +140,6 @@
   </div>
 </div>
 
-<script type="module" src="js/landing.js?v=202612260145"></script>
+<script type="module" src="js/landing.js?v=202612260151"></script>
 </body>
 </html>

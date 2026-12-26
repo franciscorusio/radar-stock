@@ -107,6 +107,15 @@ Las filas con errores (fecha inválida, cantidad no numérica, etc.) se listan y
 - **Pronóstico:** tendencia lineal (más estacionalidad mensual si hay ≥ 24 meses), rango ≈ 80 %. Se excluye el mes en curso si está incompleto.
 - **ABC:** A = 80 % de los ingresos de los últimos 12 meses, B = siguiente 15 %, C = resto.
 
+## Legal y privacidad
+
+- `terminos.html` y `privacidad.html` son **borradores** para revisar con un abogado; completa los datos entre corchetes (razón social, RUT, domicilio, correo, ciudad) antes de ofrecer el servicio. Al crear la cuenta se exige aceptarlos y se guarda la versión y la fecha.
+- En *Ajustes → Tus datos* cada usuario puede descargar una copia de sus datos (JSON) o borrarlos todos.
+
+## Pruebas automáticas
+
+`node --test tests/*.test.mjs` (12 pruebas de cálculos con resultados verificados a mano). Corren solas en GitHub Actions con cada cambio (`.github/workflows/tests.yml`).
+
 ## 6. Modificar / ampliar
 
 ```

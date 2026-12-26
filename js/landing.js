@@ -1,5 +1,5 @@
 // StockRadar · Landing + registro + nombre de usuario
-import { store } from './store.js?v=202612260145';
+import { store } from './store.js?v=202612260151';
 
 const $ = (s) => document.querySelector(s);
 const modal = $('#authModal');
@@ -16,6 +16,7 @@ function setTab(t) {
   mode = t;
   document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === t));
   $('#emailBtn').textContent = t === 'signup' ? 'Crear cuenta' : 'Iniciar sesión';
+  $('#legalRow').classList.toggle('hidden', t !== 'signup');
   $('#pw').autocomplete = t === 'signup' ? 'new-password' : 'current-password';
   $('#forgot').classList.toggle('hidden', t !== 'login' || S?.mode !== 'firebase');
   $('#authErr').textContent = '';
@@ -64,12 +65,15 @@ async function busy(btn, fn, errEl) {
   if (S.mode === 'local') $('#localBanner').classList.remove('hidden');
   setTab(mode);
 
-  $('#googleBtn').addEventListener('click', () => busy($('#googleBtn'), async () => { const r = await S.signInGoogle(); try { if (r?.user?.email) localStorage.setItem(LAST, r.user.email); } catch { /* */ } }, $('#authErr')));
+  const LEGAL = 'v1-2026-12';
+  const exigirLegal = () => { if (mode === 'signup' && !$('#legalOk').checked) throw new Error('Para crear tu cuenta debes aceptar los Términos de uso y la Política de privacidad.'); };
+  $('#googleBtn').addEventListener('click', () => busy($('#googleBtn'), async () => { exigirLegal(); const r = await S.signInGoogle(); try { if (r?.user?.email) localStorage.setItem(LAST, r.user.email); } catch { /* */ } }, $('#authErr')));
   $('#emailForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const email = $('#email').value.trim(), pw = $('#pw').value;
     busy($('#emailBtn'), async () => {
       try {
+        exigirLegal();
         await (mode === 'signup' ? S.signUpEmail(email, pw) : S.signInEmail(email, pw));
         try { localStorage.setItem(LAST, email); } catch { /* sin almacenamiento */ }
       } catch (er) {
@@ -88,7 +92,7 @@ async function busy(btn, fn, errEl) {
   $('#userForm').addEventListener('submit', (e) => {
     e.preventDefault();
     busy($('#userBtn'), async () => {
-      await S.claimUsername(currentUser.uid, $('#username').value.trim(), { business: $('#bizname').value.trim(), email: currentUser.email });
+      await S.claimUsername(currentUser.uid, $('#username').value.trim(), { business: $('#bizname').value.trim(), email: currentUser.email, terminos: LEGAL, terminosAceptados: new Date().toISOString() });
       await S.logEvent(currentUser.uid, 'cuenta', `Cuenta creada con usuario @${$('#username').value.trim().toLowerCase()}`);
       location.href = 'app.html';
     }, $('#userErr'));
