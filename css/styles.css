@@ -345,6 +345,19 @@ details.more[open] summary::before { content: '－ '; }
 .card-head select { width: auto; }
 .row-btns { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; min-width: 150px; }
 
+/* ---------- tu semana ---------- */
+.semana { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.acciones { list-style: none; margin: 6px 0 0; padding: 0; }
+.acciones li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.acciones li:last-child { border-bottom: 0; }
+.acciones li.hecha .acc-txt, .acciones li.hecha .acc-monto b { opacity: .45; text-decoration: line-through; }
+.acc-check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+.acc-txt { flex: 1; min-width: 0; }
+.acc-tit { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 2px; }
+.acc-n { width: 22px; height: 22px; border-radius: 50%; background: var(--card-2); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+.acc-monto { text-align: right; display: flex; flex-direction: column; gap: 2px; min-width: 110px; }
+.acc-monto b { font-size: 17px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) {

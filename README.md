@@ -59,6 +59,8 @@ Se pueden subir los archivos `RCV_VENTA_…csv` y `RCV_COMPRA_…csv` que se des
 
 ## Funciones de gestión
 
+- **Tu semana en 1 minuto:** arriba del Resumen, las 3–5 acciones más importantes de la semana (evitar quedarse sin caja, cobrar vencidos, pagar proveedores y F29, reponer stock, dejar de pedir, meta del mes), ordenadas por urgencia y monto, con casilla para marcarlas como hechas.
+
 - **Flujo de caja:** cuentas por cobrar desde las facturas del SII (descontando notas de crédito) y cobros manuales, con antigüedad de la deuda, pagos parciales y recordatorio de cobro; proyección día a día de 90 días con pagos a proveedores, gastos fijos, F29 y ventas al contado estimadas; alerta si la caja queda negativa.
 
 - **Gastos y equilibrio:** registra gastos mensuales (arriendo, sueldos…) o únicos. Punto de equilibrio = gastos fijos ÷ margen bruto % (sin IVA).

@@ -3,18 +3,19 @@
 // Cada sección es una función en VIEWS. Para agregar un módulo nuevo:
 //   1) añade una entrada en NAV  2) añade su función en VIEWS.
 // =============================================================
-import { store } from './store.js?v=202612260124';
-import { APP } from './config.js?v=202612260124';
-import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js?v=202612260124';
-import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260124';
-import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260124';
-import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260124';
-import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260124';
-import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260124';
-import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260124';
-import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260124';
-import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260124';
-import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260124';
+import { store } from './store.js?v=202612260127';
+import { APP } from './config.js?v=202612260127';
+import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js?v=202612260127';
+import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260127';
+import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260127';
+import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260127';
+import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260127';
+import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612260127';
+import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260127';
+import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260127';
+import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260127';
+import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260127';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260127';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -147,6 +148,30 @@ function cajaCtx(s, rcv) {
 
 const agTag = (i) => (i.saldo <= 0 ? (i.anulada ? '<span class="tag C">Anulada con NC</span>' : '<span class="tag good">✓ Pagada</span>') : i.diasAtraso > 30 ? `<span class="tag crit">Vencida ${i.diasAtraso} d</span>` : i.diasAtraso > 0 ? `<span class="tag warn">Vencida ${i.diasAtraso} d</span>` : `<span class="tag C">Vence en ${-i.diasAtraso} d</span>`);
 
+// ---------------- Tu semana en 1 minuto ----------------
+function semanaCard(k) {
+  const fmt = (d) => (d instanceof Date ? d : new Date(`${String(d).slice(0, 10)}T00:00:00`)).toLocaleDateString(APP.locale, { day: 'numeric', month: 'short' });
+  const w = accionesSemana({ caja: k.caja, plan: k.plan, elim: k.elim, metaInfo: k.metaInfo, eq: k.eq, rcv: k.rcv, hayStock: state.stock.length > 0, money, fmt });
+  const hechas = new Set(state.cfg.semanaHechas?.[w.semana] || []);
+  const pend = w.items.filter((a) => !hechas.has(a.id)).length;
+  const lunes = new Date(`${w.semana}T00:00:00`).toLocaleDateString(APP.locale, { day: 'numeric', month: 'long' });
+  return `<div class="card semana" style="margin-bottom:18px"><div class="card-head"><div><h3>Tu semana en 1 minuto</h3><p class="card-sub">Semana del ${lunes} · ${w.items.length ? `${pend} de ${w.items.length} pendiente(s) · ${money(w.total)} en juego` : 'según tus datos de hoy'}</p></div>${w.items.length && !pend ? '<span class="tag good">✓ Semana al día</span>' : ''}</div>
+    ${w.items.length ? `<ol class="acciones">${w.items.map((a, i) => `<li class="${hechas.has(a.id) ? 'hecha' : ''}"><label class="acc-check"><input type="checkbox" data-hecha="${esc(a.id)}" ${hechas.has(a.id) ? 'checked' : ''} aria-label="Marcar como hecha"></label>
+      <div class="acc-txt"><div class="acc-tit"><span class="acc-n">${i + 1}</span>${ALVL[a.level]} <b>${esc(a.verbo)}</b></div><div class="small muted">${esc(a.texto)}</div></div>
+      <div class="acc-monto"><b class="num">${money(a.monto)}</b><a href="#" data-go="${a.go}" class="small">Ir →</a></div></li>`).join('')}</ol>${w.resto ? `<p class="faint small" style="margin:8px 0 0">Y ${w.resto} acción(es) más de menor prioridad en tus alertas.</p>` : ''}`
+      : `<p class="muted" style="margin:0">No hay acciones urgentes esta semana. ${state.cfg.saldoCaja == null ? 'Para que te avise antes de quedarte sin caja, ingresa tu saldo en <a href="#" data-go="caja">Flujo de caja</a>.' : 'Sigue así.'}</p>`}</div>`;
+}
+function semanaAfter() {
+  document.querySelectorAll('[data-hecha]').forEach((c) => (c.onchange = async () => {
+    const key = semanaKeyActual(); const h = new Set(state.cfg.semanaHechas?.[key] || []);
+    if (c.checked) h.add(c.dataset.hecha); else h.delete(c.dataset.hecha);
+    state.cfg.semanaHechas = { [key]: [...h] }; // solo se guarda la semana actual
+    await state.S.saveSettings(state.user.uid, state.cfg);
+    if (c.checked) log('semana', `Marcó como hecha: ${c.closest('li').querySelector('b').textContent}`);
+    render('resumen');
+  }));
+}
+
 function selectedRubros() {
   if (Array.isArray(state.cfg.rubros) && state.cfg.rubros.length) return state.cfg.rubros;
   const texts = [...state.sales.map((r) => `${r.producto} ${r.categoria || ''}`), ...state.stock.map((r) => `${r.producto || ''} ${r.categoria || ''}`)];
@@ -243,7 +268,7 @@ function rcvResumen() {
   const gastosMes = gastosDelMes(state.gastos, `${u.periodo.slice(0, 4)}-${u.periodo.slice(4)}`).reduce((a, g) => a + Number(g.monto || 0), 0);
   const resultado = u.ventasNetas - u.comprasNetas - gastosMes;
   const vence = venceF29(u.periodo);
-  return welcome(`${esc(k.perfil.etiqueta)} · datos del SII ${r.periodos.length > 1 ? `de ${periodoLabel(r.periodos[0])} a ${periodoLabel(u.periodo)}` : `de ${periodoLabel(u.periodo)}`}`, `<button class="btn btn-sm" data-go="sii">${icon('bank', 15)} Ver detalle SII</button><button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Cargar más meses</button>`) +
+  return welcome(`${esc(k.perfil.etiqueta)} · datos del SII ${r.periodos.length > 1 ? `de ${periodoLabel(r.periodos[0])} a ${periodoLabel(u.periodo)}` : `de ${periodoLabel(u.periodo)}`}`, `<button class="btn btn-sm" data-go="sii">${icon('bank', 15)} Ver detalle SII</button><button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Cargar más meses</button>`) + semanaCard(k) +
     `<div class="grid g4" style="margin-bottom:18px">
       <div class="card stat">${chip('money')}<div class="label">Facturación neta · ${periodoLabel(u.periodo)}</div><div class="value">${money(u.ventasNetas)}</div><div class="hint">${delta == null ? `${u.ventas.length} documentos de venta` : `<span class="${delta >= 0 ? 'delta-up' : 'delta-down'}">${delta >= 0 ? '▲' : '▼'} ${pct(Math.abs(delta))}</span> vs ${periodoLabel(prev.periodo)}`}</div></div>
       <div class="card stat">${chip('bank')}<div class="label">IVA estimado a pagar (F29)</div><div class="value">${money(u.ivaPagar)}</div><div class="hint">Vence el ${vence.toLocaleDateString(APP.locale, { day: 'numeric', month: 'short' })}${u.remanente ? ` · remanente ${money(u.remanente)}` : ''}</div></div>
@@ -385,7 +410,7 @@ const VIEWS = {
     const s = summarize(state.sales, state.stock);
     const name = state.profile.business || `@${state.profile.username}`;
     if (!s && state.rcv.length) return rcvResumen();
-    if (!s) return welcome('Tu panel se llenará con tus datos reales.', `<button class="btn btn-primary btn-sm" data-go="datos">${icon('upload', 15)} Cargar mis datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) +
+    if (!s) return welcome('Tu panel se llenará con tus datos reales.', `<button class="btn btn-primary btn-sm" data-go="datos">${icon('upload', 15)} Cargar mis datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) + (state.pagos.length || state.cobros.length ? semanaCard(ctx()) : '') +
       emptyState('Aún no hay ventas cargadas', 'Sube tu planilla de ventas (Excel o CSV) y, si puedes, la de stock. StockRadar no muestra cifras inventadas: todo sale de tus archivos.');
     const ms = s.months, last = ms[ms.length - 1], prev = ms[ms.length - 2];
     const delta = s.lastMonthComplete && prev && prev.revenue > 0 ? (last.revenue - prev.revenue) / prev.revenue : null;
@@ -393,7 +418,7 @@ const VIEWS = {
     const urgent = plan.rows.filter((r) => r.urgente).length;
     const buyCost = plan.rows.reduce((a, r) => a + (r.costo || 0), 0);
     const elimCap = elim.rows.filter((r) => r.level === 'eliminar').reduce((a, r) => a + (r.capital || 0), 0);
-    return welcome(`Datos del ${fdate(s.from)} al ${fdate(s.to)} · ${nf.format(s.products.length)} productos vendidos`, `<button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Actualizar datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) +
+    return welcome(`Datos del ${fdate(s.from)} al ${fdate(s.to)} · ${nf.format(s.products.length)} productos vendidos`, `<button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Actualizar datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) + semanaCard(ctx()) +
       `<div class="grid g4" style="margin-bottom:18px">
         <div class="card stat">${chip('money')}<div class="label">Ventas ${mLabel(last.month)}${s.lastMonthComplete ? '' : ` <span class="faint">(hasta el ${s.to.getDate()})</span>`}</div><div class="value">${money(last.revenue)}</div>
           <div class="hint">${delta == null ? (s.lastMonthComplete ? 'Sin mes anterior para comparar' : 'Mes incompleto: no se compara') : `<span class="${delta >= 0 ? 'delta-up' : 'delta-down'}">${delta >= 0 ? '▲' : '▼'} ${pct(Math.abs(delta))}</span> vs ${mLabel(prev.month)}`}</div></div>
@@ -418,6 +443,7 @@ const VIEWS = {
       </div><p class="faint small" style="margin-top:16px">${dataSourceNote()}</p>`;
   },
   'resumen:after'() {
+    semanaAfter();
     const s = summarize(state.sales, state.stock);
     if (!s) { rcvChart(); return; }
     chart($('#cMonth'), { type: 'bar', data: { labels: s.months.map((m) => mLabel(m.month)), datasets: [{ label: 'Ventas', data: s.months.map((m) => m.revenue), backgroundColor: s.months.map((m, i) => (i === s.months.length - 1 && !s.lastMonthComplete ? 'rgba(51,140,237,.45)' : C.s1)), borderRadius: 4, maxBarThickness: 38 }] },
