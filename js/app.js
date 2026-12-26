@@ -3,20 +3,20 @@
 // Cada sección es una función en VIEWS. Para agregar un módulo nuevo:
 //   1) añade una entrada en NAV  2) añade su función en VIEWS.
 // =============================================================
-import { store } from './store.js?v=202612260142';
-import { APP } from './config.js?v=202612260142';
-import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText, mapHeaders, aoaToRows } from './data.js?v=202612260142';
-import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260142';
-import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260142';
-import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260142';
-import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260142';
-import { demoStore } from './demo.js?v=202612260142';
-import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612260142';
-import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260142';
-import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260142';
-import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260142';
-import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260142';
-import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260142';
+import { store } from './store.js?v=202612260145';
+import { APP } from './config.js?v=202612260145';
+import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText, mapHeaders, aoaToRows } from './data.js?v=202612260145';
+import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260145';
+import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260145';
+import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260145';
+import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260145';
+import { demoStore } from './demo.js?v=202612260145';
+import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612260145';
+import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260145';
+import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260145';
+import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260145';
+import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260145';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260145';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,6 +43,7 @@ const I = {
   money: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01M9 18h6"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
   cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
   bank: '<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
@@ -71,6 +72,7 @@ const NAV = [
   { id: 'mercado', label: 'Mercado y tendencias', icon: 'globe', prod: true, req: 'productos' },
   { sep: 'Gestión' },
   { id: 'contabilidad', label: 'Contabilidad', icon: 'money', req: 'contab' },
+  { id: 'reporte', label: 'Reporte mensual', icon: 'doc', req: 'contab' },
   { id: 'ordenes', label: 'Órdenes de compra', icon: 'clip', prod: true, req: 'ventasStock' },
   { id: 'pagos', label: 'Pagos a proveedores', icon: 'wallet' },
   { id: 'gastos', label: 'Gastos y equilibrio', icon: 'receipt' },
@@ -612,6 +614,82 @@ const VIEWS = {
         ${block(t?.sources?.google_cl, 'Tendencias de búsqueda · Chile', 'Google Trends, búsquedas en alza hoy')}
         ${block(t?.sources?.google_world, 'Tendencias de búsqueda · Mundo', 'Google Trends en EE.UU., México, España, Brasil, Argentina y Reino Unido')}
       </div>`;
+  },
+
+  reporte() {
+    const k = ctx(), c = state.cfg, s = k.s, r = k.rcv;
+    const hoy = new Date(), actual = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`;
+    const mesesS = s ? s.months.map((m) => m.month) : [];
+    const mesesR = r ? r.periodos.map((p) => `${p.slice(0, 4)}-${p.slice(4)}`) : [];
+    const meses = [...new Set([...mesesS, ...mesesR])].sort();
+    const completos = meses.filter((m) => m < actual);
+    const mes = state._repMes && meses.includes(state._repMes) ? state._repMes : completos[completos.length - 1] || meses[meses.length - 1];
+    const idx = meses.indexOf(mes), prevMes = meses[idx - 1];
+    const nombreMes = (m) => { const l = periodoLabel(m.replace('-', '')); return l[0].toUpperCase() + l.slice(1); };
+    // Cifras del mes: con ventas por producto se usa el estado de resultados; si no, el RCV del SII
+    const datosMes = (m) => {
+      if (!m) return null;
+      const rp = r?.porPeriodo.find((p) => p.periodo === m.replace('-', ''));
+      const rm = s ? k.res.find((x) => x.month === m) : null;
+      if (rm) return { ventas: rm.ventasNetas, costo: rm.costoNeto, margen: rm.margenBruto, gastos: rm.gastos, resultado: rm.utilidad, unidades: rm.units, iva: rp ? rp.ivaPagar : rm.ivaPagar, ivaFuente: rp ? 'SII' : 'estimado', fuente: 'ventas' };
+      if (rp) { const g = gastosDelMes(state.gastos, m).reduce((a, x) => a + Number(x.monto || 0), 0); return { ventas: rp.ventasNetas, costo: rp.comprasNetas, margen: rp.ventasNetas - rp.comprasNetas, gastos: g, resultado: rp.ventasNetas - rp.comprasNetas - g, iva: rp.ivaPagar, ivaFuente: 'SII', fuente: 'sii', anulado: rp.anulado, reclamos: rp.reclamos.length } ;}
+      return null;
+    };
+    const d = datosMes(mes), dp = datosMes(prevMes);
+    if (!d) return header('Reporte mensual', 'Resumen para el dueño, el socio, el contador o el banco') + emptyState('Sin datos para el reporte', 'Sube tus ventas o tus planillas del SII.');
+    const delta = dp && dp.ventas > 0 ? (d.ventas - dp.ventas) / dp.ventas : null;
+    const hist = meses.slice(Math.max(0, idx - 5), idx + 1).map((m) => ({ m, v: datosMes(m)?.ventas || 0 }));
+    const maxH = Math.max(1, ...hist.map((x) => x.v));
+    // Top productos y clientes del mes
+    const vm = s ? state.sales.filter((x) => `${x.fecha.getFullYear()}-${String(x.fecha.getMonth() + 1).padStart(2, '0')}` === mes) : [];
+    const agg = (rows, key) => { const mp = new Map(); for (const x of rows) { const kk = x[key]; if (!kk) continue; mp.set(kk, (mp.get(kk) || 0) + x.cantidad * x.precio_unitario); } return [...mp.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5); };
+    const topP = agg(vm, 'producto');
+    let topC = agg(vm, 'cliente');
+    if (!topC.length && r) { const rp = r.porPeriodo.find((p) => p.periodo === mes.replace('-', '')); const mp = new Map(); for (const x of rp?.ventas || []) mp.set(x.razon, (mp.get(x.razon) || 0) + x.neto + x.exento); topC = [...mp.entries()].filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 5); }
+    const cj = k.caja, saldo30 = cj.p.dias[29]?.saldo;
+    const fmt = (x) => (x instanceof Date ? x : new Date(`${String(x).slice(0, 10)}T00:00:00`)).toLocaleDateString(APP.locale, { day: 'numeric', month: 'short' });
+    const acciones = accionesSemana({ caja: cj, plan: k.plan, elim: k.elim, metaInfo: k.metaInfo, eq: k.eq, rcv: r, hayStock: state.stock.length > 0, money, fmt }).items;
+    // Resumen ejecutivo en frases simples
+    const pctTxt = (x) => `${Math.round(Math.abs(x) * 100)}%`;
+    const frases = [
+      `Las ventas netas de ${nombreMes(mes).toLowerCase()} fueron ${money(d.ventas)}${delta == null ? '' : `, ${delta >= 0 ? 'un alza' : 'una baja'} de ${pctTxt(delta)} respecto a ${nombreMes(prevMes).toLowerCase()}`}.`,
+      d.ventas > 0 ? `${d.fuente === 'sii' ? 'Las ventas menos las compras del mes dejaron' : 'El margen bruto fue'} ${money(d.margen)} (${pct(d.margen / d.ventas)} de las ventas)${d.gastos ? ` y, descontando ${money(d.gastos)} de gastos registrados, el resultado del mes fue ${money(d.resultado)}` : ''}.` : null,
+      d.iva > 0 ? `El IVA a pagar en el F29 es ${money(d.iva)}${d.ivaFuente === 'SII' ? ' según el Registro de Compras y Ventas' : ' (estimado)'}.` : null,
+      cj.aging.total > 0 ? `Quedan ${money(cj.aging.total)} por cobrar${cj.aging.vencido ? `, de los cuales ${money(cj.aging.vencido)} están vencidos` : ''}.` : null,
+      cj.tieneSaldo && saldo30 != null ? `Si se cumplen los cobros y pagos registrados, en 30 días la caja tendría ${money(saldo30)}${cj.p.primerNegativo ? `; ojo: el ${fmt(cj.p.primerNegativo.fecha)} quedaría en negativo` : ''}.` : null,
+      d.anulado > 0 ? `Se anularon ${money(d.anulado)} con notas de crédito.` : null,
+    ].filter(Boolean);
+    const kpi = (l, v, h, neg) => `<div class="rp-kpi"><div class="label">${l}</div><div class="value ${neg ? 'delta-down' : ''}">${v}</div>${h ? `<div class="hint">${h}</div>` : ''}</div>`;
+    const lista = (t, arr) => `<div><h4 class="sub-h">${t}</h4>${arr.length ? `<table class="rp-table"><tbody>${arr.map(([n, v], i) => `<tr><td>${i + 1}. ${esc(n)}</td><td class="r">${money(v)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted small">Sin datos en el mes.</p>'}</div>`;
+    const mark = state.brand.logo ? `<img src="${esc(state.brand.logo)}" alt="" class="rp-logo">` : `<div class="w-mono rp-mono">${esc((bizName().replace('@', '')[0] || 'S').toUpperCase())}</div>`;
+    return `<div class="topbar no-print"><div><h1>Reporte mensual</h1><div class="sub">Para el dueño, el socio, el contador o el banco. Se imprime o se guarda como PDF.</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="repMes" aria-label="Mes">${[...meses].reverse().map((m) => `<option value="${m}" ${m === mes ? 'selected' : ''}>${nombreMes(m)}${m >= actual ? ' (en curso)' : ''}</option>`).join('')}</select><button class="btn btn-primary btn-sm" id="repPrint">${icon('doc', 15)} Imprimir / Guardar PDF</button></div></div>
+      <article class="reporte card">
+        <header class="rp-head">${mark}<div style="flex:1"><div class="faint small">Reporte mensual</div><h2>${esc(bizName().replace(/^@/, ''))}</h2><div class="muted">${nombreMes(mes)}${mes >= actual ? ' (mes en curso)' : ''}</div></div><div class="faint small" style="text-align:right">Emitido el ${hoy.toLocaleDateString(APP.locale, { day: 'numeric', month: 'long', year: 'numeric' })}<br>${d.fuente === 'sii' ? 'Fuente: Registro de Compras y Ventas (SII)' : 'Fuente: planillas de ventas de la empresa'}</div></header>
+        <section><h3>Resumen</h3><ul class="rp-frases">${frases.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
+        <section class="rp-kpis">
+          ${kpi('Ventas netas', money(d.ventas), delta == null ? '' : `${delta >= 0 ? '▲' : '▼'} ${pctTxt(delta)} vs ${nombreMes(prevMes).toLowerCase()}`)}
+          ${kpi(d.fuente === 'sii' ? 'Ventas − compras' : 'Margen bruto', money(d.margen), d.ventas ? pct(d.margen / d.ventas) : '')}
+          ${kpi('Gastos registrados', money(d.gastos), d.gastos ? '' : 'Sin gastos registrados')}
+          ${kpi('Resultado del mes', money(d.resultado), 'Antes de impuestos a la renta', d.resultado < 0)}
+          ${d.iva ? kpi('IVA a pagar (F29)', money(d.iva), d.ivaFuente === 'SII' ? 'Según SII' : 'Estimado') : ''}
+          ${kpi('Por cobrar', money(cj.aging.total), cj.aging.vencido ? `${money(cj.aging.vencido)} vencido` : 'Nada vencido', cj.aging.vencido > 0)}
+          ${cj.tieneSaldo && saldo30 != null ? kpi('Caja en 30 días', money(saldo30), `Hoy: ${money(Number(c.saldoCaja))}`, saldo30 < 0) : ''}
+        </section>
+        <section><h3>Ventas netas · últimos ${hist.length} meses</h3><div class="rp-bars">${hist.map((x) => `<div class="rp-bar ${x.m === mes ? 'on' : ''}"><span class="rp-bl">${esc(nombreMes(x.m).slice(0, 3))} ${x.m.slice(2, 4)}</span><span class="rp-bt"><span style="width:${(x.v / maxH) * 100}%"></span></span><span class="rp-bv num">${money(x.v)}</span></div>`).join('')}</div></section>
+        <section class="rp-two">${topP.length ? lista('Productos más vendidos', topP) : ''}${lista('Principales clientes', topC)}</section>
+        <section><h3>Qué hacer ahora</h3>${acciones.length ? `<ol class="rp-acc">${acciones.map((a) => `<li><b>${esc(a.verbo)}</b> · ${money(a.monto)}<div class="small muted">${esc(a.texto)}</div></li>`).join('')}</ol>` : '<p class="muted">Sin acciones urgentes.</p>'}</section>
+        <footer class="rp-foot">Generado con StockRadar a partir de los datos cargados por la empresa. Las cifras de IVA, caja y proyecciones son estimaciones referenciales; confírmalas con tu contador antes de declarar o decidir.</footer>
+      </article>`;
+  },
+  'reporte:after'() {
+    if ($('#repMes')) $('#repMes').onchange = (e) => { state._repMes = e.target.value; render('reporte'); };
+    if ($('#repPrint')) $('#repPrint').onclick = () => {
+      log('reporte', `Imprimió/guardó el reporte de ${$('#repMes').value}`);
+      const t = document.title; document.title = `Reporte ${bizName().replace(/^@/, '')} ${$('#repMes').value}`;
+      try { window.print(); } catch { toast('Tu navegador no permite imprimir aquí.'); }
+      setTimeout(() => { document.title = t; }, 1000);
+    };
   },
 
   contabilidad() {

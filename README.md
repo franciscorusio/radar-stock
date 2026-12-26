@@ -59,6 +59,8 @@ Se pueden subir los archivos `RCV_VENTA_…csv` y `RCV_COMPRA_…csv` que se des
 
 ## Funciones de gestión
 
+- **Reporte mensual:** resumen del mes elegido con la marca de la empresa (frases simples, ventas, margen, gastos, resultado, IVA, por cobrar, caja a 30 días, últimos 6 meses, productos y clientes principales, qué hacer ahora). Botón "Imprimir / Guardar PDF" con diseño A4 en blanco.
+
 - **Modo demo:** `app.html?demo=comercio` (ferretería) y `app.html?demo=servicios` (consultora) abren empresas de ejemplo con datos ficticios generados con fechas de hoy, sin registro y sin guardar nada (`js/demo.js`). Enlazado desde la portada.
 - **Guía de inicio:** a una cuenta nueva le pregunta qué vende, le dice qué subir y le pide su saldo de caja; después, una lista de "Primeros pasos" muestra lo que falta configurar.
 
