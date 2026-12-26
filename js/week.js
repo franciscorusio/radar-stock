@@ -74,8 +74,11 @@ export function accionesSemana({ caja, plan, elim, metaInfo, eq, rcv, hayStock, 
     add({ id: `meta:${semanaKey(hoy)}`, level: 'warn', verbo: 'Empuja las ventas para llegar a tu meta', texto: `Al ritmo actual cerrarías el mes en ${Math.round(metaInfo.pctProy * 100)}% de la meta. Haz una promoción con tus productos estrella.`, monto: Math.max(0, metaInfo.meta - metaInfo.proyeccion), go: 'precios' });
   }
   // 9) Bajo el punto de equilibrio (servicios o comercio)
-  if (eq && rcv?.ultimo && rcv.ultimo.ventasNetas * 1.19 < eq.conIva) {
-    add({ id: `equilibrio:${rcv.ultimo.periodo}`, level: 'warn', verbo: 'Vende más para cubrir tus gastos', texto: 'El último mes facturaste menos que tu punto de equilibrio.', monto: eq.conIva - rcv.ultimo.ventasNetas * 1.19, go: 'gastos' });
+  // (usa el último mes completo, no el mes en curso)
+  const actual = `${h.getFullYear()}${String(h.getMonth() + 1).padStart(2, '0')}`;
+  const ult = rcv?.porPeriodo?.filter((p) => p.periodo < actual).slice(-1)[0];
+  if (eq && ult && ult.ventasNetas * 1.19 < eq.conIva) {
+    add({ id: `equilibrio:${ult.periodo}`, level: 'warn', verbo: 'Vende más para cubrir tus gastos', texto: 'El último mes completo facturaste menos que tu punto de equilibrio.', monto: eq.conIva - ult.ventasNetas * 1.19, go: 'gastos' });
   }
 
   out.sort((a, b) => PRIO[b.level] - PRIO[a.level] || b.monto - a.monto);

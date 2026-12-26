@@ -3,19 +3,20 @@
 // Cada sección es una función en VIEWS. Para agregar un módulo nuevo:
 //   1) añade una entrada en NAV  2) añade su función en VIEWS.
 // =============================================================
-import { store } from './store.js?v=202612260127';
-import { APP } from './config.js?v=202612260127';
-import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js?v=202612260127';
-import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260127';
-import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260127';
-import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260127';
-import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260127';
-import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612260127';
-import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260127';
-import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260127';
-import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260127';
-import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260127';
-import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260127';
+import { store } from './store.js?v=202612260137';
+import { APP } from './config.js?v=202612260137';
+import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js?v=202612260137';
+import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260137';
+import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260137';
+import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260137';
+import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260137';
+import { demoStore } from './demo.js?v=202612260137';
+import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612260137';
+import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260137';
+import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260137';
+import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260137';
+import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260137';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260137';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -138,9 +139,18 @@ function cajaCtx(s, rcv) {
   const pend = resumenPagos(state.pagos).pend;
   const ivas = rcv ? rcv.porPeriodo.map((p) => ({ fecha: venceF29(p.periodo), monto: p.ivaPagar + (c.ppmTasa > 0 ? Math.round((p.ventasNetas * c.ppmTasa) / 100) : 0), etiqueta: `F29 ${periodoLabel(p.periodo)}` })).filter((i) => i.monto > 0 && i.fecha >= new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) : [];
   // Ventas al contado estimadas (boletas, caja): promedio diario de los últimos 3 meses completos
+  // Si además hay facturas en el SII, solo se cuenta la parte de las ventas que no se factura (para no contarla dos veces)
   let ventaDiaria = 0;
-  const usaVentas = c.ventasEnCaja == null ? !!s && !cobrar.some((i) => i.saldo > 0) : !!c.ventasEnCaja;
-  if (s && usaVentas) { const ms = s.completeMonths.slice(-3); const dias = ms.length * 30.4; ventaDiaria = dias ? ms.reduce((a, m) => a + m.revenue, 0) / dias : 0; }
+  const usaVentas = c.ventasEnCaja == null ? !!s : !!c.ventasEnCaja;
+  if (s && usaVentas) {
+    const ms = s.completeMonths.slice(-3); const dias = ms.length * 30.4;
+    ventaDiaria = dias ? ms.reduce((a, m) => a + m.revenue, 0) / dias : 0;
+    if (rcv) {
+      const ps = rcv.porPeriodo.slice(-3), tot = ps.reduce((a, p) => a + p.ventas.reduce((b, d) => b + Math.max(0, d.total), 0), 0);
+      const fac = ps.reduce((a, p) => a + p.ventas.filter((d) => [33, 34, 110].includes(d.tipo)).reduce((b, d) => b + Math.max(0, d.total), 0), 0);
+      if (tot > 0) ventaDiaria *= 1 - fac / tot;
+    }
+  }
   const tieneSaldo = c.saldoCaja != null && c.saldoCaja !== '';
   const p = proyeccion({ saldo: tieneSaldo ? Number(c.saldoCaja) : 0, hoy, dias: 90, cobrar, pagar: pend, gastos: state.gastos, diaGastos: Number(c.diaGastos) || 5, ivas, ventaDiaria });
   return { cobrar, aging, atraso, pend, ivas, ventaDiaria, usaVentas, tieneSaldo, p, hayVentas: !!s };
@@ -161,7 +171,42 @@ function semanaCard(k) {
       <div class="acc-monto"><b class="num">${money(a.monto)}</b><a href="#" data-go="${a.go}" class="small">Ir →</a></div></li>`).join('')}</ol>${w.resto ? `<p class="faint small" style="margin:8px 0 0">Y ${w.resto} acción(es) más de menor prioridad en tus alertas.</p>` : ''}`
       : `<p class="muted" style="margin:0">No hay acciones urgentes esta semana. ${state.cfg.saldoCaja == null ? 'Para que te avise antes de quedarte sin caja, ingresa tu saldo en <a href="#" data-go="caja">Flujo de caja</a>.' : 'Sigue así.'}</p>`}</div>`;
 }
+// ---------------- Guía de inicio ----------------
+function guiaInicio() {
+  const t = state.cfg.tipoEmpresa || 'auto', c = state.cfg;
+  const opt = (v, titulo, sub, ico) => `<button class="tipo-btn ${t === v ? 'on' : ''}" data-tipo="${v}">${icon(ico, 22)}<b>${titulo}</b><span class="small muted">${sub}</span></button>`;
+  const subir = t === 'servicios'
+    ? `<p class="small muted">Descarga desde sii.cl tu <b>Registro de Compras y Ventas</b> (ventas y compras del mes) y súbelo. Con eso verás tu IVA, quién te debe y tu flujo de caja.</p><button class="btn btn-primary btn-sm" data-go="datos">Subir planillas del SII</button> <a href="#" data-go="sii" class="small">¿Cómo las descargo?</a>`
+    : t === 'comercio' || t === 'mixto'
+      ? `<p class="small muted">Exporta tus <b>ventas por producto</b> desde tu caja o sistema a Excel/CSV y, si puedes, tu <b>stock</b>. ${t === 'mixto' ? 'Suma también tus planillas del SII. ' : ''}No tiene que estar perfecto: reconocemos los nombres de columnas.</p><button class="btn btn-primary btn-sm" data-go="datos">Subir mis planillas</button> <a href="#" data-tpl="data/plantilla-ventas.csv" class="small">Plantilla de ventas</a>`
+      : '<p class="small muted">Elige primero qué vende tu empresa para mostrarte qué subir.</p>';
+  return `<div class="card guia"><h2 style="font-size:22px;margin:0 0 4px">Empecemos en 3 pasos</h2><p class="muted" style="margin:0 0 18px">En 5 minutos tendrás tu primer resumen. No necesitas cargar todo: la página se adapta a lo que subas.</p>
+    <div class="paso"><span class="paso-n ${t !== 'auto' ? 'ok' : ''}">${t !== 'auto' ? '✓' : '1'}</span><div style="flex:1"><b>¿Qué vende tu empresa?</b>
+      <div class="tipos">${opt('comercio', 'Productos', 'Tienda, almacén, ferretería, e-commerce', 'cart')}${opt('servicios', 'Servicios', 'Consultoría, construcción, transporte, salud', 'users')}${opt('mixto', 'Ambos', 'Vendo productos y presto servicios', 'spark')}</div></div></div>
+    <div class="paso"><span class="paso-n">2</span><div style="flex:1"><b>Sube lo que tengas</b>${subir}</div></div>
+    <div class="paso"><span class="paso-n ${c.saldoCaja != null ? 'ok' : ''}">${c.saldoCaja != null ? '✓' : '3'}</span><div style="flex:1"><b>Anota cuánta plata tienes hoy</b><p class="small muted">Con tu saldo en banco y caja te avisamos antes de que falte plata.</p><button class="btn btn-sm" data-go="caja">Ir a Flujo de caja</button></div></div>
+    <p class="small muted" style="margin:14px 0 0">¿Quieres ver primero cómo se ve con datos? Abre una empresa de ejemplo: <a href="app.html?demo=comercio">comercio</a> · <a href="app.html?demo=servicios">servicios</a></p></div>`;
+}
+function primerosPasos() {
+  if (state.cfg.guiaOculta || DEMO) return '';
+  const c = datosCargados();
+  const pasos = [
+    ['Cargar tus datos', c.ventas || c.stock || c.rcv, 'datos'],
+    ['Ingresar tu saldo de caja', state.cfg.saldoCaja != null, 'caja'],
+    ['Registrar tus gastos fijos', state.gastos.length > 0, 'gastos'],
+    ['Anotar facturas de proveedores', state.pagos.length > 0, 'pagos'],
+    ['Poner tu logo y color', !!(state.brand.logo || state.cfg.accent), 'ajustes'],
+  ];
+  const hechos = pasos.filter((p) => p[1]).length;
+  if (hechos === pasos.length) return '';
+  return `<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h3>Primeros pasos · ${hechos} de ${pasos.length}</h3><p class="card-sub">Mientras más completes, más precisas son tus recomendaciones</p></div><button class="btn btn-sm btn-ghost" id="guiaOff">Ocultar</button></div>
+    <div class="bar" style="margin:0 0 12px"><div class="bar-fill" style="width:${(hechos / pasos.length) * 100}%"></div></div>
+    <div class="activa">${pasos.map(([t, ok, go]) => `<a href="#" data-go="${go}" class="tag ${ok ? 'good' : 'C'}" style="text-decoration:none">${ok ? '✓' : '○'} ${t}</a>`).join('')}</div></div>`;
+}
+
 function semanaAfter() {
+  document.querySelectorAll('[data-tipo]').forEach((b) => (b.onclick = async () => { state.cfg.tipoEmpresa = b.dataset.tipo; await state.S.saveSettings(state.user.uid, state.cfg); log('ajustes', `Eligió tipo de empresa: ${b.dataset.tipo}`); render('resumen'); }));
+  if ($('#guiaOff')) $('#guiaOff').onclick = async () => { state.cfg.guiaOculta = 1; await state.S.saveSettings(state.user.uid, state.cfg); render('resumen'); };
   document.querySelectorAll('[data-hecha]').forEach((c) => (c.onchange = async () => {
     const key = semanaKeyActual(); const h = new Set(state.cfg.semanaHechas?.[key] || []);
     if (c.checked) h.add(c.dataset.hecha); else h.delete(c.dataset.hecha);
@@ -268,7 +313,7 @@ function rcvResumen() {
   const gastosMes = gastosDelMes(state.gastos, `${u.periodo.slice(0, 4)}-${u.periodo.slice(4)}`).reduce((a, g) => a + Number(g.monto || 0), 0);
   const resultado = u.ventasNetas - u.comprasNetas - gastosMes;
   const vence = venceF29(u.periodo);
-  return welcome(`${esc(k.perfil.etiqueta)} · datos del SII ${r.periodos.length > 1 ? `de ${periodoLabel(r.periodos[0])} a ${periodoLabel(u.periodo)}` : `de ${periodoLabel(u.periodo)}`}`, `<button class="btn btn-sm" data-go="sii">${icon('bank', 15)} Ver detalle SII</button><button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Cargar más meses</button>`) + semanaCard(k) +
+  return welcome(`${esc(k.perfil.etiqueta)} · datos del SII ${r.periodos.length > 1 ? `de ${periodoLabel(r.periodos[0])} a ${periodoLabel(u.periodo)}` : `de ${periodoLabel(u.periodo)}`}`, `<button class="btn btn-sm" data-go="sii">${icon('bank', 15)} Ver detalle SII</button><button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Cargar más meses</button>`) + semanaCard(k) + primerosPasos() +
     `<div class="grid g4" style="margin-bottom:18px">
       <div class="card stat">${chip('money')}<div class="label">Facturación neta · ${periodoLabel(u.periodo)}</div><div class="value">${money(u.ventasNetas)}</div><div class="hint">${delta == null ? `${u.ventas.length} documentos de venta` : `<span class="${delta >= 0 ? 'delta-up' : 'delta-down'}">${delta >= 0 ? '▲' : '▼'} ${pct(Math.abs(delta))}</span> vs ${periodoLabel(prev.periodo)}`}</div></div>
       <div class="card stat">${chip('bank')}<div class="label">IVA estimado a pagar (F29)</div><div class="value">${money(u.ivaPagar)}</div><div class="hint">Vence el ${vence.toLocaleDateString(APP.locale, { day: 'numeric', month: 'short' })}${u.remanente ? ` · remanente ${money(u.remanente)}` : ''}</div></div>
@@ -411,14 +456,14 @@ const VIEWS = {
     const name = state.profile.business || `@${state.profile.username}`;
     if (!s && state.rcv.length) return rcvResumen();
     if (!s) return welcome('Tu panel se llenará con tus datos reales.', `<button class="btn btn-primary btn-sm" data-go="datos">${icon('upload', 15)} Cargar mis datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) + (state.pagos.length || state.cobros.length ? semanaCard(ctx()) : '') +
-      emptyState('Aún no hay ventas cargadas', 'Sube tu planilla de ventas (Excel o CSV) y, si puedes, la de stock. StockRadar no muestra cifras inventadas: todo sale de tus archivos.');
+      guiaInicio();
     const ms = s.months, last = ms[ms.length - 1], prev = ms[ms.length - 2];
     const delta = s.lastMonthComplete && prev && prev.revenue > 0 ? (last.revenue - prev.revenue) / prev.revenue : null;
     const { plan, elim, margenNeto, metaInfo, alerts: al, eq } = ctx();
     const urgent = plan.rows.filter((r) => r.urgente).length;
     const buyCost = plan.rows.reduce((a, r) => a + (r.costo || 0), 0);
     const elimCap = elim.rows.filter((r) => r.level === 'eliminar').reduce((a, r) => a + (r.capital || 0), 0);
-    return welcome(`Datos del ${fdate(s.from)} al ${fdate(s.to)} · ${nf.format(s.products.length)} productos vendidos`, `<button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Actualizar datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) + semanaCard(ctx()) +
+    return welcome(`Datos del ${fdate(s.from)} al ${fdate(s.to)} · ${nf.format(s.products.length)} productos vendidos`, `<button class="btn btn-sm" data-go="datos">${icon('upload', 15)} Actualizar datos</button><button class="btn btn-sm" data-go="ajustes">Personalizar marca</button>`) + semanaCard(ctx()) + primerosPasos() +
       `<div class="grid g4" style="margin-bottom:18px">
         <div class="card stat">${chip('money')}<div class="label">Ventas ${mLabel(last.month)}${s.lastMonthComplete ? '' : ` <span class="faint">(hasta el ${s.to.getDate()})</span>`}</div><div class="value">${money(last.revenue)}</div>
           <div class="hint">${delta == null ? (s.lastMonthComplete ? 'Sin mes anterior para comparar' : 'Mes incompleto: no se compara') : `<span class="${delta >= 0 ? 'delta-up' : 'delta-down'}">${delta >= 0 ? '▲' : '▼'} ${pct(Math.abs(delta))}</span> vs ${mLabel(prev.month)}`}</div></div>
@@ -1422,9 +1467,15 @@ window.addEventListener('hashchange', () => render(location.hash.slice(1)));
 $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
 
 // ---------------- inicio ----------------
+const DEMO = new URLSearchParams(location.search).get('demo');
 (async function init() {
-  state.S = await store();
+  state.S = DEMO ? demoStore(DEMO === 'servicios' ? 'servicios' : 'comercio') : await store();
   $('#logout').onclick = async () => { bloquearBoveda(); await state.S.signOut(); location.href = 'index.html'; };
+  if (DEMO) {
+    $('#logout').textContent = 'Salir de la demo';
+    const otro = state.S.tipo === 'servicios' ? 'comercio' : 'servicios';
+    document.body.insertAdjacentHTML('beforeend', `<div class="demo-bar" role="status"><span class="tag warn">DEMO</span> <span>Empresa de ejemplo con <b>datos ficticios</b>. Nada se guarda.</span> <a href="app.html?demo=${otro}${location.hash}">Ver demo de ${otro}</a> <a class="btn btn-primary btn-sm" href="index.html">Crear mi cuenta gratis</a></div>`);
+  }
   window.addEventListener('pagehide', bloquearBoveda);
   state.S.onUser(async (u) => {
     if (!u) { location.href = 'index.html#entrar'; return; }
@@ -1437,7 +1488,7 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
     $('#meBiz').textContent = state.profile.business || u.email;
     const av = $('#meAvatar');
     if (u.photo) { const i = new Image(); i.src = u.photo; i.alt = ''; i.referrerPolicy = 'no-referrer'; av.append(i); } else av.textContent = state.profile.username[0].toUpperCase();
-    $('#modeTag').textContent = state.S.mode === 'local' ? 'Modo local · datos solo en este navegador' : 'Sincronizado en la nube';
+    $('#modeTag').textContent = state.S.mode === 'demo' ? 'Empresa de ejemplo · datos ficticios' : state.S.mode === 'local' ? 'Modo local · datos solo en este navegador' : 'Sincronizado en la nube';
     const [v, s, g, lg, ft, py, od, rc, bv, cb] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto', 'pagos', 'ordenes', 'rcv', 'boveda', 'cobros'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
     state.vault.bloque = bv?.rows?.[0] || null;
     state.cobros = cb?.rows || [];

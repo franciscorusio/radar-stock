@@ -4,7 +4,7 @@
 // clientes y proveedores, detecta el tipo de empresa y sugiere qué
 // revisar. Funciones puras.
 // =============================================================
-import { parseNum, parseDate } from './data.js?v=202612260127';
+import { parseNum, parseDate } from './data.js?v=202612260137';
 
 export const TIPO_DOC = {
   29: 'Factura de inicio', 30: 'Factura', 32: 'Factura exenta', 33: 'Factura electrónica', 34: 'Factura exenta electrónica',

@@ -59,6 +59,9 @@ Se pueden subir los archivos `RCV_VENTA_…csv` y `RCV_COMPRA_…csv` que se des
 
 ## Funciones de gestión
 
+- **Modo demo:** `app.html?demo=comercio` (ferretería) y `app.html?demo=servicios` (consultora) abren empresas de ejemplo con datos ficticios generados con fechas de hoy, sin registro y sin guardar nada (`js/demo.js`). Enlazado desde la portada.
+- **Guía de inicio:** a una cuenta nueva le pregunta qué vende, le dice qué subir y le pide su saldo de caja; después, una lista de "Primeros pasos" muestra lo que falta configurar.
+
 - **Tu semana en 1 minuto:** arriba del Resumen, las 3–5 acciones más importantes de la semana (evitar quedarse sin caja, cobrar vencidos, pagar proveedores y F29, reponer stock, dejar de pedir, meta del mes), ordenadas por urgencia y monto, con casilla para marcarlas como hechas.
 
 - **Flujo de caja:** cuentas por cobrar desde las facturas del SII (descontando notas de crédito) y cobros manuales, con antigüedad de la deuda, pagos parciales y recordatorio de cobro; proyección día a día de 90 días con pagos a proveedores, gastos fijos, F29 y ventas al contado estimadas; alerta si la caja queda negativa.
