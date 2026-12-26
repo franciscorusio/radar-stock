@@ -1,8 +1,8 @@
 // =============================================================
-// StockRadar · Bóveda de credenciales (conocimiento cero)
+// Pymio · Bóveda de credenciales (conocimiento cero)
 // La clave tributaria se cifra EN EL NAVEGADOR con una contraseña maestra
 // que solo conoce el usuario. Se guarda únicamente el resultado cifrado.
-// Ni StockRadar ni el servidor pueden leerla: si se olvida la contraseña
+// Ni Pymio ni el servidor pueden leerla: si se olvida la contraseña
 // maestra, la bóveda no se puede recuperar (hay que crearla de nuevo).
 //   Derivación de clave: PBKDF2-SHA-256, 600.000 iteraciones, sal aleatoria de 16 bytes
 //   Cifrado: AES-256-GCM con IV aleatorio de 12 bytes (autenticado: detecta alteraciones)

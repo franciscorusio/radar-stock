@@ -1,5 +1,5 @@
-// StockRadar · Landing + registro + nombre de usuario
-import { store } from './store.js?v=202612260151';
+// Pymio · Landing + registro + nombre de usuario
+import { store } from './store.js?v=202612261555';
 
 const $ = (s) => document.querySelector(s);
 const modal = $('#authModal');

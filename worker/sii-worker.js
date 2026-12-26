@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Conector SII (Cloudflare Worker)
+// Pymio · Conector SII (Cloudflare Worker)
 // Recibe RUT + clave tributaria en cada solicitud, inicia sesión en el SII,
 // descarga el Registro de Compras y Ventas del período y lo devuelve como CSV.
 // NO guarda, NO registra (logs) y NO reenvía las credenciales a ningún otro lugar.
@@ -28,11 +28,11 @@ export default {
     if (!okOrigin) return json(403, { error: 'Origen no permitido.' });
     if (request.method !== 'POST' || new URL(request.url).pathname !== '/rcv') return json(404, { error: 'No encontrado.' });
 
-    // Solo usuarios con sesión iniciada en StockRadar (si FIREBASE_PROJECT_ID está configurado)
+    // Solo usuarios con sesión iniciada en Pymio (si FIREBASE_PROJECT_ID está configurado)
     if (env.FIREBASE_PROJECT_ID) {
       const tok = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
       const user = await verifyFirebaseToken(tok, env.FIREBASE_PROJECT_ID).catch(() => null);
-      if (!user) return json(401, { error: 'Debes iniciar sesión en StockRadar para usar el conector.' });
+      if (!user) return json(401, { error: 'Debes iniciar sesión en Pymio para usar el conector.' });
     }
 
     let body;

@@ -1,9 +1,9 @@
 // =============================================================
-// StockRadar · Cuentas y almacenamiento
+// Pymio · Cuentas y almacenamiento
 // Firebase (si está configurado) o modo local (navegador).
 // Misma interfaz para ambos: el resto de la app no sabe cuál usa.
 // =============================================================
-import { firebaseConfig } from './config.js?v=202612260151';
+import { firebaseConfig } from './config.js?v=202612261555';
 
 const FB_VER = '10.14.1';
 const CHUNK = 1500;
@@ -115,6 +115,8 @@ function localImpl() {
 
   // IndexedDB para datasets grandes
   const idb = new Promise((res, rej) => {
+    // Nombre interno heredado de cuando la app se llamaba StockRadar: no cambiarlo,
+    // ahí están las planillas ya guardadas en el navegador.
     const r = indexedDB.open('stockradar', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('kv');
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);

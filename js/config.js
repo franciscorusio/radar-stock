@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Configuración
+// Pymio · Configuración
 // 1) Crea un proyecto gratis en https://console.firebase.google.com
 // 2) Agrega una "App web" y copia aquí los valores de firebaseConfig
 // 3) Activa Authentication → Google y Correo/contraseña; crea Firestore
@@ -18,7 +18,7 @@ export const firebaseConfig = {
 };
 
 export const APP = {
-  name: 'StockRadar',
+  name: 'Pymio',
   country: 'Chile',
   currency: 'CLP',
   locale: 'es-CL',
@@ -27,6 +27,6 @@ export const APP = {
   // (Restricciones de aplicación → Sitios web → franciscorusio.github.io/*).
   youtubeKey: '',
   // Dirección del conector SII publicado en Cloudflare Workers (ver worker/README.md),
-  // ej: 'https://stockradar-sii.TU-CUENTA.workers.dev'. Vacío = conexión directa desactivada.
+  // ej: 'https://pymio-sii.TU-CUENTA.workers.dev'. Vacío = conexión directa desactivada.
   siiWorkerUrl: '',
 };

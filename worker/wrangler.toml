@@ -1,4 +1,4 @@
-name = "stockradar-sii"
+name = "pymio-sii"
 main = "sii-worker.js"
 compatibility_date = "2026-12-01"
 

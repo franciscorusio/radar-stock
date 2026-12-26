@@ -1,10 +1,10 @@
 // =============================================================
-// StockRadar · Asistente de productos (reglas, sin IA)
+// Pymio · Asistente de productos (reglas, sin IA)
 // Revisa cada producto de tu planilla de stock y dice qué hacer con él,
 // qué productos en tendencia se le parecen y busca un video corto viral real.
 // =============================================================
-import { tokens } from './analytics.js?v=202612260151';
-import { detectRubros, ownedMatch } from './market.js?v=202612260151';
+import { tokens } from './analytics.js?v=202612261555';
+import { detectRubros, ownedMatch } from './market.js?v=202612261555';
 
 const stem = (w) => (w.length > 4 ? w.replace(/(es|s)$/, '') : w);
 const stk = (t) => tokens(t).map(stem);

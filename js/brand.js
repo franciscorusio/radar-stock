@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Marca de cada empresa: logo, color y fondo
+// Pymio · Marca de cada empresa: logo, color y fondo
 // =============================================================
 
 export const COLORES = [

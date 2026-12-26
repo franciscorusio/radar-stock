@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Flujo de caja y cuentas por cobrar
+// Pymio · Flujo de caja y cuentas por cobrar
 // Quién te debe, a quién le debes y cuánta plata tendrás día a día
 // los próximos 90 días. Funciones puras (sin acceso a la página).
 // =============================================================

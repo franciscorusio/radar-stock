@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-StockRadar · Descarga de tendencias reales (se ejecuta a diario en GitHub Actions).
+Pymio · Descarga de tendencias reales (se ejecuta a diario en GitHub Actions).
 
 Fuentes:
   - Google Trends "Trending now" (RSS oficial público) para Chile y varios países.
@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "trends.json")
-UA = {"User-Agent": "Mozilla/5.0 (StockRadar trends bot)"}
+UA = {"User-Agent": "Mozilla/5.0 (Pymio trends bot)"}
 HT = "{https://trends.google.com/trending/rss}"
 WORLD = [("US", "EE.UU."), ("MX", "México"), ("ES", "España"), ("BR", "Brasil"), ("AR", "Argentina"), ("GB", "Reino Unido")]
 now = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")

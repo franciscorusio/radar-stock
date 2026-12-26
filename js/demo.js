@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Modo demo
+// Pymio · Modo demo
 // Empresas de ejemplo con datos FICTICIOS generados al momento,
 // con fechas relativas a hoy. No se guardan en ningún lado: al salir
 // de la demo desaparecen. Sirve para mostrar la página sin subir nada.
@@ -146,7 +146,7 @@ export function demoStore(tipo = 'comercio', hoy = new Date()) {
   const profile = { ...d.profile, settings: d.settings };
   const ds = new Map(Object.entries(d.data).map(([k, rows]) => [k, { meta: { fileName: `Ejemplo (DEMO)`, count: rows.length, updatedAt: hoy.toISOString() }, rows }]));
   const log = [{ type: 'demo', text: 'Abrió la empresa de ejemplo (datos ficticios)', at: hoy.toISOString() }];
-  const user = { uid: 'demo', email: 'demo@stockradar', name: 'Demo', provider: 'demo' };
+  const user = { uid: 'demo', email: 'demo@pymio', name: 'Demo', provider: 'demo' };
   return {
     mode: 'demo', tipo,
     onUser(cb) { setTimeout(() => cb(user), 0); return () => {}; },

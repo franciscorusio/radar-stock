@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-StockRadar · Productos y videos virales por rubro (corre a diario en GitHub Actions).
+Pymio · Productos y videos virales por rubro (corre a diario en GitHub Actions).
 
 Solo fuentes oficiales con acceso gratuito. Cada una se activa con secretos del repositorio:
   - YouTube Data API v3 ............ YOUTUBE_API_KEY
@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "data", "viral.json")
 RUBROS = json.load(open(os.path.join(ROOT, "data", "rubros.json"), encoding="utf-8"))
-UA = {"User-Agent": "Mozilla/5.0 (StockRadar viral bot)", "Accept": "application/json"}
+UA = {"User-Agent": "Mozilla/5.0 (Pymio viral bot)", "Accept": "application/json"}
 NOW = datetime.now(timezone.utc)
 iso = lambda d=None: (d or datetime.now(timezone.utc)).isoformat(timespec="seconds")
 

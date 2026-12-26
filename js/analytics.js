@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Motor de análisis
+// Pymio · Motor de análisis
 // Funciones puras: reciben filas ya validadas y devuelven resultados.
 // Nada aquí inventa datos: si faltan datos, se devuelve null / avisos.
 // =============================================================

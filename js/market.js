@@ -1,10 +1,10 @@
 // =============================================================
-// StockRadar · Oportunidades de mercado (reglas, sin IA)
+// Pymio · Oportunidades de mercado (reglas, sin IA)
 // Cruza tu catálogo con datos reales de YouTube, Mercado Libre,
 // AliExpress y Google Trends (data/viral.json, data/trends.json).
 // Nada se inventa: cada recomendación lista su evidencia y enlace.
 // =============================================================
-import { tokens } from './analytics.js?v=202612260151';
+import { tokens } from './analytics.js?v=202612261555';
 
 // palabras sin plural simple (zapatillas → zapatilla, cargadores → cargador)
 const stem = (w) => (w.length > 4 ? w.replace(/(es|s)$/, '') : w);

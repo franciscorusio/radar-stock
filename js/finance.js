@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Finanzas del negocio: gastos, IVA, punto de equilibrio,
+// Pymio · Finanzas del negocio: gastos, IVA, punto de equilibrio,
 // metas, alertas y precios. Funciones puras.
 // =============================================================
 export const IVA = 0.19;

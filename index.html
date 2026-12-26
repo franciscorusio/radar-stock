@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StockRadar · Analiza tus ventas y compra el stock justo</title>
-<meta name="claude:search" content="StockRadar es una plataforma web para negocios en Chile: el usuario crea su cuenta, sube sus planillas de ventas y stock en Excel o CSV y recibe un panel oscuro y moderno con compras sugeridas por mes, productos que dejar de pedir, pronóstico de ventas, contabilidad y tendencias de mercado. Similar a un dashboard de inventario o un sistema de reposición.">
-<meta name="description" content="StockRadar analiza tus ventas reales, te dice cuánto stock comprar cada mes, qué productos dejar de pedir y qué está en tendencia en Chile y el mundo.">
+<title>Pymio · Analiza tus ventas y compra el stock justo</title>
+<meta name="claude:search" content="Pymio es una plataforma web para negocios en Chile: el usuario crea su cuenta, sube sus planillas de ventas y stock en Excel o CSV y recibe un panel oscuro y moderno con compras sugeridas por mes, productos que dejar de pedir, pronóstico de ventas, contabilidad y tendencias de mercado. Similar a un dashboard de inventario o un sistema de reposición.">
+<meta name="description" content="Pymio analiza tus ventas reales, te dice cuánto stock comprar cada mes, qué productos dejar de pedir y qué está en tendencia en Chile y el mundo.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612260151">
+<link rel="stylesheet" href="css/styles.css?v=202612261555">
 </head>
 <body>
 
 <nav class="nav">
-  <a class="brand" href="#"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#04120c" stroke-width="2.6" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg></span>StockRadar</a>
+  <a class="brand" href="#"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#04120c" stroke-width="2.6" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg></span>Pymio</a>
   <div class="nav-links">
     <a href="#funciones">Funciones</a>
     <a href="#como">Cómo funciona</a>
@@ -30,7 +30,7 @@
     <div>
       <div class="pill"><span class="dot"></span>Hecho para negocios en Chile</div>
       <h1>Compra el stock <span class="grad">justo</span>.<br>Vende más. Deja de perder plata.</h1>
-      <p class="lead">StockRadar lee tus ventas, tu stock y tus facturas del SII, y cada semana te dice qué hacer: a quién cobrar, cuánto comprar, qué dejar de pedir y cuánta plata tendrás en caja.</p>
+      <p class="lead">Pymio lee tus ventas, tu stock y tus facturas del SII, y cada semana te dice qué hacer: a quién cobrar, cuánto comprar, qué dejar de pedir y cuánta plata tendrás en caja.</p>
       <div class="hero-cta">
         <button class="btn btn-primary" data-auth="signup">Crear cuenta gratis
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
@@ -90,7 +90,7 @@
     <div class="feature ico" style="margin:0;padding:0;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#34d399"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
     <div>
       <h2 style="font-size:28px">Datos reales. Nada inventado.</h2>
-      <p class="muted" style="margin:0 0 10px">Cada número sale de tus planillas o de fuentes públicas oficiales (Google Trends, Mercado Libre). Si falta un dato, StockRadar te lo dice en vez de rellenarlo. Cada recomendación muestra cómo se calculó.</p>
+      <p class="muted" style="margin:0 0 10px">Cada número sale de tus planillas o de fuentes públicas oficiales (Google Trends, Mercado Libre). Si falta un dato, Pymio te lo dice en vez de rellenarlo. Cada recomendación muestra cómo se calculó.</p>
       <p class="faint small" style="margin:0">Los pronósticos son estimaciones estadísticas con su rango de error, no garantías.</p>
     </div>
   </div>
@@ -102,14 +102,14 @@
   <button class="btn btn-primary" data-auth="signup">Crear mi cuenta</button> <a class="btn" href="app.html?demo=comercio">Probar la demo</a>
 </section>
 
-<footer><span>© <span id="yr"></span> StockRadar · <a href="terminos.html">Términos de uso</a> · <a href="privacidad.html">Privacidad</a></span><span>Hecho en Chile 🇨🇱</span></footer>
+<footer><span>© <span id="yr"></span> Pymio · <a href="terminos.html">Términos de uso</a> · <a href="privacidad.html">Privacidad</a></span><span>Hecho en Chile 🇨🇱</span></footer>
 
 <!-- Modal de acceso -->
 <div class="modal-wrap hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="modal">
     <button class="close" data-close aria-label="Cerrar">×</button>
     <div id="stepAuth">
-      <h2 id="authTitle">Bienvenido a StockRadar</h2>
+      <h2 id="authTitle">Bienvenido a Pymio</h2>
       <p class="muted small" style="margin:0">Crea tu cuenta o inicia sesión para continuar.</p>
       <div class="tabs"><button data-tab="signup" class="active">Crear cuenta</button><button data-tab="login">Iniciar sesión</button></div>
       <div id="localBanner" class="banner hidden">Modo local: las cuentas y datos se guardan solo en este navegador hasta configurar Firebase.</div>
@@ -140,6 +140,6 @@
   </div>
 </div>
 
-<script type="module" src="js/landing.js?v=202612260151"></script>
+<script type="module" src="js/landing.js?v=202612261555"></script>
 </body>
 </html>

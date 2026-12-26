@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Tu semana en 1 minuto
+// Pymio · Tu semana en 1 minuto
 // Convierte todo lo que sabe la página en 3–5 acciones concretas,
 // ordenadas por urgencia y por la plata en juego. Función pura.
 // =============================================================

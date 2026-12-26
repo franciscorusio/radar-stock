@@ -1,4 +1,4 @@
-// Pruebas automáticas de los cálculos de StockRadar (node --test tests/)
+// Pruebas automáticas de los cálculos de Pymio (node --test tests/)
 // Todos los datos son inventados y los resultados esperados están verificados a mano.
 import test from 'node:test';
 import assert from 'node:assert/strict';

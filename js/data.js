@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Lectura y validación de planillas (Excel / CSV)
+// Pymio · Lectura y validación de planillas (Excel / CSV)
 // Las filas con errores se informan y NO se usan en los cálculos.
 // =============================================================
 

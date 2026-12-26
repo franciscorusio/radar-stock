@@ -1,5 +1,5 @@
 // =============================================================
-// StockRadar · Operación diaria: clientes, días de venta, promociones,
+// Pymio · Operación diaria: clientes, días de venta, promociones,
 // órdenes de compra y pagos a proveedores. Funciones puras.
 // =============================================================
 const DAY = 864e5;

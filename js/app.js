@@ -1,22 +1,22 @@
 // =============================================================
-// StockRadar · Panel
+// Pymio · Panel
 // Cada sección es una función en VIEWS. Para agregar un módulo nuevo:
 //   1) añade una entrada en NAV  2) añade su función en VIEWS.
 // =============================================================
-import { store } from './store.js?v=202612260151';
-import { APP } from './config.js?v=202612260151';
-import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText, mapHeaders, aoaToRows } from './data.js?v=202612260151';
-import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260151';
-import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260151';
-import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260151';
-import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260151';
-import { demoStore } from './demo.js?v=202612260151';
-import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612260151';
-import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260151';
-import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260151';
-import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260151';
-import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260151';
-import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260151';
+import { store } from './store.js?v=202612261555';
+import { APP } from './config.js?v=202612261555';
+import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText, mapHeaders, aoaToRows } from './data.js?v=202612261555';
+import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612261555';
+import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612261555';
+import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612261555';
+import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612261555';
+import { demoStore } from './demo.js?v=202612261555';
+import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612261555';
+import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612261555';
+import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612261555';
+import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612261555';
+import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612261555';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612261555';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -232,9 +232,9 @@ function renderBrand() {
   applyBrand(brandOf());
   const custom = !!(state.cfg.businessName || state.profile?.business);
   const mark = state.brand.logo ? `<img class="brand-logo" src="${esc(state.brand.logo)}" alt="">` : DEFAULT_MARK;
-  const name = custom ? `<span class="brand-name">${esc(bizName())}<span class="brand-by">con StockRadar</span></span>` : 'StockRadar';
+  const name = custom ? `<span class="brand-name">${esc(bizName())}<span class="brand-by">con Pymio</span></span>` : 'Pymio';
   document.querySelectorAll('[data-brand]').forEach((a) => { a.innerHTML = mark + name; });
-  document.title = custom ? `${bizName()} · StockRadar` : 'Panel · StockRadar';
+  document.title = custom ? `${bizName()} · Pymio` : 'Panel · Pymio';
 }
 function welcome(sub, actions) {
   const mark = state.brand.logo ? `<img class="w-logo" src="${esc(state.brand.logo)}" alt="Logo">` : `<div class="w-mono">${esc((bizName().replace('@', '')[0] || 'S').toUpperCase())}</div>`;
@@ -276,7 +276,7 @@ async function exportXlsx(rows, name) {
   window.XLSX.utils.book_append_sheet(wb, ws, name.slice(0, 30));
   const buf = window.XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
   const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  if (await saveFile(`stockradar-${name}-${today}.xlsx`, new Blob([buf]))) log('descarga', `Descargó ${name}.xlsx`);
+  if (await saveFile(`pymio-${name}-${today}.xlsx`, new Blob([buf]))) log('descarga', `Descargó ${name}.xlsx`);
 }
 const dataSourceNote = () => {
   const v = state.meta.ventas, s = state.meta.stock;
@@ -350,7 +350,7 @@ function siiConnectCard() {
   if (!APP.siiWorkerUrl) return `<div class="card" style="margin-bottom:18px">${head('Descarga tu Registro de Compras y Ventas sin entrar a sii.cl')}<p class="muted" style="margin:0">Aún no está activada en esta página: falta publicar el conector (ver <code>worker/README.md</code>). Mientras tanto, descarga las planillas desde sii.cl y súbelas en <a href="#" data-go="datos">Cargar datos</a>.</p></div>`;
   const seguridad = `<details class="how"><summary>¿Cómo se protege mi clave tributaria?</summary><ul style="margin:8px 0 0;padding-left:18px;line-height:1.7">
     <li>Se cifra <b>en tu navegador</b> con tu contraseña maestra (AES-256-GCM, clave derivada con PBKDF2 de 600.000 iteraciones). Solo se guarda el resultado cifrado.</li>
-    <li>Ni StockRadar ni el conector pueden leerla guardada. Se descifra solo cuando tú pides una descarga y se envía cifrada (HTTPS) al conector, que entra al SII y no la guarda ni la registra.</li>
+    <li>Ni Pymio ni el conector pueden leerla guardada. Se descifra solo cuando tú pides una descarga y se envía cifrada (HTTPS) al conector, que entra al SII y no la guarda ni la registra.</li>
     <li>La bóveda se bloquea sola a los 10 minutos. Si olvidas la contraseña maestra no se puede recuperar: bórrala y créala de nuevo.</li>
     <li>El SII no tiene una conexión oficial para esto: si cambia su sitio, la descarga puede fallar. Siempre puedes subir las planillas a mano.</li></ul></details>`;
   const aviso = local ? '<div class="banner">Estás en modo local: la bóveda se guarda solo en este navegador. Con las cuentas en la nube (Firebase) te sigue a cualquier dispositivo.</div>' : '';
@@ -360,7 +360,7 @@ function siiConnectCard() {
       <div class="field"><label for="vClave">Clave tributaria del SII</label><input id="vClave" type="password" required autocomplete="new-password"></div>
       <div class="field"><label for="vM1">Contraseña maestra (para abrir la bóveda)</label><input id="vM1" type="password" required autocomplete="new-password" placeholder="Mín. 10 caracteres, letras y números"></div>
       <div class="field"><label for="vM2">Repite la contraseña maestra</label><input id="vM2" type="password" required autocomplete="new-password"></div></div>
-      <label class="chk" style="align-items:flex-start"><input type="checkbox" id="vOk" required style="margin-top:3px"> <span class="small">Autorizo a StockRadar a usar mi RUT y clave tributaria <b>solo para descargar mi Registro de Compras y Ventas cuando yo lo pida</b>. Entiendo que se guardan cifradas con mi contraseña maestra, que nadie más puede leerlas y que, si la olvido, deberé ingresarlas de nuevo. Ver <a href="terminos.html" target="_blank" rel="noopener">Términos</a> (punto 5) y <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a>.</span></label>
+      <label class="chk" style="align-items:flex-start"><input type="checkbox" id="vOk" required style="margin-top:3px"> <span class="small">Autorizo a Pymio a usar mi RUT y clave tributaria <b>solo para descargar mi Registro de Compras y Ventas cuando yo lo pida</b>. Entiendo que se guardan cifradas con mi contraseña maestra, que nadie más puede leerlas y que, si la olvido, deberé ingresarlas de nuevo. Ver <a href="terminos.html" target="_blank" rel="noopener">Términos</a> (punto 5) y <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a>.</span></label>
       <button class="btn btn-primary" type="submit">Guardar en mi bóveda cifrada</button><p class="error-msg" id="vErr"></p></form>${seguridad}</div>`;
   if (!v.abierta) return `<div class="card" style="margin-bottom:18px">${head('Tu bóveda está cifrada y bloqueada')}${aviso}
     <form id="vOpen" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end" autocomplete="off"><div class="field" style="margin:0;flex:1;min-width:220px"><label for="vPw">Contraseña maestra</label><input id="vPw" type="password" required autocomplete="current-password"></div>
@@ -679,7 +679,7 @@ const VIEWS = {
         <section><h3>Ventas netas · últimos ${hist.length} meses</h3><div class="rp-bars">${hist.map((x) => `<div class="rp-bar ${x.m === mes ? 'on' : ''}"><span class="rp-bl">${esc(nombreMes(x.m).slice(0, 3))} ${x.m.slice(2, 4)}</span><span class="rp-bt"><span style="width:${(x.v / maxH) * 100}%"></span></span><span class="rp-bv num">${money(x.v)}</span></div>`).join('')}</div></section>
         <section class="rp-two">${topP.length ? lista('Productos más vendidos', topP) : ''}${lista('Principales clientes', topC)}</section>
         <section><h3>Qué hacer ahora</h3>${acciones.length ? `<ol class="rp-acc">${acciones.map((a) => `<li><b>${esc(a.verbo)}</b> · ${money(a.monto)}<div class="small muted">${esc(a.texto)}</div></li>`).join('')}</ol>` : '<p class="muted">Sin acciones urgentes.</p>'}</section>
-        <footer class="rp-foot">Generado con StockRadar a partir de los datos cargados por la empresa. Las cifras de IVA, caja y proyecciones son estimaciones referenciales; confírmalas con tu contador antes de declarar o decidir.</footer>
+        <footer class="rp-foot">Generado con Pymio a partir de los datos cargados por la empresa. Las cifras de IVA, caja y proyecciones son estimaciones referenciales; confírmalas con tu contador antes de declarar o decidir.</footer>
       </article>`;
   },
   'reporte:after'() {
@@ -1384,7 +1384,7 @@ const VIEWS = {
     $('#expTodo').onclick = async () => {
       const out = { exportado: new Date().toISOString(), usuario: state.profile.username, ajustes: state.cfg };
       for (const k of KINDS.filter((x) => !['boveda', 'logo', 'foto'].includes(x))) out[k] = (await state.S.loadDataset(state.user.uid, k).catch(() => null))?.rows || [];
-      await saveFile(`stockradar-mis-datos-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
+      await saveFile(`pymio-mis-datos-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
       log('privacidad', 'Descargó una copia de todos sus datos');
     };
     $('#borrarTodo').onclick = async () => {
