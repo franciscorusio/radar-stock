@@ -11,29 +11,34 @@ export const SCHEMAS = {
   ventas: {
     label: 'Ventas',
     fields: {
-      fecha: { req: true, type: 'date', alias: ['fecha', 'date', 'fecha_venta', 'dia'] },
-      sku: { req: true, type: 'text', alias: ['sku', 'codigo', 'cod', 'id_producto', 'codigo_producto'] },
-      producto: { req: true, type: 'text', alias: ['producto', 'nombre', 'descripcion', 'articulo', 'item'] },
-      categoria: { req: false, type: 'text', alias: ['categoria', 'category', 'familia', 'rubro'] },
-      cantidad: { req: true, type: 'num', alias: ['cantidad', 'unidades', 'qty', 'cant'] },
-      precio_unitario: { req: true, type: 'num', alias: ['precio_unitario', 'precio', 'precio_venta', 'pvp', 'valor_unitario'] },
-      costo_unitario: { req: false, type: 'num', alias: ['costo_unitario', 'costo', 'cost'] },
-      boleta: { req: false, type: 'text', alias: ['boleta', 'n_boleta', 'ticket', 'factura', 'documento', 'id_venta'] },
-      sucursal: { req: false, type: 'text', alias: ['sucursal', 'tienda', 'local', 'comuna', 'region', 'canal'] },
-      cliente: { req: false, type: 'text', alias: ['cliente', 'nombre_cliente', 'rut', 'rut_cliente', 'customer', 'email_cliente', 'comprador'] },
+      fecha: { req: true, type: 'date', label: 'Fecha de la venta', alias: ['fecha', 'date', 'fecha_venta', 'dia', 'fecha_emision', 'fecha_documento', 'fecha_docto', 'fecha_doc', 'fecha_de_venta'] },
+      sku: { req: false, type: 'text', label: 'Código del producto (si no hay, uso el nombre)', alias: ['sku', 'codigo', 'cod', 'id_producto', 'codigo_producto', 'cod_producto', 'codigo_interno', 'ref', 'referencia'] },
+      producto: { req: true, type: 'text', label: 'Nombre del producto', alias: ['producto', 'nombre', 'descripcion', 'articulo', 'item', 'detalle', 'nombre_producto', 'glosa', 'descripcion_articulo', 'descripcion_producto'] },
+      categoria: { req: false, type: 'text', label: 'Categoría', alias: ['categoria', 'category', 'familia', 'rubro', 'linea', 'tipo_producto'] },
+      cantidad: { req: true, type: 'num', label: 'Cantidad vendida', alias: ['cantidad', 'unidades', 'qty', 'cant', 'cantidad_vendida', 'unid'] },
+      precio_unitario: { req: false, type: 'num', label: 'Precio unitario (o usa el total de la línea)', alias: ['precio_unitario', 'precio', 'precio_venta', 'pvp', 'valor_unitario', 'p_unitario', 'precio_unit'] },
+      total: { req: false, type: 'num', label: 'Total de la línea (cantidad × precio)', alias: ['total', 'monto', 'total_linea', 'subtotal', 'venta', 'monto_total', 'total_venta', 'importe', 'total_bruto'] },
+      costo_unitario: { req: false, type: 'num', label: 'Costo unitario', alias: ['costo_unitario', 'costo', 'cost', 'costo_unit', 'precio_costo'] },
+      boleta: { req: false, type: 'text', label: 'N° de boleta o documento', alias: ['boleta', 'n_boleta', 'ticket', 'factura', 'documento', 'id_venta', 'folio', 'n_documento', 'numero_documento', 'n_doc', 'no_doc', 'nro_doc', 'nro_documento', 'numero'] },
+      sucursal: { req: false, type: 'text', label: 'Sucursal o local', alias: ['sucursal', 'tienda', 'local', 'comuna', 'region', 'canal', 'bodega'] },
+      cliente: { req: false, type: 'text', label: 'Cliente (nombre, RUT o correo)', alias: ['cliente', 'nombre_cliente', 'rut', 'rut_cliente', 'customer', 'email_cliente', 'comprador', 'razon_social'] },
     },
+    // Obligatorio: fecha, producto, cantidad y (precio unitario o total de la línea)
+    faltan: (m) => [...['fecha', 'producto', 'cantidad'].filter((f) => !m[f]), ...(m.precio_unitario || m.total ? [] : ['precio_unitario'])],
   },
   stock: {
     label: 'Stock',
     fields: {
-      sku: { req: true, type: 'text', alias: ['sku', 'codigo', 'cod', 'id_producto', 'codigo_producto'] },
-      producto: { req: false, type: 'text', alias: ['producto', 'nombre', 'descripcion', 'articulo'] },
-      categoria: { req: false, type: 'text', alias: ['categoria', 'familia', 'rubro'] },
-      stock_actual: { req: true, type: 'num', alias: ['stock_actual', 'stock', 'existencia', 'existencias', 'inventario', 'unidades'] },
-      costo_unitario: { req: false, type: 'num', alias: ['costo_unitario', 'costo', 'cost', 'precio_compra'] },
-      proveedor: { req: false, type: 'text', alias: ['proveedor', 'supplier'] },
-      dias_reposicion: { req: false, type: 'num', alias: ['dias_reposicion', 'lead_time', 'dias_entrega', 'tiempo_reposicion'] },
+      sku: { req: false, type: 'text', label: 'Código del producto (si no hay, uso el nombre)', alias: ['sku', 'codigo', 'cod', 'id_producto', 'codigo_producto', 'cod_producto', 'codigo_interno', 'ref', 'referencia'] },
+      producto: { req: false, type: 'text', label: 'Nombre del producto', alias: ['producto', 'nombre', 'descripcion', 'articulo', 'detalle', 'nombre_producto', 'glosa'] },
+      categoria: { req: false, type: 'text', label: 'Categoría', alias: ['categoria', 'familia', 'rubro', 'linea'] },
+      stock_actual: { req: true, type: 'num', label: 'Stock actual (unidades)', alias: ['stock_actual', 'stock', 'existencia', 'existencias', 'inventario', 'unidades', 'saldo', 'cantidad', 'disponible', 'stock_disponible'] },
+      costo_unitario: { req: false, type: 'num', label: 'Costo unitario', alias: ['costo_unitario', 'costo', 'cost', 'precio_compra', 'costo_unit', 'precio_costo', 'costo_promedio'] },
+      proveedor: { req: false, type: 'text', label: 'Proveedor', alias: ['proveedor', 'supplier', 'marca_proveedor'] },
+      dias_reposicion: { req: false, type: 'num', label: 'Días de reposición', alias: ['dias_reposicion', 'lead_time', 'dias_entrega', 'tiempo_reposicion', 'plazo_entrega'] },
     },
+    // Obligatorio: stock actual y (código o nombre del producto)
+    faltan: (m) => [...(m.stock_actual ? [] : ['stock_actual']), ...(m.sku || m.producto ? [] : ['sku'])],
   },
 };
 
@@ -75,15 +80,16 @@ export function mapHeaders(headers, schema) {
     const i = normed.findIndex((h) => def.alias.includes(h));
     if (i >= 0) map[field] = headers[i];
   }
-  const missing = Object.entries(schema.fields).filter(([f, d]) => d.req && !map[f]).map(([f]) => f);
-  return { map, missing };
+  return { map, missing: schema.faltan(map) };
 }
 
-// rows: array de objetos {encabezado: valor}
-export function validateRows(rows, kind) {
+// rows: array de objetos {encabezado: valor}. forced: mapeo elegido por el usuario {campo: encabezado}
+export function validateRows(rows, kind, forced = null) {
   const schema = SCHEMAS[kind];
   const headers = rows.length ? Object.keys(rows[0]) : [];
-  const { map, missing } = mapHeaders(headers, schema);
+  const map = forced ? Object.fromEntries(Object.entries(forced).filter(([, h]) => h && headers.includes(h))) : mapHeaders(headers, schema).map;
+  const missing = schema.faltan(map);
+  const base = (rows.headerRow || 0) + 2;
   if (missing.length) return { ok: [], errors: [], missing, map };
   const ok = [], errors = [];
   rows.forEach((raw, i) => {
@@ -93,7 +99,7 @@ export function validateRows(rows, kind) {
     for (const [field, def] of Object.entries(schema.fields)) {
       const v = map[field] ? raw[map[field]] : undefined;
       const blank = v == null || String(v).trim() === '';
-      if (blank) { if (def.req) errs.push(`falta ${field}`); else rec[field] = null; continue; }
+      if (blank) { if (def.req) errs.push(`falta ${def.label.split(' (')[0].toLowerCase()}`); else rec[field] = null; continue; }
       if (def.type === 'num') {
         const n = parseNum(v);
         if (n == null) errs.push(`${field} no es número ("${v}")`);
@@ -106,7 +112,20 @@ export function validateRows(rows, kind) {
         else rec[field] = d;
       } else rec[field] = String(v).trim();
     }
-    if (errs.length) errors.push({ row: i + 2, msg: errs.join('; ') });
+    // Derivados: precio desde el total de la línea; código desde el nombre (y viceversa)
+    if (!errs.length && kind === 'ventas') {
+      if (rec.precio_unitario == null) {
+        if (rec.total != null && rec.cantidad > 0) rec.precio_unitario = Math.round((rec.total / rec.cantidad) * 100) / 100;
+        else errs.push('falta precio unitario o total');
+      }
+      if (!rec.sku) rec.sku = rec.producto;
+      delete rec.total;
+    }
+    if (!errs.length && kind === 'stock') {
+      if (!rec.sku && !rec.producto) errs.push('falta código o nombre del producto');
+      else { if (!rec.sku) rec.sku = rec.producto; if (!rec.producto) rec.producto = rec.sku; }
+    }
+    if (errs.length) errors.push({ row: base + i, msg: errs.join('; ') });
     else ok.push(rec);
   });
   return { ok, errors, missing: [], map };
@@ -143,7 +162,31 @@ export async function readFile(file) {
   }
   const ws = wb.Sheets[wb.SheetNames[0]];
   // eslint-disable-next-line no-undef
-  return XLSX.utils.sheet_to_json(ws, { defval: '', raw: true });
+  return aoaToRows(XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true, blankrows: false }));
+}
+
+// Muchas planillas traen el nombre de la empresa o un título arriba: busca la fila de títulos.
+export function detectHeaderRow(aoa) {
+  const ancho = Math.max(0, ...aoa.slice(0, 30).map((r) => r.filter((c) => String(c ?? '').trim() !== '').length));
+  for (let i = 0; i < Math.min(15, aoa.length - 1); i++) {
+    const celdas = aoa[i].filter((c) => String(c ?? '').trim() !== '');
+    const textos = celdas.filter((c) => typeof c === 'string' && !/^[\d.,$\s-]+$/.test(c));
+    if (celdas.length >= Math.max(2, Math.ceil(ancho * 0.6)) && textos.length >= celdas.length * 0.7) return i;
+  }
+  return 0;
+}
+export function aoaToRows(aoa, headerRow = detectHeaderRow(aoa)) {
+  if (!aoa.length) return [];
+  const usados = {};
+  const heads = (aoa[headerRow] || []).map((h, i) => {
+    let n = String(h ?? '').trim() || `Columna ${i + 1}`;
+    if (usados[n]) n = `${n} (${++usados[n]})`; else usados[n] = 1;
+    return n;
+  });
+  const rows = aoa.slice(headerRow + 1).map((r) => Object.fromEntries(heads.map((h, i) => [h, r[i] ?? ''])));
+  rows.headerRow = headerRow;
+  rows.aoa = aoa;
+  return rows;
 }
 
 // Serialización para guardar (fechas → ISO)

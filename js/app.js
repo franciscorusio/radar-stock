@@ -3,20 +3,20 @@
 // Cada sección es una función en VIEWS. Para agregar un módulo nuevo:
 //   1) añade una entrada en NAV  2) añade su función en VIEWS.
 // =============================================================
-import { store } from './store.js?v=202612260137';
-import { APP } from './config.js?v=202612260137';
-import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js?v=202612260137';
-import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260137';
-import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260137';
-import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260137';
-import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260137';
-import { demoStore } from './demo.js?v=202612260137';
-import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612260137';
-import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260137';
-import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260137';
-import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260137';
-import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260137';
-import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260137';
+import { store } from './store.js?v=202612260142';
+import { APP } from './config.js?v=202612260142';
+import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText, mapHeaders, aoaToRows } from './data.js?v=202612260142';
+import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260142';
+import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260142';
+import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260142';
+import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260142';
+import { demoStore } from './demo.js?v=202612260142';
+import { accionesSemana, semanaKey as semanaKeyActual } from './week.js?v=202612260142';
+import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260142';
+import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260142';
+import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260142';
+import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260142';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260142';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -656,8 +656,8 @@ const VIEWS = {
     const card = (kind) => {
       const m = state.meta[kind], sc = SCHEMAS[kind];
       const cargado = kind === 'ventas' ? c.ventas : c.stock;
-      const req = Object.entries(sc.fields).filter(([, d]) => d.req).map(([f]) => `<code>${f}</code>`).join(' ');
-      const opt = Object.entries(sc.fields).filter(([, d]) => !d.req).map(([f]) => `<code>${f}</code>`).join(' ');
+      const req = kind === 'ventas' ? 'fecha, producto, cantidad y precio (o total de la línea)' : 'stock actual y código o nombre del producto';
+      const opt = kind === 'ventas' ? 'código, categoría, costo, boleta, sucursal, cliente' : 'categoría, costo, proveedor, días de reposición';
       const act = kind === 'ventas'
         ? [['Pronóstico', c.ventas], ['Días de venta', c.ventas], ['Contabilidad', c.ventas || c.rcv], ['Productos virales', c.ventas || c.stock], ['Compras del mes (+ stock)', c.ventas && c.stock]]
         : [['Asistente de productos', c.stock], ['Dejar de pedir', c.stock], ['Compras del mes (+ ventas)', c.ventas && c.stock], ['Órdenes de compra (+ ventas)', c.ventas && c.stock]];
@@ -1359,6 +1359,8 @@ const VIEWS = {
 };
 
 // ---------------- carga de archivos ----------------
+// Archivos leídos en esta sesión (para poder revisar las columnas después)
+const lecturas = {};
 async function handleFile(kind, file) {
   const st = $(`#st-${kind}`), errBox = $(`#err-${kind}`);
   st.innerHTML = '<span class="loader"></span> Leyendo archivo…'; errBox.innerHTML = '';
@@ -1367,29 +1369,76 @@ async function handleFile(kind, file) {
     const raw = await readFile(file);
     if (!raw.length) throw new Error('El archivo no tiene filas.');
     if (rcvKind(Object.keys(raw[0]), file.name)) { st.innerHTML = '<span class="faint">Es una planilla del SII: la cargo en la sección del SII…</span>'; return handleRcv([file]); }
-    const v = validateRows(raw, kind);
-    if (v.missing.length) throw new Error(`Faltan columnas obligatorias: ${v.missing.join(', ')}. Columnas encontradas: ${Object.keys(raw[0]).join(', ')}`);
-    if (!v.ok.length) throw new Error('Ninguna fila es válida. Revisa el formato.');
-    let rows = v.ok;
-    if (kind === 'stock') { // SKU duplicado: se suma el stock
-      const m = new Map();
-      for (const r of rows) { const p = m.get(r.sku); if (p) p.stock_actual += r.stock_actual; else m.set(r.sku, { ...r }); }
-      rows = [...m.values()];
-    }
-    const meta = { fileName: file.name, errors: v.errors.length };
-    await state.S.saveDataset(state.user.uid, kind, serialize(rows), meta);
-    state[kind === 'ventas' ? 'sales' : 'stock'] = rows;
-    state.meta[kind] = { ...meta, count: rows.length, updatedAt: new Date().toISOString() };
-    log('carga', `Cargó ${SCHEMAS[kind].label.toLowerCase()}: ${file.name} (${rows.length} filas válidas, ${v.errors.length} descartadas)`);
-    toast(`${SCHEMAS[kind].label}: ${nf.format(rows.length)} filas cargadas`);
-    render('datos');
-    if (v.errors.length) {
-      $(`#err-${kind}`).innerHTML = `<div class="banner" style="margin-top:12px"><b>${v.errors.length} filas descartadas</b> (no se usan en los cálculos):<ul style="margin:6px 0 0;padding-left:18px">${v.errors.slice(0, 12).map((e) => `<li>Fila ${e.row}: ${esc(e.msg)}</li>`).join('')}${v.errors.length > 12 ? `<li>…y ${v.errors.length - 12} más</li>` : ''}</ul></div>`;
-    }
+    lecturas[kind] = { raw, name: file.name };
+    // Si el usuario ya eligió columnas para un archivo con los mismos títulos, se reutilizan
+    const guardado = state.cfg.mapeos?.[kind];
+    const heads = Object.keys(raw[0]);
+    const forced = guardado && Object.values(guardado).filter(Boolean).every((h) => heads.includes(h)) ? guardado : null;
+    const v = validateRows(raw, kind, forced);
+    if (v.missing.length || !v.ok.length) { st.innerHTML = '<span class="tag warn">Revisa las columnas</span> <span class="small">Dime qué columna es cada dato y listo.</span>'; mostrarMapeo(kind, v.map); return; }
+    await terminarCarga(kind, file.name, v, !!forced);
   } catch (e) {
     st.innerHTML = '<span class="tag crit">✕ Error</span>';
     errBox.innerHTML = `<div class="banner" style="margin-top:12px">${esc(e.message)}</div>`;
   }
+}
+
+async function terminarCarga(kind, name, v, conMapeo) {
+  let rows = v.ok;
+  if (kind === 'stock') { // SKU duplicado: se suma el stock
+    const m = new Map();
+    for (const r of rows) { const p = m.get(r.sku); if (p) p.stock_actual += r.stock_actual; else m.set(r.sku, { ...r }); }
+    rows = [...m.values()];
+  }
+  const meta = { fileName: name, errors: v.errors.length };
+  await state.S.saveDataset(state.user.uid, kind, serialize(rows), meta);
+  state[kind === 'ventas' ? 'sales' : 'stock'] = rows;
+  state.meta[kind] = { ...meta, count: rows.length, updatedAt: new Date().toISOString() };
+  state._ords = null;
+  log('carga', `Cargó ${SCHEMAS[kind].label.toLowerCase()}: ${name} (${rows.length} filas válidas, ${v.errors.length} descartadas${conMapeo ? ', con columnas elegidas por el usuario' : ''})`);
+  toast(`${SCHEMAS[kind].label}: ${nf.format(rows.length)} filas cargadas`);
+  render('datos');
+  const box = $(`#err-${kind}`);
+  const cols = Object.entries(v.map).map(([f, h]) => `${SCHEMAS[kind].fields[f].label.split(' (')[0]} ← <b>${esc(h)}</b>`).join(' · ');
+  box.innerHTML = `<p class="small muted" style="margin:10px 0 0">Columnas usadas: ${cols}. <a href="#" data-remap="${kind}">¿Alguna está mal? Revisar columnas</a></p>` +
+    (v.errors.length ? `<div class="banner" style="margin-top:12px"><b>${v.errors.length} filas descartadas</b> (no se usan en los cálculos):<ul style="margin:6px 0 0;padding-left:18px">${v.errors.slice(0, 12).map((e) => `<li>Fila ${e.row}: ${esc(e.msg)}</li>`).join('')}${v.errors.length > 12 ? `<li>…y ${v.errors.length - 12} más</li>` : ''}</ul></div>` : '');
+  box.querySelector('[data-remap]').onclick = (e) => { e.preventDefault(); mostrarMapeo(kind, v.map); };
+}
+
+// Pantalla para elegir qué columna del archivo corresponde a cada dato
+function mostrarMapeo(kind, inicial = {}) {
+  const lec = lecturas[kind]; if (!lec) return;
+  const box = $(`#err-${kind}`), sc = SCHEMAS[kind];
+  let raw = lec.raw;
+  const filasTitulo = (raw.aoa || []).slice(0, 10);
+  const draw = (map) => {
+    const heads = Object.keys(raw[0] || {});
+    const ejemplo = (h) => { const v = raw.find((r) => String(r[h] ?? '').trim() !== '')?.[h]; return v instanceof Date ? v.toLocaleDateString('es-CL') : String(v ?? '').slice(0, 24); };
+    const v = validateRows(raw, kind, map);
+    const faltan = v.missing.map((f) => sc.fields[f].label.split(' (')[0].toLowerCase());
+    const prev = v.ok.slice(0, 4);
+    const camposPrev = Object.keys(sc.fields).filter((f) => f !== 'total' && prev.some((r) => r[f] != null && r[f] !== ''));
+    const fmtv = (x) => (x instanceof Date ? x.toLocaleDateString('es-CL') : typeof x === 'number' ? nf1.format(x) : esc(x));
+    box.innerHTML = `<div class="mapeo"><h4 style="margin:0 0 4px">¿Qué columna es cada dato?</h4><p class="small muted" style="margin:0 0 12px">Archivo: ${esc(lec.name)} · ${nf.format(raw.length)} filas. Elige la columna de tu archivo para cada dato; los marcados con * son necesarios${kind === 'ventas' ? ', además del precio unitario o el total de la línea' : ', además del código o el nombre del producto'}.</p>
+      ${filasTitulo.length > 1 ? `<div class="field" style="max-width:360px"><label for="mpHead">Fila donde están los títulos</label><select id="mpHead">${filasTitulo.map((r, i) => `<option value="${i}" ${i === (raw.headerRow || 0) ? 'selected' : ''}>Fila ${i + 1}: ${esc(r.filter((c) => String(c ?? '').trim()).slice(0, 4).join(' · ').slice(0, 60))}</option>`).join('')}</select></div>` : ''}
+      <div class="map-grid">${Object.entries(sc.fields).map(([f, d]) => {
+        const nec = kind === 'ventas' ? ['fecha', 'producto', 'cantidad'].includes(f) : f === 'stock_actual';
+        return `<label class="map-row"><span>${esc(d.label)}${nec ? ' *' : ''}</span><select data-campo="${f}"><option value="">— No tengo esta columna —</option>${heads.map((h) => `<option value="${esc(h)}" ${map[f] === h ? 'selected' : ''}>${esc(h)}${ejemplo(h) ? ` (ej: ${esc(ejemplo(h))})` : ''}</option>`).join('')}</select></label>`;
+      }).join('')}</div>
+      ${faltan.length ? `<div class="banner" style="margin-top:12px">Falta elegir: <b>${esc(faltan.join(', '))}</b>.</div>`
+        : `<div class="banner ${v.errors.length > v.ok.length ? '' : 'ok'}" style="margin-top:12px">${nf.format(v.ok.length)} filas válidas${v.errors.length ? ` · ${nf.format(v.errors.length)} con errores (por ejemplo, fila ${v.errors[0].row}: ${esc(v.errors[0].msg)})` : ''}.</div>
+        ${prev.length ? `<div class="table-wrap" style="margin-top:10px"><table><thead><tr>${camposPrev.map((f) => `<th>${esc(sc.fields[f].label.split(' (')[0])}</th>`).join('')}</tr></thead><tbody>${prev.map((r) => `<tr>${camposPrev.map((f) => `<td>${fmtv(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="faint small">Así leeré tus datos. Revisa que fechas, cantidades y precios se vean bien.</p>` : ''}`}
+      <div class="row-actions" style="align-items:center"><button class="btn btn-primary btn-sm" id="mpOk" ${faltan.length || !v.ok.length ? 'disabled' : ''}>Usar estas columnas</button><label class="chk" style="margin:0"><input type="checkbox" id="mpSave" checked> Recordar para mis próximos archivos</label><button class="btn btn-sm btn-ghost" id="mpCancel">Cancelar</button></div></div>`;
+    box.querySelectorAll('[data-campo]').forEach((sel) => (sel.onchange = () => { const m = { ...map }; if (sel.value) m[sel.dataset.campo] = sel.value; else delete m[sel.dataset.campo]; draw(m); }));
+    if ($('#mpHead')) $('#mpHead').onchange = (e) => { raw = aoaToRows(raw.aoa, Number(e.target.value)); lecturas[kind].raw = raw; draw(mapHeaders(Object.keys(raw[0] || {}), sc).map); };
+    $('#mpCancel').onclick = () => render('datos');
+    $('#mpOk').onclick = async () => {
+      if ($('#mpSave').checked) { state.cfg.mapeos = { ...(state.cfg.mapeos || {}), [kind]: map }; await state.S.saveSettings(state.user.uid, state.cfg); }
+      await terminarCarga(kind, lec.name, validateRows(raw, kind, map), true);
+    };
+  };
+  draw(inicial);
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 async function handleRcv(files) {

@@ -96,6 +96,8 @@ Excel (.xlsx/.xls) o CSV (coma o punto y coma; UTF‑8 o Windows). Los nombres d
 
 Las filas con errores (fecha inválida, cantidad no numérica, etc.) se listan y **no** se usan.
 
+**Cualquier Excel:** si la planilla trae títulos arriba, se busca sola la fila de encabezados. Si una columna no se reconoce, aparece una pantalla para elegir qué columna es cada dato (con ejemplos y vista previa) y se recuerda para los próximos archivos. Basta con fecha, producto, cantidad y precio **o** total de la línea; sin código se usa el nombre del producto.
+
 ## 5. Cómo se calcula
 
 - **Compra sugerida:** demanda = promedio ponderado de los últimos 3 meses completos (50/30/20 %). Stock de seguridad = Z·σ·√((L+30)/30). Comprar = demanda·(L+30)/30 + seguridad − stock actual. L = días de reposición.

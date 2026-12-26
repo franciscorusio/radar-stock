@@ -3,7 +3,7 @@
 // Firebase (si está configurado) o modo local (navegador).
 // Misma interfaz para ambos: el resto de la app no sabe cuál usa.
 // =============================================================
-import { firebaseConfig } from './config.js?v=202612260137';
+import { firebaseConfig } from './config.js?v=202612260142';
 
 const FB_VER = '10.14.1';
 const CHUNK = 1500;
