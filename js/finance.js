@@ -17,7 +17,12 @@ export const FIN_DEFAULTS = {
   rubros: null,         // rubros elegidos por el usuario (null = detectar automáticamente)
   tipoEmpresa: 'auto',  // auto | comercio | servicios | mixto
   verTodo: 0,           // 1 = mostrar todas las secciones aunque no apliquen a tu tipo de empresa
-  ppmTasa: 0,           // % de PPM (pagos provisionales mensuales) para estimar el F29; 0 = no se calcula
+  ppmTasa: 0,
+  plazoCobro: 30,       // días que tardan tus clientes en pagar una factura
+  saldoCaja: null,      // saldo actual en banco + caja (lo ingresa el usuario)
+  saldoFecha: null,
+  diaGastos: 5,         // día del mes en que pagas los gastos fijos
+  ventasEnCaja: null,   // incluir ventas diarias estimadas en la proyección (null = automático)           // % de PPM (pagos provisionales mensuales) para estimar el F29; 0 = no se calcula
 };
 
 export const GASTO_CATS = ['Arriendo', 'Sueldos', 'Servicios básicos', 'Internet y teléfono', 'Marketing', 'Contador', 'Transporte', 'Software', 'Otros'];

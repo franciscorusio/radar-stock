@@ -59,6 +59,8 @@ Se pueden subir los archivos `RCV_VENTA_…csv` y `RCV_COMPRA_…csv` que se des
 
 ## Funciones de gestión
 
+- **Flujo de caja:** cuentas por cobrar desde las facturas del SII (descontando notas de crédito) y cobros manuales, con antigüedad de la deuda, pagos parciales y recordatorio de cobro; proyección día a día de 90 días con pagos a proveedores, gastos fijos, F29 y ventas al contado estimadas; alerta si la caja queda negativa.
+
 - **Gastos y equilibrio:** registra gastos mensuales (arriendo, sueldos…) o únicos. Punto de equilibrio = gastos fijos ÷ margen bruto % (sin IVA).
 - **Contabilidad:** ventas netas, costo, margen, gastos, utilidad e IVA estimado por mes (en *Ajustes* indica si tus precios y costos incluyen IVA). El IVA crédito se estima con el costo de lo vendido: tu F29 real usa tus facturas de compra.
 - **Metas y alertas:** meta mensual con proyección de cierre; alertas de quiebre de stock, caídas de ventas, capital inmovilizado y meses bajo el equilibrio.

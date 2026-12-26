@@ -3,17 +3,18 @@
 // Cada sección es una función en VIEWS. Para agregar un módulo nuevo:
 //   1) añade una entrada en NAV  2) añade su función en VIEWS.
 // =============================================================
-import { store } from './store.js?v=202612232159';
-import { APP } from './config.js?v=202612232159';
-import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js?v=202612232159';
-import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612232159';
-import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612232159';
-import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612232159';
-import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612232159';
-import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612232159';
-import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612232159';
-import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612232159';
-import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612232159';
+import { store } from './store.js?v=202612260124';
+import { APP } from './config.js?v=202612260124';
+import { SCHEMAS, readFile, validateRows, serialize, deserialize, rowsFromCsvText } from './data.js?v=202612260124';
+import { sellar, abrir, validarMaestra, parseRut } from './vault.js?v=202612260124';
+import { DEFAULTS, summarize, purchasePlan, eliminationList, forecast, matchTrends } from './analytics.js?v=202612260124';
+import { FIN_DEFAULTS, GASTO_CATS, IVA, resultadoMensual, puntoEquilibrio, gastosFijosMensuales, gastosDelMes, avanceMeta, precioSugerido, desglosePrecio, alertas, netoVenta, netoCosto } from './finance.js?v=202612260124';
+import { detectRubros, recommend, commercialCalendar } from './market.js?v=202612260124';
+import { cuentasPorCobrar, antiguedad, proyeccion, textoCobro, ymd as ymdCash } from './cash.js?v=202612260124';
+import { rcvKind, parseRCV, mergeDocs, resumenRCV, periodoLabel, venceF29, perfilEmpresa, sugerenciasEmpresa, TIPO_DOC } from './sii.js?v=202612260124';
+import { clientes, patronesSemana, patronesMes, simularDescuento, ordenesPorProveedor, textoPedido, waPhone, resumenPagos } from './ops.js?v=202612260124';
+import { COLORES, FONDOS, applyBrand, compressImage, validHex } from './brand.js?v=202612260124';
+import { productVerdicts, relatedTrending, tiktokSearchUrl, analyzeVideos } from './assistant.js?v=202612260124';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -40,6 +41,7 @@ const I = {
   money: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01M9 18h6"/>',
+  cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
   bank: '<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -55,6 +57,7 @@ const icon = (k, sz = 18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 
 const NAV = [
   { sep: 'Análisis' },
   { id: 'resumen', label: 'Resumen', icon: 'home' },
+  { id: 'caja', label: 'Flujo de caja', icon: 'cash' },
   { id: 'sii', label: 'SII: compras y ventas', icon: 'bank', req: 'rcv' },
   { id: 'asistente', label: 'Asistente de productos', icon: 'bot', prod: true, req: 'stock' },
   { id: 'compras', label: 'Compras del mes', icon: 'cart', prod: true, req: 'ventasStock' },
@@ -94,7 +97,7 @@ function estadoSeccion(n, k = ctx(), c = datosCargados()) {
 }
 const faltaDe = (n, c = datosCargados()) => { const f = REQ[n.req].falta; return typeof f === 'function' ? f(c) : f; };
 
-const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], pagos: [], ordenes: [], rcv: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null }, vault: { bloque: null, abierta: null, timer: null } };
+const state = { S: null, user: null, profile: null, sales: [], stock: [], gastos: [], pagos: [], ordenes: [], rcv: [], cobros: [], meta: {}, cfg: { ...DEFAULTS, ...FIN_DEFAULTS }, charts: [], trends: null, viral: null, rubros: [], brand: { logo: null, foto: null }, vault: { bloque: null, abierta: null, timer: null } };
 
 // Todo lo que se calcula a partir de los datos, en un solo lugar
 function ctx() {
@@ -118,10 +121,32 @@ function ctx() {
   const metaInfo = s ? avanceMeta(cfg.metaMensual, s.months[s.months.length - 1], s.to, s.lastMonthComplete) : null;
   const pagos = resumenPagos(state.pagos);
   const al = alertas({ summary: s, plan, elim, gastos: state.gastos, cfg, metaInfo, eq, pagos });
+  const caja = cajaCtx(s, rcv);
+  if (caja.atraso.length) al.unshift({ level: caja.atraso.some((i) => i.diasAtraso > 30) ? 'crit' : 'warn', text: `Tienes ${money(caja.aging.vencido)} por cobrar vencido en ${caja.atraso.length} documento(s)${caja.atraso[0] ? `; el más atrasado: ${caja.atraso[0].cliente} (${caja.atraso[0].diasAtraso} días)` : ''}.`, go: 'caja' });
+  if (caja.tieneSaldo && caja.p.primerNegativo) al.unshift({ level: 'crit', text: `Según tu flujo de caja, el ${fdate(caja.p.primerNegativo.fecha + 'T00:00:00')} tu caja quedaría en ${money(caja.p.primerNegativo.saldo)}. Adelanta cobros o reprograma pagos.`, go: 'caja' });
   const perfil = perfilEmpresa({ elegido: cfg.tipoEmpresa, haySalesProductos: state.sales.length > 0, hayStock: state.stock.length > 0, rcv });
   const sug = sugerenciasEmpresa({ perfil, rcv, gastos: state.gastos, pagos: state.pagos, hayStock: state.stock.length > 0, haySalesProductos: state.sales.length > 0, money });
-  return { s, plan, elim, res, margenNeto, fijos, eq, metaInfo, alerts: al, pagos, rcv, perfil, sug };
+  return { s, plan, elim, res, margenNeto, fijos, eq, metaInfo, alerts: al, pagos, rcv, perfil, sug, caja };
 }
+// Flujo de caja: cuentas por cobrar (RCV + manuales), pagos, gastos fijos, F29 y ventas estimadas
+function cajaCtx(s, rcv) {
+  const c = state.cfg, hoy = new Date();
+  const cobrar = cuentasPorCobrar(state.rcv, state.cobros, { plazo: Number(c.plazoCobro) || 30, hoy });
+  const aging = antiguedad(cobrar);
+  const atraso = cobrar.filter((i) => i.saldo > 0 && i.diasAtraso > 0);
+  const pend = resumenPagos(state.pagos).pend;
+  const ivas = rcv ? rcv.porPeriodo.map((p) => ({ fecha: venceF29(p.periodo), monto: p.ivaPagar + (c.ppmTasa > 0 ? Math.round((p.ventasNetas * c.ppmTasa) / 100) : 0), etiqueta: `F29 ${periodoLabel(p.periodo)}` })).filter((i) => i.monto > 0 && i.fecha >= new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) : [];
+  // Ventas al contado estimadas (boletas, caja): promedio diario de los últimos 3 meses completos
+  let ventaDiaria = 0;
+  const usaVentas = c.ventasEnCaja == null ? !!s && !cobrar.some((i) => i.saldo > 0) : !!c.ventasEnCaja;
+  if (s && usaVentas) { const ms = s.completeMonths.slice(-3); const dias = ms.length * 30.4; ventaDiaria = dias ? ms.reduce((a, m) => a + m.revenue, 0) / dias : 0; }
+  const tieneSaldo = c.saldoCaja != null && c.saldoCaja !== '';
+  const p = proyeccion({ saldo: tieneSaldo ? Number(c.saldoCaja) : 0, hoy, dias: 90, cobrar, pagar: pend, gastos: state.gastos, diaGastos: Number(c.diaGastos) || 5, ivas, ventaDiaria });
+  return { cobrar, aging, atraso, pend, ivas, ventaDiaria, usaVentas, tieneSaldo, p, hayVentas: !!s };
+}
+
+const agTag = (i) => (i.saldo <= 0 ? (i.anulada ? '<span class="tag C">Anulada con NC</span>' : '<span class="tag good">✓ Pagada</span>') : i.diasAtraso > 30 ? `<span class="tag crit">Vencida ${i.diasAtraso} d</span>` : i.diasAtraso > 0 ? `<span class="tag warn">Vencida ${i.diasAtraso} d</span>` : `<span class="tag C">Vence en ${-i.diasAtraso} d</span>`);
+
 function selectedRubros() {
   if (Array.isArray(state.cfg.rubros) && state.cfg.rubros.length) return state.cfg.rubros;
   const texts = [...state.sales.map((r) => `${r.producto} ${r.categoria || ''}`), ...state.stock.map((r) => `${r.producto || ''} ${r.categoria || ''}`)];
@@ -225,7 +250,7 @@ function rcvResumen() {
       <div class="card stat">${chip('cart')}<div class="label">Compras netas</div><div class="value">${money(u.comprasNetas)}</div><div class="hint">${u.compras.length} documentos de compra</div></div>
       <div class="card stat">${chip('trend')}<div class="label">Resultado aproximado</div><div class="value ${resultado < 0 ? 'delta-down' : ''}">${money(resultado)}</div><div class="hint">${gastosMes ? 'Ventas − compras − gastos' : 'Ventas − compras (sin gastos registrados)'}</div></div>
     </div>
-    ${sugCard(k)}
+    ${sugCard({ ...k, sug: [...k.alerts, ...k.sug] })}
     <div class="grid g3">
       <div class="card span2"><h3>Facturación neta por mes</h3><p class="card-sub">Según el Registro de Compras y Ventas del SII (notas de crédito descontadas)</p><div class="chart-box"><canvas id="cRcv"></canvas></div></div>
       <div class="card"><h3>Principales clientes</h3><p class="card-sub">Facturación neta acumulada</p><ul class="list">${r.clientes.slice(0, 6).map((c) => `<li><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(c.razon)}<div class="faint small">${esc(c.rut)}</div></span><span style="text-align:right"><b class="num">${money(c.neto)}</b><div class="faint small">${pct(c.share)}</div></span></li>`).join('')}</ul></div>
@@ -836,6 +861,85 @@ const VIEWS = {
     sim();
   },
 
+  caja() {
+    const k = ctx(), cj = k.caja, c = state.cfg, p = cj.p;
+    const sinNada = !cj.cobrar.length && !cj.pend.length && !state.gastos.length && !cj.ivas.length && !cj.ventaDiaria;
+    const eventosFut = p.dias.flatMap((d) => d.eventos.filter((e) => e.tipo !== 'venta').map((e) => ({ ...e, fecha: d.fecha }))).filter((e) => e.monto < 0).slice(0, 25);
+    state._cobrar = cj.cobrar;
+    const lbl = cj.tieneSaldo ? 'Saldo proyectado' : 'Cambio en tu caja';
+    state._export = () => exportXlsx(p.dias.map((d) => ({ Fecha: d.fecha, Entradas: Math.round(d.entradas), Salidas: Math.round(d.salidas), [lbl]: Math.round(d.saldo), Detalle: d.eventos.filter((e) => e.tipo !== 'venta').map((e) => e.texto).join('; ') })), 'flujo-de-caja');
+    return header('Flujo de caja', 'Quién te debe, a quién le debes y cuánta plata tendrás los próximos 90 días', `<button class="btn btn-sm" data-export>${icon('upload', 15)} Excel</button>`) +
+      `<div class="card" style="margin-bottom:18px"><form id="cjForm" class="cj-form">
+        <div class="field"><label for="cjSaldo">Saldo de hoy en banco + caja (CLP)</label><input id="cjSaldo" inputmode="numeric" value="${cj.tieneSaldo ? esc(String(c.saldoCaja)) : ''}" placeholder="Ej: 2.500.000"></div>
+        <div class="field"><label for="cjPlazo">Tus clientes pagan a (días)</label><input id="cjPlazo" type="number" min="0" max="180" value="${Number(c.plazoCobro) || 30}"></div>
+        <div class="field"><label for="cjDia">Pagas gastos fijos el día</label><input id="cjDia" type="number" min="1" max="28" value="${Number(c.diaGastos) || 5}"></div>
+        ${cj.hayVentas ? `<label class="chk" style="margin:0 0 12px"><input type="checkbox" id="cjVentas" ${cj.usaVentas ? 'checked' : ''}> Incluir ventas al contado estimadas (${money(cj.ventaDiaria || 0)}/día)</label>` : ''}
+        <button class="btn btn-primary btn-sm" type="submit">Actualizar</button></form>
+        ${cj.tieneSaldo ? `<p class="faint small" style="margin:6px 0 0">Saldo ingresado el ${fdate(c.saldoFecha)}. Actualízalo cada semana para que la proyección sea precisa.</p>` : '<p class="small" style="margin:6px 0 0;color:var(--warn)">Ingresa tu saldo de hoy para ver cuánta plata tendrás cada día. Sin él solo se muestra cuánto sube o baja tu caja.</p>'}</div>` +
+      (sinNada ? `<div class="card empty"><div class="ico">${icon('cash', 26)}</div><h3>Agrega con qué proyectar tu caja</h3><p class="muted" style="max-width:520px;margin:6px auto 18px">Sube tus planillas del SII (tus facturas por cobrar), anota facturas de proveedores en Pagos y tus gastos fijos. También puedes agregar cobros a mano aquí abajo.</p><button class="btn btn-primary" data-go="datos">Cargar planillas del SII</button> <button class="btn" data-go="pagos">Pagos a proveedores</button> <button class="btn" data-go="gastos">Gastos</button></div>` : '') +
+      (cj.tieneSaldo && p.primerNegativo ? `<div class="banner" style="border-color:rgba(220,60,61,.5);background:rgba(220,60,61,.1);color:#ffc9c9"><b>Alerta de caja:</b> el ${fdate(p.primerNegativo.fecha + 'T00:00:00')} tu caja quedaría en ${money(p.primerNegativo.saldo)} y el punto más bajo es ${money(p.minimo.saldo)} el ${fdate(p.minimo.fecha + 'T00:00:00')}. Opciones: cobrar antes las facturas vencidas, pedir plazo a proveedores o ceder facturas (factoring).</div>` : cj.tieneSaldo && !sinNada ? `<div class="banner ok">Tu caja se mantiene positiva los próximos 90 días. Punto más bajo: ${money(p.minimo.saldo)} el ${fdate(p.minimo.fecha + 'T00:00:00')}.</div>` : '') +
+      `<div class="grid g4" style="margin-bottom:18px">
+        <div class="card stat">${chip('cash')}<div class="label">${cj.tieneSaldo ? 'Saldo en 90 días' : 'Cambio en 90 días'}</div><div class="value ${p.final < 0 ? 'delta-down' : ''}">${money(p.final)}</div><div class="hint">${cj.tieneSaldo ? `Hoy: ${money(Number(c.saldoCaja))}` : 'Ingresa tu saldo de hoy'}</div></div>
+        <div class="card stat">${chip('users')}<div class="label">Por cobrar</div><div class="value">${money(cj.aging.total)}</div><div class="hint">${cj.aging.vencido ? `<span class="delta-down">${money(cj.aging.vencido)} vencido</span>` : 'Nada vencido'}</div></div>
+        <div class="card stat">${chip('wallet')}<div class="label">Por pagar (90 días)</div><div class="value">${money(p.totales.pagos + p.totales.iva + p.totales.gastos)}</div><div class="hint">Proveedores ${money(p.totales.pagos)} · IVA ${money(p.totales.iva)} · gastos ${money(p.totales.gastos)}</div></div>
+        <div class="card stat">${chip('trend')}<div class="label">Punto más bajo</div><div class="value ${p.minimo.saldo < 0 ? 'delta-down' : ''}">${money(p.minimo.saldo)}</div><div class="hint">${fdate(p.minimo.fecha + 'T00:00:00')}</div></div></div>
+      <div class="card" style="margin-bottom:18px"><h3>${lbl} día a día</h3><p class="card-sub">Pasa el cursor para ver qué entra y qué sale cada día. Lo vencido se considera para hoy.</p><div class="chart-box tall"><canvas id="cCaja"></canvas></div></div>
+      <div class="grid g2" style="margin-bottom:18px">
+        <div class="card"><h3>Semana a semana</h3><div class="table-wrap"><table><thead><tr><th>Semana</th><th class="r">Entra</th><th class="r">Sale</th><th class="r">${cj.tieneSaldo ? 'Saldo' : 'Acumulado'}</th></tr></thead><tbody>
+          ${p.semanas.map((w) => `<tr><td>${fdate(w.desde + 'T00:00:00')}</td><td class="r delta-up">${w.entradas ? money(w.entradas) : '—'}</td><td class="r">${w.salidas ? `−${money(w.salidas)}` : '—'}</td><td class="r ${w.saldo < 0 ? 'delta-down' : ''}"><b>${money(w.saldo)}</b></td></tr>`).join('')}</tbody></table></div></div>
+        <div class="card"><h3>Próximos pagos</h3><p class="card-sub">Proveedores, IVA y gastos fijos</p><ul class="list">${eventosFut.length ? eventosFut.map((e) => `<li><span style="white-space:normal">${fdate(e.fecha + 'T00:00:00')} · ${esc(e.texto)}</span><b class="num">${money(-e.monto)}</b></li>`).join('') : '<li class="muted">Sin pagos registrados en los próximos 90 días.</li>'}</ul>
+          <p class="faint small"><a href="#" data-go="pagos">Agregar facturas de proveedores</a> · <a href="#" data-go="gastos">Gastos fijos</a></p></div></div>
+      <div class="card"><div class="card-head"><div><h3>Cuentas por cobrar</h3><p class="card-sub">Desde tus facturas del SII (las notas de crédito ya están descontadas) y los cobros que agregues. Al día ${money(cj.aging.alDia)} · 1–30 días ${money(cj.aging.d30)} · 31–60 ${money(cj.aging.d60)} · +60 ${money(cj.aging.mas60)}</p></div>
+        <select id="cjFiltro" aria-label="Filtrar"><option value="pend">Pendientes</option><option value="todas">Todas</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Documento</th><th>Emitida</th><th>Vence</th><th class="r">Total</th><th class="r">Saldo</th><th>Estado</th><th></th></tr></thead><tbody id="cjBody"></tbody></table></div>
+        <details class="how"><summary>Agregar un cobro a mano (sin factura en el SII)</summary><form id="cjNew" class="cj-form" style="margin-top:10px">
+          <div class="field"><label for="cnC">Cliente</label><input id="cnC" required maxlength="60"></div><div class="field"><label for="cnD">Documento</label><input id="cnD" maxlength="30" placeholder="Opcional"></div>
+          <div class="field"><label for="cnM">Monto (CLP)</label><input id="cnM" type="number" min="1" required></div><div class="field"><label for="cnV">Vence</label><input id="cnV" type="date" value="${ymdCash(new Date())}" required></div>
+          <button class="btn btn-primary btn-sm" type="submit">Agregar</button></form></details></div>`;
+  },
+  'caja:after'() {
+    const k = ctx(), cj = k.caja, p = cj.p, o = baseOpts();
+    if ($('#cCaja')) chart($('#cCaja'), { type: 'line', data: { labels: p.dias.map((d) => d.fecha.slice(8) + '/' + d.fecha.slice(5, 7)), datasets: [
+      { label: 'Saldo', data: p.dias.map((d) => d.saldo), borderColor: C.s1, backgroundColor: 'rgba(51,140,237,.12)', fill: { target: { value: 0 }, above: 'rgba(51,140,237,.12)', below: 'rgba(220,60,61,.22)' }, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.15, stepped: true }] },
+      options: { ...o, scales: { ...o.scales, x: { ...o.scales.x, ticks: { ...o.scales.x.ticks, maxTicksLimit: 12 } }, y: { ...o.scales.y, beginAtZero: false, ticks: { ...o.scales.y.ticks, callback: moneyTick }, grid: { color: (ctxg) => (ctxg.tick.value === 0 ? 'rgba(255,255,255,.35)' : C.grid) } } },
+        plugins: { ...o.plugins, tooltip: { ...o.plugins.tooltip, callbacks: { title: (it) => fdate(p.dias[it[0].dataIndex].fecha + 'T00:00:00'), label: (cx) => ` ${cj.tieneSaldo ? 'Saldo' : 'Acumulado'}: ${money(cx.raw)}`, afterLabel: (cx) => p.dias[cx.dataIndex].eventos.filter((e) => e.tipo !== 'venta').slice(0, 6).map((e) => ` ${e.monto > 0 ? '+' : '−'}${money(Math.abs(e.monto))} ${e.texto}`).join('\n') } } } } });
+    const saveCfg = async (msg) => { await state.S.saveSettings(state.user.uid, state.cfg); if (msg) log('caja', msg); render('caja'); };
+    $('#cjForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const raw = $('#cjSaldo').value.replace(/[$.\s]/g, '').replace(',', '.');
+      state.cfg.saldoCaja = raw === '' ? null : Math.round(Number(raw)) || 0; state.cfg.saldoFecha = new Date().toISOString();
+      state.cfg.plazoCobro = Math.max(0, Number($('#cjPlazo').value) || 30); state.cfg.diaGastos = Math.min(28, Math.max(1, Number($('#cjDia').value) || 5));
+      if ($('#cjVentas')) state.cfg.ventasEnCaja = $('#cjVentas').checked ? 1 : 0;
+      await saveCfg(`Actualizó su flujo de caja: saldo ${state.cfg.saldoCaja == null ? 'sin informar' : money(state.cfg.saldoCaja)}, plazo de cobro ${state.cfg.plazoCobro} días`); toast('Flujo de caja actualizado');
+    };
+    const saveCobros = async (msg) => { await state.S.saveDataset(state.user.uid, 'cobros', state.cobros, { fileName: 'cobros' }); log('caja', msg); render('caja'); };
+    const upsert = (key) => { let x = state.cobros.find((c) => c.key === key || c.id === key); if (!x) { x = { key, abonos: [] }; state.cobros.push(x); } x.abonos = x.abonos || []; return x; };
+    const negocio = bizName().replace(/^@/, '');
+    const draw = () => {
+      const f = $('#cjFiltro').value, rows = state._cobrar.filter((i) => f === 'todas' || i.saldo > 0);
+      $('#cjBody').innerHTML = rows.length ? rows.map((i, n) => `<tr><td style="white-space:normal">${esc(i.cliente)}${i.rut ? `<div class="faint small">${esc(i.rut)}</div>` : ''}</td><td>${esc(i.doc)}</td><td>${i.origen === 'manual' ? '<span class="faint">—</span>' : fdate(i.fecha + 'T00:00:00')}</td><td>${fdate(i.vence + 'T00:00:00')}</td><td class="r">${money(i.total)}</td><td class="r"><b>${money(i.saldo)}</b>${i.abonado ? `<div class="faint small">abonado ${money(i.abonado)}</div>` : ''}</td><td>${agTag(i)}</td>
+        <td class="r"><div class="row-btns">${i.saldo > 0 ? `<button class="btn btn-sm" data-cpay="${esc(i.key)}">✓ Pagada</button> <button class="btn btn-sm" data-cab="${esc(i.key)}">Abono</button> <button class="btn btn-sm btn-ghost" data-crem="${n}" title="Copiar recordatorio de cobro">Recordar</button>` : i.pagado || (i.abonado && !i.anulada) ? `<button class="btn btn-sm btn-ghost" data-cundo="${esc(i.key)}">Deshacer</button>` : ''}${i.origen === 'manual' ? ` <button class="btn btn-sm btn-ghost" data-cdel="${esc(i.key)}" aria-label="Eliminar">✕</button>` : ''}</div></td></tr>`).join('')
+        : `<tr><td colspan="8" class="muted" style="text-align:center;padding:24px">${state._cobrar.length ? 'No tienes cobros pendientes. 🎉' : 'Sin facturas por cobrar. Sube tus planillas del SII o agrega un cobro a mano.'}</td></tr>`;
+      document.querySelectorAll('[data-cpay]').forEach((b) => (b.onclick = async () => { const x = upsert(b.dataset.cpay); x.pagado = new Date().toISOString(); await saveCobros(`Marcó como pagada: ${b.dataset.cpay}`); toast('Marcada como pagada'); }));
+      document.querySelectorAll('[data-cab]').forEach((b) => (b.onclick = async () => {
+        const td = b.parentElement; if (td.querySelector('.ab-in')) return;
+        td.insertAdjacentHTML('afterbegin', '<span class="ab-in"><input type="number" min="1" placeholder="Monto" aria-label="Monto del abono"> <button class="btn btn-sm btn-primary">OK</button> </span>');
+        const inp = td.querySelector('.ab-in input'); inp.focus();
+        td.querySelector('.ab-in button').onclick = async () => { const m = Math.round(Number(inp.value)); if (!(m > 0)) return toast('Monto inválido'); const x = upsert(b.dataset.cab); x.abonos.push({ monto: m, fecha: new Date().toISOString() }); await saveCobros(`Registró abono de ${money(m)} en ${b.dataset.cab}`); toast('Abono registrado'); };
+      }));
+      document.querySelectorAll('[data-cundo]').forEach((b) => (b.onclick = async () => { const x = upsert(b.dataset.cundo); x.pagado = null; x.abonos = []; await saveCobros(`Deshizo el pago de ${b.dataset.cundo}`); }));
+      document.querySelectorAll('[data-cdel]').forEach((b) => (b.onclick = async () => { state.cobros = state.cobros.filter((x) => x.id !== b.dataset.cdel); await saveCobros('Eliminó un cobro manual'); }));
+      document.querySelectorAll('[data-crem]').forEach((b) => (b.onclick = () => { const it = rows[Number(b.dataset.crem)]; navigator.clipboard.writeText(textoCobro({ negocio, item: it, money })).then(() => toast('Recordatorio copiado: pégalo en WhatsApp o correo'), () => toast('No se pudo copiar')); }));
+    };
+    $('#cjFiltro').onchange = draw; draw();
+    $('#cjNew').onsubmit = async (e) => {
+      e.preventDefault();
+      const m = Math.round(Number($('#cnM').value)); if (!(m > 0)) return toast('Monto inválido');
+      state.cobros.push({ id: `m${Math.random().toString(36).slice(2, 9)}`, manual: true, cliente: $('#cnC').value.trim(), doc: $('#cnD').value.trim(), monto: m, vence: $('#cnV').value, fecha: ymdCash(new Date()), abonos: [] });
+      await saveCobros(`Agregó cobro manual de ${money(m)}`); toast('Cobro agregado');
+    };
+  },
+
   sii() {
     const k = ctx(), r = k.rcv;
     const como = `<details class="how" style="text-align:left;max-width:680px;margin:16px auto 0" ${r ? '' : 'open'}><summary>¿Cómo descargo el Registro de Compras y Ventas del SII?</summary><ol style="margin:8px 0 0;padding-left:18px;line-height:1.8">
@@ -1308,8 +1412,9 @@ $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
     const av = $('#meAvatar');
     if (u.photo) { const i = new Image(); i.src = u.photo; i.alt = ''; i.referrerPolicy = 'no-referrer'; av.append(i); } else av.textContent = state.profile.username[0].toUpperCase();
     $('#modeTag').textContent = state.S.mode === 'local' ? 'Modo local · datos solo en este navegador' : 'Sincronizado en la nube';
-    const [v, s, g, lg, ft, py, od, rc, bv] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto', 'pagos', 'ordenes', 'rcv', 'boveda'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
+    const [v, s, g, lg, ft, py, od, rc, bv, cb] = await Promise.all(['ventas', 'stock', 'gastos', 'logo', 'foto', 'pagos', 'ordenes', 'rcv', 'boveda', 'cobros'].map((k) => state.S.loadDataset(u.uid, k).catch(() => null)));
     state.vault.bloque = bv?.rows?.[0] || null;
+    state.cobros = cb?.rows || [];
     if (rc?.rows?.length) { state.rcv = rc.rows; state.meta.rcv = { ...rc.meta, count: rc.rows.length, periodos: [...new Set(rc.rows.map((d) => d.periodo))].sort() }; }
     if (g) state.gastos = g.rows;
     if (py) state.pagos = py.rows;
