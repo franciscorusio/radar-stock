@@ -1,178 +1,178 @@
 {
- "updatedAt": "2026-12-26T10:45:23+00:00",
+ "updatedAt": "2026-12-27T10:47:13+00:00",
  "sources": {
   "google_cl": {
    "label": "Google Trends · Chile",
    "url": "https://trends.google.com/trending?geo=CL",
-   "fetchedAt": "2026-12-26T10:45:21+00:00",
+   "fetchedAt": "2026-12-27T10:47:12+00:00",
    "items": [
     {
-     "title": "jorge quiroz",
-     "traffic": "200+",
-     "url": "https://www.latercera.com/opinion/noticia/los-cambios-de-kast/",
+     "title": "epicentro",
+     "traffic": "1000+",
+     "url": "https://www.latercera.com/servicios/noticia/temblor-hoy-domingo-27-de-diciembre-en-chile-consulta-epicentro-y-magnitud/",
      "news": [
       {
-       "title": "Los cambios de Kast",
-       "url": "https://www.latercera.com/opinion/noticia/los-cambios-de-kast/",
+       "title": "Temblor hoy, domingo 27 de diciembre en Chile: consulta epicentro y magnitud",
+       "url": "https://www.latercera.com/servicios/noticia/temblor-hoy-domingo-27-de-diciembre-en-chile-consulta-epicentro-y-magnitud/",
        "source": "La Tercera"
       },
       {
-       "title": "Más allá de Poduje y Rau: el poder de Hacienda y el Estado de las cifras",
-       "url": "https://radio.uchile.cl/2026/12/24/mas-alla-de-poduje-y-rau-el-poder-de-hacienda-y-el-estado-de-las-cifras/",
-       "source": "Universidad de Chile"
+       "title": "Sismo se registra en la región de Tarapacá: Revisa su magnitud aquí",
+       "url": "https://www.t13.cl/noticia/nacional/sismo-se-registra-region-tarapaca-revisa-su-magnitud-aqui-27-12-2026",
+       "source": "Teletrece"
       }
      ]
     },
     {
-     "title": "temblor hoy",
-     "traffic": "100+",
-     "url": "https://elcomercio.pe/respuestas/chile/temblor-en-chile-ultimos-sismos-de-diciembre-hoy-en-vivo-cual-fue-la-magnitud-y-epicentro-segun-reporte-del-csn-centro-sismologico-nacional-socaire-santiago-lbposting-noticia/",
-     "news": [
-      {
-       "title": "Temblor en Chile: magnitud y epicentro del sábado 26 de diciembre",
-       "url": "https://elcomercio.pe/respuestas/chile/temblor-en-chile-ultimos-sismos-de-diciembre-hoy-en-vivo-cual-fue-la-magnitud-y-epicentro-segun-reporte-del-csn-centro-sismologico-nacional-socaire-santiago-lbposting-noticia/",
-       "source": "El Comercio Perú"
-      },
-      {
-       "title": "Temblor hoy, sábado 26 de diciembre en Chile: consulta epicentro y magnitud",
-       "url": "https://www.latercera.com/servicios/noticia/temblor-hoy-sabado-26-de-diciembre-en-chile-consulta-epicentro-y-magnitud/",
-       "source": "La Tercera"
-      }
-     ]
-    },
-    {
-     "title": "terremoto",
-     "traffic": "2000+",
-     "url": "https://www.volcanodiscovery.com/es/sismos/informe-sismo/23885913/mag2quake-Dec-25-2026-New-Zealand.html",
-     "news": [
-      {
-       "title": "Sismo débil mag. 2.6 - 27 km al sureste de Christchurch, Canterbury, Nueva Zelanda, Saturday 26 Dec 2026 a las 12:05 (GMT +13)",
-       "url": "https://www.volcanodiscovery.com/es/sismos/informe-sismo/23885913/mag2quake-Dec-25-2026-New-Zealand.html",
-       "source": "Volcano Discovery"
-      },
-      {
-       "title": "Sismo débil mag. 2.5 - Océano Pacífico Sur, 50 km al norte de Whakatane, Bay of Plenty, Nueva Zelanda, Saturday 26 Dec 2026 a las 03:22 (GMT +13)",
-       "url": "https://www.volcanodiscovery.com/es/sismos/informe-sismo/23884965/mag2quake-Dec-25-2026-New-Zealand.html",
-       "source": "Volcano Discovery"
-      }
-     ]
-    },
-    {
-     "title": "minería",
-     "traffic": "200+",
-     "url": "https://www.soychile.cl/tv/20261223114904626/Minera--Comunidades-Cap-68-Qu-dicen-los-datos-que-la-minera-an-no-escucha.html",
-     "news": [
-      {
-       "title": "Minería & Comunidades Cap 68: ¿Qué dicen los datos que la minería aún no escucha?",
-       "url": "https://www.soychile.cl/tv/20261223114904626/Minera--Comunidades-Cap-68-Qu-dicen-los-datos-que-la-minera-an-no-escucha.html",
-       "source": "SoyChile.cl"
-      },
-      {
-       "title": "Minería chilena: los datos impulsan la productividad",
-       "url": "https://portalmetropolitano.cl/mineria-chilena-los-datos-impulsan-la-productividad/",
-       "source": "Portal Metropolitano"
-      }
-     ]
-    },
-    {
-     "title": "warriors - nuggets",
-     "traffic": "2000+",
-     "url": "https://steady.page/en/1dde0446-5b15-418a-b7da-09d6797c7565/posts/48041647-f923-4d2d-9793-bb36b3316d47",
-     "news": [
-      {
-       "title": "(+!LIVESTREAMs)!*Warriors vs Nuggets Live stream updates, TV Channel, Time, NBA Christmas game",
-       "url": "https://steady.page/en/1dde0446-5b15-418a-b7da-09d6797c7565/posts/48041647-f923-4d2d-9793-bb36b3316d47",
-       "source": "Steady"
-      },
-      {
-       "title": "Nikola Jokić records 205th triple-double as Denver beats Golden State and sets a new franchise appearance record",
-       "url": "https://karlobag.eu/en/sports/nikola-jokic-records-205th-triple-double-as-denver-beats-golden-state-and-sets-a-uzock/",
-       "source": "KarloBag.eu"
-      }
-     ]
-    },
-    {
-     "title": "cliff booth",
-     "traffic": "100+",
-     "url": "https://www.esquire.com/entertainment/movies/a74774144/cliff-booth-brad-pitt-humility-confidence/",
-     "news": [
-      {
-       "title": "‘The Further Mis-Adventures of Cliff Booth’ Nails the Lost Art of Not Bragging",
-       "url": "https://www.esquire.com/entertainment/movies/a74774144/cliff-booth-brad-pitt-humility-confidence/",
-       "source": "Esquire"
-      },
-      {
-       "title": "David Fincher on AI in the Cliff Booth Netflix film",
-       "url": "https://karlobag.eu/en/entertainment/david-fincher-explains-ai-use-and-brad-pitt-s-digital-double-in-netflix-s-cliff-v2nu3/",
-       "source": "KarloBag.eu"
-      }
-     ]
-    },
-    {
-     "title": "alerta roja",
-     "traffic": "200+",
-     "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/25/incendio-amenaza-viviendas-en-camino-lo-boza-en-renca-bomberos-y-conaf-trabajan-en-la-emergencia.shtml",
-     "news": [
-      {
-       "title": "Controlan incendio forestal en camino Lo Boza en Renca: emergencia motivó declaración de Alerta Roja",
-       "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/25/incendio-amenaza-viviendas-en-camino-lo-boza-en-renca-bomberos-y-conaf-trabajan-en-la-emergencia.shtml",
-       "source": "BioBioChile"
-      },
-      {
-       "title": "Decretan alerta roja en Renca por incendio forestal cercano a sectores poblados",
-       "url": "https://www.latercera.com/nacional/noticia/declaran-alerta-temprana-preventiva-en-la-region-metropolitana-por-amenaza-de-incendios-forestales/",
-       "source": "La Tercera"
-      }
-     ]
-    },
-    {
-     "title": "daniela nicolas",
-     "traffic": "200+",
-     "url": "https://www.meganoticias.cl/tendencias/539497-daniela-nicolas-querella-criminal-violencia-intrafamiliar-exesposo-matias-keefe-26-12-2026.html",
-     "news": [
-      {
-       "title": "A dos semanas de haberse separado: Daniela Nicolás interpuso una querella criminal por violencia intrafamiliar contra su exesposo",
-       "url": "https://www.meganoticias.cl/tendencias/539497-daniela-nicolas-querella-criminal-violencia-intrafamiliar-exesposo-matias-keefe-26-12-2026.html",
-       "source": "Meganoticias"
-      },
-      {
-       "title": "Daniela Nicolás interpuso querella criminal contra su ex marido por “maltrato habitual y lesiones menos graves en contexto de violencia intrafamiliar”, a diez meses de la boda",
-       "url": "https://www.lacuarta.com/glamorama/noticia/daniela-nicolas-interpuso-querella-criminal-contra-su-ex-marido-por-maltrato-habitual-y-lesiones-menos-graves-en-contexto-de-violencia-intrafamiliar-a-diez-meses-de-la-boda/",
-       "source": "La Cuarta"
-      }
-     ]
-    },
-    {
-     "title": "nick frost",
-     "traffic": "100+",
-     "url": "https://variety.com/2026/tv/news/nick-frost-harry-potter-hagrid-body-double-youre-a-wizard-1236981679/",
-     "news": [
-      {
-       "title": "‘Harry Potter’ Star Nick Frost on Reimagining Hagrid, His 7’5” Body Double and Finding the Right ‘You’re a Wizard, Harry’ Delivery",
-       "url": "https://variety.com/2026/tv/news/nick-frost-harry-potter-hagrid-body-double-youre-a-wizard-1236981679/",
-       "source": "Variety"
-      },
-      {
-       "title": "Who Plays Hagrid In HBO's Harry Potter TV Series?",
-       "url": "https://www.slashfilm.com/2355776/hagrid-harry-potter-hbo-tv-series-actor-nick-frost/",
-       "source": "SlashFilm"
-      }
-     ]
-    },
-    {
-     "title": "kike morandé",
+     "title": "pensión",
      "traffic": "500+",
-     "url": "https://www.biobiochile.cl/noticias/espectaculos-y-tv/tv/2026/12/24/rodrigo-villegas-tuvo-que-renunciar-a-mcc-para-ir-al-festival-de-vina-descarto-volver-al-elenco.shtml",
+     "url": "https://www.24horas.cl/te-sirve/bonos/beneficio-por-anos-cotizados-paga-hasta-104-mil-mensuales-revisa-aqui",
      "news": [
       {
-       "title": "Rodrigo Villegas tuvo que renunciar a ’MCC’ para ir al Festival de Viña: descartó volver al elenco",
-       "url": "https://www.biobiochile.cl/noticias/espectaculos-y-tv/tv/2026/12/24/rodrigo-villegas-tuvo-que-renunciar-a-mcc-para-ir-al-festival-de-vina-descarto-volver-al-elenco.shtml",
+       "title": "Beneficio por Años Cotizados paga hasta $104 mil mensuales: REVISA AQUÍ con tu RUN cuánto te corresponde",
+       "url": "https://www.24horas.cl/te-sirve/bonos/beneficio-por-anos-cotizados-paga-hasta-104-mil-mensuales-revisa-aqui",
+       "source": "24horas"
+      },
+      {
+       "title": "Beneficio por Años Cotizados: ¿Cuánto recibes por cada año de cotizaciones y cuál es el monto máximo?",
+       "url": "https://www.meganoticias.cl/dato-util/539389-beneficio-por-anos-cotizados-cuanto-recibes-por-cada-ano-cotizado-25-12-2026.html",
+       "source": "Meganoticias"
+      }
+     ]
+    },
+    {
+     "title": "clippers - grizzlies",
+     "traffic": "200+",
+     "url": "https://basketball.realgm.com/wiretap/watch-live-stream-grizzlies-clippers-dec-26",
+     "news": [
+      {
+       "title": "Where to Watch Grizzlies vs. Clippers: TV Channel, Live Stream & Start Time (December 26, 2026)",
+       "url": "https://basketball.realgm.com/wiretap/watch-live-stream-grizzlies-clippers-dec-26",
+       "source": "RealGM"
+      },
+      {
+       "title": "[WATCH-LIVE] Sydney FC vs Melbourne City Live A-League Action",
+       "url": "https://steady.page/en/golive/posts/6f2704b2-086b-4d57-974a-58818dd3f184",
+       "source": "Steady"
+      }
+     ]
+    },
+    {
+     "title": "windows 11 rust",
+     "traffic": "200+",
+     "url": "https://www.thurrott.com/windows/windows-11/345254/winrust-is-a-rewrite-of-the-windows-shell-in-rust",
+     "news": [
+      {
+       "title": "WinRust is a Rewrite of the Windows Shell in Rust",
+       "url": "https://www.thurrott.com/windows/windows-11/345254/winrust-is-a-rewrite-of-the-windows-shell-in-rust",
+       "source": "Thurrott.com"
+      },
+      {
+       "title": "\"The obsession for WinUI holds Windows back\": Satya Nadella's ex-adviser says Microsoft's native app framework was made for a \"pre-AI world\"",
+       "url": "https://www.windowslatest.com/2026/12/26/the-obsession-for-winui-holds-windows-back-satya-nadellas-ex-adviser-says-microsofts-native-app-framework-was-made-for-a-pre-ai-world/",
+       "source": "Windows Latest"
+      }
+     ]
+    },
+    {
+     "title": "rusia",
+     "traffic": "200+",
+     "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/rusia-ofrece-ayuda-a-chile-por-crisis-del-mapocho-y-gestiona-donacion-de-insumos-medicos.shtml",
+     "news": [
+      {
+       "title": "Rusia ofrece ayuda a Chile por crisis del Mapocho y gestiona donación de insumos médicos",
+       "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/rusia-ofrece-ayuda-a-chile-por-crisis-del-mapocho-y-gestiona-donacion-de-insumos-medicos.shtml",
        "source": "BioBioChile"
       },
       {
-       "title": "“No volvería a Morandé, definitivamente… La gente piensa que todos somos amigos, que terminábamos e íbamos a chupar. Eso no existe”",
-       "url": "https://www.adnradio.cl/2026/12/24/no-volveria-a-morande-definitivamente-la-gente-piensa-que-todos-somos-amigos-que-terminabamos-e-ibamos-a-chupar-eso-no-existe/",
-       "source": "ADN Radio"
+       "title": "Rusia ofrece ayuda a Chile tras crisis ambiental en el río Mapocho",
+       "url": "https://enfoquedigital.cl/rusia-ofrece-ayuda-a-chile-tras-crisis-ambiental-en-el-rio-mapocho/",
+       "source": "Enfoque Digital TV"
+      }
+     ]
+    },
+    {
+     "title": "coronavirus china",
+     "traffic": "500+",
+     "url": "https://www.who.int/news/item/24-12-2026-statement-of-the-who-technical-advisory-group-on-virus-evolution-(tag-ve)-on-mers-coronavirus",
+     "news": [
+      {
+       "title": "Statement of the WHO Technical Advisory Group on Virus Evolution (TAG-VE) on MERS-Coronavirus",
+       "url": "https://www.who.int/news/item/24-12-2026-statement-of-the-who-technical-advisory-group-on-virus-evolution-(tag-ve)-on-mers-coronavirus",
+       "source": "World Health Organization (WHO)"
+      },
+      {
+       "title": "I Hate to Bring This Up, but Another Coronavirus Has Surfaced in China",
+       "url": "https://www.zmescience.com/science/news-science/i-hate-to-bring-this-up-but-another-coronavirus-has-surfaced-in-china/",
+       "source": "ZME Science"
+      }
+     ]
+    },
+    {
+     "title": "johnny galecki",
+     "traffic": "100+",
+     "url": "https://people.com/national-lampoons-christmas-vacation-cast-where-are-they-now-12238657",
+     "news": [
+      {
+       "title": "What Happened to the Cast of ‘National Lampoon’s Christmas Vacation’?",
+       "url": "https://people.com/national-lampoons-christmas-vacation-cast-where-are-they-now-12238657",
+       "source": "People.com"
+      },
+      {
+       "title": "17 Christmas Vacation Characters Who Turned The Holidays Upside Down",
+       "url": "https://www.thepinknews.com/2026/12/25/christmas-vacation-characters-griswolds/",
+       "source": "PinkNews"
+      }
+     ]
+    },
+    {
+     "title": "michael waltz",
+     "traffic": "200+",
+     "url": "https://www.bbc.com/news/articles/cmn44xd9ndxzo",
+     "news": [
+      {
+       "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+       "url": "https://www.bbc.com/news/articles/cmn44xd9ndxzo",
+       "source": "BBC"
+      },
+      {
+       "title": "Trump downplays immediate Cuba operation",
+       "url": "https://www.politico.com/news/2026/12/22/trump-downplays-immediate-cuba-operation-01225535",
+       "source": "Politico"
+      }
+     ]
+    },
+    {
+     "title": "mavericks - suns",
+     "traffic": "200+",
+     "url": "https://dallassportsjournal.com/cooper-flagg-daniel-gafford-lob-chemistry/",
+     "news": [
+      {
+       "title": "‘Never Really A Lob Thrower’: Cooper Flagg Explains How His Lob Connection With Daniel Gafford Grew Beyond Duke",
+       "url": "https://dallassportsjournal.com/cooper-flagg-daniel-gafford-lob-chemistry/",
+       "source": "Dallas Hoops Journal"
+      },
+      {
+       "title": "Santi Aldama and Sergio de Larrea face Suns as Mavericks chase fourth straight win",
+       "url": "https://m.dongqiudi.com/en/news/522575",
+       "source": "懂球帝"
+      }
+     ]
+    },
+    {
+     "title": "bulls - pistons",
+     "traffic": "200+",
+     "url": "https://cwibc.co.id/en/amen-ausar-thompson-shooting-gap",
+     "news": [
+      {
+       "title": "Amen Thompson Outpaces Ausar in Three Point Shooting",
+       "url": "https://cwibc.co.id/en/amen-ausar-thompson-shooting-gap",
+       "source": "cwibc.co.id"
+      },
+      {
+       "title": "Caleb Wilson returns after 20 games out, but Bulls shoot 5-of-27 from three in loss to Pistons",
+       "url": "https://m.dongqiudi.com/en/news/529424",
+       "source": "懂球帝"
       }
      ]
     }
@@ -181,683 +181,727 @@
   "google_world": {
    "label": "Google Trends · EE.UU., México, España, Brasil, Argentina, Reino Unido",
    "url": "https://trends.google.com/trending",
-   "fetchedAt": "2026-12-26T10:45:23+00:00",
+   "fetchedAt": "2026-12-27T10:47:13+00:00",
    "items": [
     {
-     "title": "what time does walmart open today",
-     "traffic": "200000+",
-     "url": "https://www.fastcompany.com/91662962/whats-open-and-closed-on-christmas-day-2026-fast-food-retail-stores-walmart-costco-and-more",
+     "title": "casa",
+     "traffic": "10000+",
+     "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/27/por-que-cilindros-de-oxigenio-podem-ter-agravado-incendio-em-asilo-de-sc.ghtm",
      "news": [
       {
-       "title": "What's open and closed on Christmas Day 2026? Fast food, grocery stores, Walmart, Costco, Kroger, and more",
-       "url": "https://www.fastcompany.com/91662962/whats-open-and-closed-on-christmas-day-2026-fast-food-retail-stores-walmart-costco-and-more",
-       "source": "Fast Company"
+       "title": "Como oxigênio em lar de idosos pode ter agravado incêndio com 14 mortos",
+       "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/27/por-que-cilindros-de-oxigenio-podem-ter-agravado-incendio-em-asilo-de-sc.ghtm",
+       "source": "UOL Notícias"
       },
       {
-       "title": "Stores open on Christmas 2026: Where to find last-minute groceries and gifts",
-       "url": "https://finance.yahoo.com/personal-finance/banking/article/stores-open-on-christmas-110000205.html",
-       "source": "Yahoo Finance"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "série hbo max harry potter",
-     "traffic": "20000+",
-     "url": "https://g1.globo.com/pop-arte/noticia/2026/12/25/por-que-a-serie-de-harry-potter-pode-superar-os-filmes-e-ate-os-livros-mas-ainda-frustrar-alguns-fas.ghtml",
-     "news": [
-      {
-       "title": "Por que a série de 'Harry Potter' pode superar os filmes e até os livros — mas ainda frustrar alguns fãs",
-       "url": "https://g1.globo.com/pop-arte/noticia/2026/12/25/por-que-a-serie-de-harry-potter-pode-superar-os-filmes-e-ate-os-livros-mas-ainda-frustrar-alguns-fas.ghtml",
-       "source": "G1"
-      },
-      {
-       "title": "Harry Potter da HBO respeita o legado e aperfeiçoa a adaptação",
-       "url": "https://www.estadao.com.br/minha-serie/play/harry-potter-da-hbo-respeita-o-legado-e-aperfeicoa-a-adaptacao/",
-       "source": "Estadão"
+       "title": "Bombeiros vão analisar câmeras para identificar causa de incêndio que matou 14 idosos em SC",
+       "url": "https://cbn.globo.com/brasil/noticia/2026/12/27/bombeiros-vao-analisar-cameras-para-identificar-causa-de-incendio-que-matou-14-idosos-em-sc.ghtml",
+       "source": "CBN"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "situação de inundação próxima ao rio quaraí",
+     "title": "pensión bienestar adultos mayores",
      "traffic": "5000+",
-     "url": "https://trends.google.com/trending?geo=BR",
-     "news": [],
+     "url": "https://www.ambito.com/mexico/economia/pension-del-bienestar-2027-que-adultos-mayores-si-recibiran-un-aumento-y-cuando-n6358510",
+     "news": [
+      {
+       "title": "Pensión del Bienestar 2027: qué adultos mayores sí recibirán un aumento y desde cuándo",
+       "url": "https://www.ambito.com/mexico/economia/pension-del-bienestar-2027-que-adultos-mayores-si-recibiran-un-aumento-y-cuando-n6358510",
+       "source": "Ambito"
+      },
+      {
+       "title": "Programas Bienestar 2027: Estos son los documentos que debes preparar para solicitar una pensión",
+       "url": "https://www.marca.com/mx/actualidad/dinero/2026/12/26/programas-bienestar-2027-son-documentos-debes-preparar-solicitar-pension.html",
+       "source": "MARCA"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "cachorro",
+     "traffic": "2000+",
+     "url": "https://gshow.globo.com/cultura-pop/famosos/video/patricia-poeta-se-emociona-ao-se-despedir-de-seu-cachorro-15364428.ghtml",
+     "news": [
+      {
+       "title": "Patrícia Poeta se emociona ao se despedir de seu cachorro",
+       "url": "https://gshow.globo.com/cultura-pop/famosos/video/patricia-poeta-se-emociona-ao-se-despedir-de-seu-cachorro-15364428.ghtml",
+       "source": "Gshow"
+      },
+      {
+       "title": "Patrícia Poeta sofre com a morte do cachorro, Marley: 'Me salvou tantas vezes'",
+       "url": "https://noticiasdatv.uol.com.br/noticia/celebridades/patricia-poeta-sofre-com-a-morte-do-cachorro-marley-me-salvou-tantas-vezes-161384",
+       "source": "Notícias da TV"
+      }
+     ],
      "geo": "Brasil"
     },
     {
-     "title": "nor easter bomb cyclone",
+     "title": "temba bavuma",
      "traffic": "2000+",
-     "url": "https://www.accuweather.com/en/winter-weather/nasty-noreaster-may-become-a-bomb-cyclone-delivering-a-second-jolt-to-northeast-after-christmas-storm/1980356",
+     "url": "https://www.bbc.co.uk/sport/cricket/articles/cqkgg1wm9ry3o",
      "news": [
       {
-       "title": "‘Nasty Nor’easter’ may become a bomb cyclone, delivering a second jolt to Northeast after Christmas storm",
-       "url": "https://www.accuweather.com/en/winter-weather/nasty-noreaster-may-become-a-bomb-cyclone-delivering-a-second-jolt-to-northeast-after-christmas-storm/1980356",
-       "source": "AccuWeather"
-      },
-      {
-       "title": "Next storm system looks to bring more rain, winds to New England on Monday",
-       "url": "https://www.bostonglobe.com/2026/12/25/metro/new-england-forecast-monday-weather/",
-       "source": "The Boston Globe"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "sa vs eng",
-     "traffic": "2000+",
-     "url": "https://www.bbc.com/sport/cricket/live/c992817ynjlt",
-     "news": [
-      {
-       "title": "South Africa vs England LIVE: Second Test, day one, Centurion - cricket score & updates",
-       "url": "https://www.bbc.com/sport/cricket/live/c992817ynjlt",
+       "title": "South Africa vs England: Temba Bavuma holds up tourists in Boxing Day Test",
+       "url": "https://www.bbc.co.uk/sport/cricket/articles/cqkgg1wm9ry3o",
        "source": "BBC"
       },
       {
-       "title": "Ball by Ball Commentary & Live Score - SA vs ENG, 2nd Test",
-       "url": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-2nd-test-1525672/ball-by-ball-commentary",
-       "source": "Cricinfo"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "liverpool horario navidad",
-     "traffic": "2000+",
-     "url": "https://www.merca20.com/mientras-liverpool-cierra-sus-tiendas-este-25-de-diciembre-lanza-su-gran-barata-2026-2027-con-descuentos-de-hasta-45/",
-     "news": [
-      {
-       "title": "Mientras Liverpool cierra sus tiendas este 25 de diciembre, lanza su Gran Barata 2026-2027 con descuentos de hasta 45%",
-       "url": "https://www.merca20.com/mientras-liverpool-cierra-sus-tiendas-este-25-de-diciembre-lanza-su-gran-barata-2026-2027-con-descuentos-de-hasta-45/",
-       "source": "Revista Merca2.0"
-      },
-      {
-       "title": "¿Liverpool abre HOY 25 de diciembre? Estos son los horarios",
-       "url": "https://www.chicmagazine.com.mx/consejos/liverpool-abre-hoy-25-de-diciembre-2026-horarios",
-       "source": "Chic Magazine"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "ferran torres",
-     "traffic": "2000+",
-     "url": "https://www.sport.es/es/noticias/futbol-internacional/psg/ferran-torres-claro-futuro-137833099",
-     "news": [
-      {
-       "title": "Ferran Torres tiene claro su futuro",
-       "url": "https://www.sport.es/es/noticias/futbol-internacional/psg/ferran-torres-claro-futuro-137833099",
-       "source": "SPORT"
-      },
-      {
-       "title": "Un ex del PSG arremete con dureza contra Ferran Torres: “Es un jugador menor dentro de una plantilla”",
-       "url": "https://www.lavanguardia.com/clic/20261224/11716676/ex-psg-arremete-dureza-ferran-torres-jugador-menor-plantilla-lol.html",
-       "source": "La Vanguardia"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "warriors - nuggets",
-     "traffic": "2000+",
-     "url": "https://www.lanacion.com.ar/usa/jokic-posts-205th-career-triple-double-as-nuggets-beat-warriors-116-108-in-christmas-nightcap-nid26122026/",
-     "news": [
-      {
-       "title": "Jokic posts 205th career triple-double as Nuggets beat Warriors 116-108 in Christmas nightcap",
-       "url": "https://www.lanacion.com.ar/usa/jokic-posts-205th-career-triple-double-as-nuggets-beat-warriors-116-108-in-christmas-nightcap-nid26122026/",
-       "source": "La Nación"
-      },
-      {
-       "title": "Golden State Warriors vs Denver Nuggets: How to watch, Live Stream, TV Channel and Time for 2026-27 NBA reg...",
-       "url": "https://bolavip.com/en/nba/golden-state-warriors-vs-denver-nuggets-how-to-watch-live-stream-tv-channel-and-time-for-2026-27-nba-regular-season-game-on-december-25",
-       "source": "Bolavip US"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "daily express",
-     "traffic": "2000+",
-     "url": "https://www.express.co.uk/news/royal/2275198/royal-family-superstar-set-big",
-     "news": [
-      {
-       "title": "The Royal Family superstar set for a big 2027 - Harry and Meghan have a mountain to climb",
-       "url": "https://www.express.co.uk/news/royal/2275198/royal-family-superstar-set-big",
-       "source": "Daily Express"
-      },
-      {
-       "title": "Andy Burnham introducing new £19 driveway rule - starts January 1",
-       "url": "https://www.express.co.uk/life-style/cars/2277057/andy-burnham-introducing-new-19",
-       "source": "Daily Express"
+       "title": "South Africa vs England 2nd Test: South Africa remove England's top three early on day two!",
+       "url": "https://www.skysports.com/cricket/video/13627793/south-africa-vs-england-2nd-test-duckett-removed-early-after-beauty-from-rabada",
+       "source": "Sky Sports"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "buque de guerra",
+     "title": "h",
      "traffic": "1000+",
-     "url": "https://www.jornada.com.mx/noticia/2026/12/25/mundo/avistan-buque-de-guerra-de-eu-a-12-kilometros-de-la-costa-de-cuba",
+     "url": "https://www.newsweek.com/list-us-companies-h-1b-visa-approvals-2026-12875130",
      "news": [
       {
-       "title": "Avistan buque de guerra de EU a 12 kilómetros de la costa de Cuba",
-       "url": "https://www.jornada.com.mx/noticia/2026/12/25/mundo/avistan-buque-de-guerra-de-eu-a-12-kilometros-de-la-costa-de-cuba",
-       "source": "La Jornada"
+       "title": "List of US Companies With Most H-1B Visa Approvals in 2026",
+       "url": "https://www.newsweek.com/list-us-companies-h-1b-visa-approvals-2026-12875130",
+       "source": "Newsweek"
       },
       {
-       "title": "Buque de EU navega cerca de Cuba; desvían vuelos a Miami por \"operaciones especiales\"",
-       "url": "https://www.sinembargo.mx/4927185/buque-de-eu-navega-cerca-de-cuba-desvian-vuelos-a-miami-por-operaciones-especiales/",
-       "source": "Sin Embargo"
+       "title": "Amazon, Google, Infosys Lead H-1B Visa Approvals in FY 2026: Report",
+       "url": "https://www.thequint.com/news/breaking-news/amazon-google-infosys-lead-h1b-visa-approvals",
+       "source": "The Quint"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "contexto",
+     "title": "ejército",
      "traffic": "1000+",
-     "url": "https://www.eltucumano.com/noticia/actualidad/329883/alerta-rojo-por-tormentas-en-tucuman-el-mapa-de-las-zonas-con-mayor-riesgo-de-inundaciones-en-la-capital",
+     "url": "https://elpais.com/internacional/2026-12-26/el-ejercito-israeli-asegura-haber-matado-al-jefe-militar-de-hezbola-en-un-bombardeo-aereo-cerca-de-beirut.html",
      "news": [
       {
-       "title": "Alerta Rojo por tormentas en Tucumán: el mapa de las zonas con mayor riesgo de inundaciones en la Capital",
-       "url": "https://www.eltucumano.com/noticia/actualidad/329883/alerta-rojo-por-tormentas-en-tucuman-el-mapa-de-las-zonas-con-mayor-riesgo-de-inundaciones-en-la-capital",
-       "source": "el tucumano"
-      },
-      {
-       "title": "Diluvio y fuertes ráfagas de viento en Tucumán: extienden la alerta roja hasta el mediodía de este sábado",
-       "url": "https://www.contextotucuman.com/nota/432495/diluvio-y-fuertes-rafagas-de-viento-en-tucuman-extienden-la-alerta-roja-hasta-el-mediodia-de-este-sabado.html",
-       "source": "Contexto Tucumán"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "viento",
-     "traffic": "1000+",
-     "url": "https://www.lmneuquen.com/neuquen/el-viento-provoco-destrozos-varios-rincones-neuquen-como-sigue-la-alerta-amarilla-n1266279",
-     "news": [
-      {
-       "title": "El viento provocó destrozos en varios rincones de Neuquén: cómo sigue la alerta amarilla",
-       "url": "https://www.lmneuquen.com/neuquen/el-viento-provoco-destrozos-varios-rincones-neuquen-como-sigue-la-alerta-amarilla-n1266279",
-       "source": "Lmneuquen.com"
-      },
-      {
-       "title": "Alerta por fuertes vientos en Neuquén y Río Negro este sábado: las zonas afectadas",
-       "url": "https://www.rionegro.com.ar/servicios/alerta-por-fuertes-vientos-en-neuquen-y-rio-negro-este-sabado-las-zonas-afectadas-4849031/",
-       "source": "Diario Río Negro"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "chelsea transfer news",
-     "traffic": "1000+",
-     "url": "https://www.standard.co.uk/sport/football/chelsea-fc-jamie-gittens-training-xabi-alonso-b1310194.html",
-     "news": [
-      {
-       "title": "Forgotten £55m Chelsea signing returns to training after Xabi Alonso update",
-       "url": "https://www.standard.co.uk/sport/football/chelsea-fc-jamie-gittens-training-xabi-alonso-b1310194.html",
-       "source": "London Evening Standard"
-      },
-      {
-       "title": "Xabi Alonso: We wanted to be more consistent and higher up, but we must take responsibility",
-       "url": "https://m.dongqiudi.com/en/article/100105028",
-       "source": "懂球帝"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "stephen curry",
-     "traffic": "500+",
-     "url": "https://cwibc.co.id/en/curry-nuggets-christmas-game-status",
-     "news": [
-      {
-       "title": "Curry Expects to Play Against Nuggets Despite Elbow Injury",
-       "url": "https://cwibc.co.id/en/curry-nuggets-christmas-game-status",
-       "source": "cwibc.co.id"
-      },
-      {
-       "title": "Stephen Curry Cleared for Christmas Game Against Nuggets - NBA News | Fantasy Basketball",
-       "url": "https://www.rotoballer.com/player-news/stephen-curry-cleared-for-christmas-game-against-nuggets/2031071",
-       "source": "RotoBaller"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "rusia",
-     "traffic": "500+",
-     "url": "https://elpais.com/internacional/2026-12-26/el-alcalde-de-kiev-dice-que-la-capital-de-ucrania-ha-sido-atacada-con-misiles-luego-de-la-tregua-por-navidad.html",
-     "news": [
-      {
-       "title": "El alcalde de Kiev dice que la capital de Ucrania ha sido atacada con misiles tras la tregua por Navidad",
-       "url": "https://elpais.com/internacional/2026-12-26/el-alcalde-de-kiev-dice-que-la-capital-de-ucrania-ha-sido-atacada-con-misiles-luego-de-la-tregua-por-navidad.html",
+       "title": "El ejército israelí asegura haber matado al jefe militar de Hezbolá en un bombardeo aéreo cerca de Beirut",
+       "url": "https://elpais.com/internacional/2026-12-26/el-ejercito-israeli-asegura-haber-matado-al-jefe-militar-de-hezbola-en-un-bombardeo-aereo-cerca-de-beirut.html",
        "source": "EL PAÍS"
       },
       {
-       "title": "Ucrania acusa a Rusia de violar más de 7.380 veces la tregua navideña en ataques que dejan un muerto y 12 heridos",
-       "url": "https://www.lasexta.com/noticias/internacional/ucrania-acusa-rusia-violar-mas-7380-veces-tregua-navidena-ataques-que-dejan-muerto-12-heridos_202612266b2f9496e379b114e4e4a4ed.html",
-       "source": "LaSexta"
+       "title": "Israel afirma haber atacado a un jefe militar de Hezbollah en la primera incursión cerca de Beirut desde junio",
+       "url": "https://cnnespanol.cnn.com/2026/12/26/mundo/israel-ataque-jefe-hezbollah-incursion-trax",
+       "source": "CNN en Español"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "2027",
+     "traffic": "1000+",
+     "url": "https://deadline.com/2026/12/biggest-international-media-stories-2027-predictions-1237250583/",
+     "news": [
+      {
+       "title": "Biggest International Media Stories Of 2027 Predictions",
+       "url": "https://deadline.com/2026/12/biggest-international-media-stories-2027-predictions-1237250583/",
+       "source": "Deadline"
+      },
+      {
+       "title": "The Biggest Stories Set To Dominate The International Film & TV Biz In 2027",
+       "url": "https://www.imdb.com/news/ni66168164/?ref_=nmnw_art_perm",
+       "source": "IMDb"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "noticia",
+     "traffic": "1000+",
+     "url": "https://www.infobae.com/espana/agencias/2026/12/26/hoy-es-noticia-en-espana-2330-horas/",
+     "news": [
+      {
+       "title": "Hoy es noticia en españa (23:30 horas)",
+       "url": "https://www.infobae.com/espana/agencias/2026/12/26/hoy-es-noticia-en-espana-2330-horas/",
+       "source": "Infobae"
+      },
+      {
+       "title": "Muy triste noticia: Falleció el vecino accidentado en el Acceso Hipólito Yrigoyen e Insiarte",
+       "url": "https://www.quepensaschacabuco.com/entrada/muy-triste-noticia-fallecio-el-vecino-accidentado-durante-la-madrugada-38210/",
+       "source": "Que Pensas Chacabuco"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "frank ocean",
+     "traffic": "500+",
+     "url": "https://hypebeast.com/2026/12/frank-ocean-homer-prada-americas-cup-camo-sneaker-first-look",
+     "news": [
+      {
+       "title": "A Camo Prada America’s Cup With Frank Ocean’s Homer Branding Surfaces",
+       "url": "https://hypebeast.com/2026/12/frank-ocean-homer-prada-americas-cup-camo-sneaker-first-look",
+       "source": "Hypebeast"
+      },
+      {
+       "title": "Homer x Prada America's Cup Camo Sneaker: First Look, Details and Release Status",
+       "url": "https://stupiddope.com/2026/12/homer-prada-americas-cup-camo-sneaker-frank-ocean/",
+       "source": "stupidDOPE"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "nvidia stocks",
+     "traffic": "500+",
+     "url": "https://www.fool.com/investing/2026/12/26/prediction-a-usd3-000-investment-in-nvidia-made-today-will-be-worth-this-much-12-months-from-now/",
+     "news": [
+      {
+       "title": "Prediction: A $3,000 Investment in Nvidia Made Today Will Be Worth This Much 12 Months From Now",
+       "url": "https://www.fool.com/investing/2026/12/26/prediction-a-usd3-000-investment-in-nvidia-made-today-will-be-worth-this-much-12-months-from-now/",
+       "source": "The Motley Fool"
+      },
+      {
+       "title": "Nvidia's biggest fans keep buying the dip as the pros turn to Micron",
+       "url": "https://finance.yahoo.com/markets/article/nvidias-biggest-fans-keep-buying-the-dip-as-the-pros-turn-to-micron-141000669.html",
+       "source": "Yahoo Finance"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "seguridad privada",
+     "traffic": "500+",
+     "url": "https://www.alcalorpolitico.com/informacion/cancela-ssp-permiso-a-seguridad-privada-guns-8a-para-dar-servicios-de-seguridad-455471.html",
+     "news": [
+      {
+       "title": "Cancela SSP permiso a “Seguridad Privada Guns 8a” para dar servicios de seguridad",
+       "url": "https://www.alcalorpolitico.com/informacion/cancela-ssp-permiso-a-seguridad-privada-guns-8a-para-dar-servicios-de-seguridad-455471.html",
+       "source": "Al Calor Político"
+      },
+      {
+       "title": "Licitaciones de seguridad bajo la lupa, por Jorge Espinosa",
+       "url": "https://cambiocolombia.com/puntos-de-vista/articulo/2026/12/licitaciones-de-seguridad-bajo-la-lupa",
+       "source": "CAMBIO Colombia"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "anne igartiburu",
+     "traffic": "500+",
+     "url": "https://www.heraldo.es/noticias/ocio-y-cultura/2026/12/25/anne-igartiburu-57-anos-ayuno-puede-ser-16-horas-desayuno-tostada-aguacate-2079627.html",
+     "news": [
+      {
+       "title": "Anne Igartiburu (57 años): ​\"Mi ayuno puede ser de 16 horas y como por última vez a las 18.30. Desayuno una tostada de aguacate\"",
+       "url": "https://www.heraldo.es/noticias/ocio-y-cultura/2026/12/25/anne-igartiburu-57-anos-ayuno-puede-ser-16-horas-desayuno-tostada-aguacate-2079627.html",
+       "source": "Heraldo de Aragón"
+      },
+      {
+       "title": "De reina de las Campanadas a la incertidumbre: Anne Igartiburu no tiene grandes encargos en RTVE y está pendiente de los cambios que vienen",
+       "url": "https://www.eleconomista.es/informalia/television/noticias/14040072/12/26/de-reina-de-la-campanadas-a-la-incertidumbre-anne-igartiburu-no-tiene-grandes-encargos-en-rtve-y-esta-pendiente-de-los-cambios-que-vienen.html",
+       "source": "El Economista"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "arabia saudita",
+     "title": "pepa gea",
      "traffic": "500+",
-     "url": "https://es.marketscreener.com/noticias/las-importaciones-chinas-de-petr-leo-procedente-de-arabia-saud-se-disparan-un-60-interanual-en-nov-ce7850d2df8bf021",
+     "url": "https://www.hola.com/actualidad/20261227943043/carlos-herrera-pepa-gea-modern-family-gran-reunion-navidena-hijos-parejas/",
      "news": [
       {
-       "title": "Las importaciones chinas de petróleo procedente de Arabia Saudí se disparan un 60% interanual en noviembre",
-       "url": "https://es.marketscreener.com/noticias/las-importaciones-chinas-de-petr-leo-procedente-de-arabia-saud-se-disparan-un-60-interanual-en-nov-ce7850d2df8bf021",
-       "source": "MarketScreener España"
-      },
-      {
-       "title": "Muere la princesa Mashael, hermana del rey de Arabia Saudí: su solemne despedida un año después de la trágica muerte del príncipe durmiente",
-       "url": "https://www.hola.com/realeza/20261224942876/muere-princesa-mashael-hermana-rey-arabia-saudi-principe-durmiente/",
+       "title": "Carlos Herrera y Pepa Gea presumen de 'modern family': la gran reunión navideña con los hijos de él, las hijas de ella y sus parejas",
+       "url": "https://www.hola.com/actualidad/20261227943043/carlos-herrera-pepa-gea-modern-family-gran-reunion-navidena-hijos-parejas/",
        "source": "HOLA"
+      },
+      {
+       "title": "La Navidad andaluza de Carlos Herrera y su mujer Pepa Gea con Alberto Herrera y una embarazada Rocío Crusset: “Buenos días rocieros”",
+       "url": "https://www.lecturas.com/actualidad/navidad-andaluza-carlos-herrera-y-pepa-gea-alberto-herrera-y-rocio-crusset-buenos-dias-rocieros_203420",
+       "source": "Lecturas"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "situação de inundação próxima ao rio ibirapuitã",
+     "title": "situação de inundação próxima ao rio quaraí",
      "traffic": "500+",
-     "url": "https://trends.google.com/trending?geo=BR",
-     "news": [],
-     "geo": "Brasil"
-    },
-    {
-     "title": "juliana paes",
-     "traffic": "500+",
-     "url": "https://www.uol.com.br/splash/noticias/2026/12/25/juliana-paes-diz-que-adesivo-visto-na-praia-e-de-reposicao-hormonal.ghtm",
+     "url": "https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-do-estado-atualiza-as-condicoes-hidrologicas-para-os-proximos-dias-no-rs",
      "news": [
       {
-       "title": "Juliana Paes explica adesivo no bumbum em dia de praia e cita perimenopausa",
-       "url": "https://www.uol.com.br/splash/noticias/2026/12/25/juliana-paes-diz-que-adesivo-visto-na-praia-e-de-reposicao-hormonal.ghtm",
-       "source": "UOL"
+       "title": "Centro de Monitoramento da Defesa Civil do Estado atualiza as condições hidrológicas para os próximos dias no RS",
+       "url": "https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-do-estado-atualiza-as-condicoes-hidrologicas-para-os-proximos-dias-no-rs",
+       "source": "Defesa Civil do Rio Grande do Sul"
       },
       {
-       "title": "Juliana Paes explica adesivo usado no bumbum e revela desafios da perimenopausa",
-       "url": "https://gshow.globo.com/cultura-pop/famosos/noticia/juliana-paes-explica-adesivo-usado-no-bumbum-e-revela-desafios-da-perimenopausa.ghtml",
-       "source": "Gshow"
+       "title": "Dom Pedrito: rio tira famílias de casa",
+       "url": "https://g1.globo.com/rs/rio-grande-do-sul/videos-rbs-noticias/video/dom-pedrito-rio-tira-familias-de-casa-15365656.ghtml",
+       "source": "G1"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "beau greaves luke littler alexandra palace",
+     "title": "clippers - grizzlies",
      "traffic": "500+",
-     "url": "https://www.skysports.com/darts/news/13627181/world-darts-championship-luke-littler-and-beau-greaves-are-a-couple-of-wins-away-from-a-quarter-final-showdown-at-alexandra-palace",
+     "url": "https://www.thesportsleader.com/2026/12/26/grizzlies-cruise-past-struggling-clippers-improve-to-13-3-on-road/",
      "news": [
       {
-       "title": "World Darts Championship: Luke Littler and Beau Greaves are a couple of wins away from a quarter-final showdown at Alexandra Palace",
-       "url": "https://www.skysports.com/darts/news/13627181/world-darts-championship-luke-littler-and-beau-greaves-are-a-couple-of-wins-away-from-a-quarter-final-showdown-at-alexandra-palace",
-       "source": "Sky Sports"
+       "title": "Grizzlies cruise past struggling Clippers, improve to 13-3 on road",
+       "url": "https://www.thesportsleader.com/2026/12/26/grizzlies-cruise-past-struggling-clippers-improve-to-13-3-on-road/",
+       "source": "KNBR"
       },
       {
-       "title": "PDC Darts | Darts Live Scores, Darts Results & Darts Tickets",
-       "url": "https://www.pdc.tv/news/2026/december/20/2026-27-paddy-power-world-darts-championship-day-ten-latest/",
-       "source": "PDC"
+       "title": "[WATCH-LIVE] Sydney FC vs Melbourne City Live A-League Action",
+       "url": "https://steady.page/en/golive/posts/6f2704b2-086b-4d57-974a-58818dd3f184",
+       "source": "Steady"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "la nación",
+     "traffic": "500+",
+     "url": "https://www.lanacion.com.ar/politica/tras-el-freno-a-insfran-la-corte-se-prepara-para-resolver-el-planteo-contra-la-reeleccion-de-jaldo-y-nid26122026/",
+     "news": [
+      {
+       "title": "La Corte se prepara para resolver el planteo contra la reelección de Jaldo y lo diferencia del caso Insfrán",
+       "url": "https://www.lanacion.com.ar/politica/tras-el-freno-a-insfran-la-corte-se-prepara-para-resolver-el-planteo-contra-la-reeleccion-de-jaldo-y-nid26122026/",
+       "source": "La Nación"
+      },
+      {
+       "title": "Dimes y diretes de la política: Jaldo candidato, campaña en Yerba Buena y bingo en Famaillá",
+       "url": "https://www.lagaceta.com.ar/nota/1168658/politica/dimes-diretes-politica-jaldo-candidato-campana-yerba-buena-bingo-famailla.html",
+       "source": "La Gaceta"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "pablo moyano",
+     "traffic": "500+",
+     "url": "https://www.ambito.com/politica/el-explosivo-mensaje-pablo-moyano-contra-javier-milei-y-la-cgt-que-agita-la-interna-sindical-n6359917",
+     "news": [
+      {
+       "title": "Pablo Moyano envió un explosivo mensaje contra Javier Milei y la CGT que agita la interna sindical",
+       "url": "https://www.ambito.com/politica/el-explosivo-mensaje-pablo-moyano-contra-javier-milei-y-la-cgt-que-agita-la-interna-sindical-n6359917",
+       "source": "Ambito"
+      },
+      {
+       "title": "Moyano cuestionó a la CGT por no confrontar con el gobierno nacional",
+       "url": "https://www.elliberal.com.ar/nota/102388/2026/12/moyano-cuestiono-a-la-cgt-por-no-confrontar-con-el-gobierno-nacional",
+       "source": "El Liberal"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "mavericks - suns",
+     "traffic": "500+",
+     "url": "https://dallassportsjournal.com/cooper-flagg-daniel-gafford-lob-chemistry/",
+     "news": [
+      {
+       "title": "‘Never Really A Lob Thrower’: Cooper Flagg Explains How His Lob Connection With Daniel Gafford Grew Beyond Duke",
+       "url": "https://dallassportsjournal.com/cooper-flagg-daniel-gafford-lob-chemistry/",
+       "source": "Dallas Hoops Journal"
+      },
+      {
+       "title": "Santi Aldama and Sergio de Larrea face Suns as Mavericks chase fourth straight win",
+       "url": "https://m.dongqiudi.com/en/news/522575",
+       "source": "懂球帝"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "emmerdale spoilers",
+     "traffic": "500+",
+     "url": "https://www.digitalspy.com/soaps/emmerdale/a74788792/emmerdale-spoilers-cain-fate-christmas-cliffhanger/",
+     "news": [
+      {
+       "title": "Emmerdale officially confirms Cain Dingle's fate after Christmas cliffhanger",
+       "url": "https://www.digitalspy.com/soaps/emmerdale/a74788792/emmerdale-spoilers-cain-fate-christmas-cliffhanger/",
+       "source": "Digital Spy"
+      },
+      {
+       "title": "Emmerdale legend Cain Dingle flatlines in hospital after troubling flashbacks in early Christmas Day ITVX release",
+       "url": "https://www.radiotimes.com/tv/soaps/emmerdale/emmerdale-cain-dingle-flatlines-hospital-troubling-flashbacks-christmas-day-itvx-newsupdate/",
+       "source": "Radio Times"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "nfl games yesterday",
-     "traffic": "200+",
-     "url": "https://www.espn.com/nfl/story/_/id/50877228/zach-ertz-gets-no-targets-stays-one-catch-shy-eagles-mark",
+     "title": "frank ocean",
+     "traffic": "500+",
+     "url": "https://www.vice.com/en/article/is-frank-ocean-dropping-a-new-album-on-christmas-day-heres-what-we-know/",
      "news": [
       {
-       "title": "Zach Ertz gets no targets, denied shot at Eagles record in likely home finale",
-       "url": "https://www.espn.com/nfl/story/_/id/50877228/zach-ertz-gets-no-targets-stays-one-catch-shy-eagles-mark",
-       "source": "ESPN"
+       "title": "Is Frank Ocean Dropping a New Album on Christmas Day? Here’s What We Know",
+       "url": "https://www.vice.com/en/article/is-frank-ocean-dropping-a-new-album-on-christmas-day-heres-what-we-know/",
+       "source": "VICE"
       },
       {
-       "title": "No targets, no club record for Zach Ertz. Nick Sirianni takes 'full responsibility' for all-time Eagle's snub.",
-       "url": "https://www.nfl.com/news/no-targets-no-club-record-for-zach-ertz-nick-sirianni-takes-full-responsibility-for-all-time-eagle-s-snub",
-       "source": "NFL.com"
+       "title": "No, Frank Ocean Is Not Releasing an A24 Movie to Theaters on Christmas",
+       "url": "https://www.indiewire.com/news/general-news/frank-ocean-movie-not-surprise-dropping-a24-rumors-1235238475/",
+       "source": "IndieWire"
       }
      ],
-     "geo": "EE.UU."
+     "geo": "Reino Unido"
     },
     {
-     "title": "clavicular",
-     "traffic": "200+",
-     "url": "https://www.nytimes.com/2026/12/21/us/clavicular-rape-charges-arraignment.html",
+     "title": "dan lawrence",
+     "traffic": "500+",
+     "url": "https://www.telegraph.co.uk/cricket/2026/12/26/dan-lawrence-showing-signs-he-can-be-next-moeen-ali/",
      "news": [
       {
-       "title": "‘Looksmaxxing’ Influencer Clavicular Pleads Not Guilty to a New Rape Charge",
-       "url": "https://www.nytimes.com/2026/12/21/us/clavicular-rape-charges-arraignment.html",
+       "title": "Dan Lawrence is showing signs he can be the next Moeen Ali",
+       "url": "https://www.telegraph.co.uk/cricket/2026/12/26/dan-lawrence-showing-signs-he-can-be-next-moeen-ali/",
+       "source": "The Telegraph"
+      },
+      {
+       "title": "The sheer brass balls of trying to pass Dan Lawrence off as your spinner",
+       "url": "https://www.kingcricket.co.uk/the-sheer-brass-balls-of-trying-to-pass-dan-lawrence-off-as-your-spinner/2026/12/21/",
+       "source": "King Cricket"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "elizabeth holmes attorneys drop case",
+     "traffic": "200+",
+     "url": "https://www.kron4.com/news/bay-area/elizabeth-holmes-dropped-by-longtime-lawyers-ahead-of-bid-to-leave-prison/",
+     "news": [
+      {
+       "title": "Elizabeth Holmes dropped by longtime lawyers ahead of bid to leave prison",
+       "url": "https://www.kron4.com/news/bay-area/elizabeth-holmes-dropped-by-longtime-lawyers-ahead-of-bid-to-leave-prison/",
+       "source": "KRON4"
+      },
+      {
+       "title": "Elizabeth Holmes Files Motion to Vacate Theranos Fraud Conviction",
+       "url": "https://www.nytimes.com/2026/12/17/business/elizabeth-holmes-theranos-fraud-conviction-motion.html",
        "source": "The New York Times"
-      },
-      {
-       "title": "Clavicular, influencer known for \"Looksmaxxing,\" back in court on 2 rape charges",
-       "url": "https://www.cbsnews.com/boston/video/clavicular-influencer-known-for-looksmaxxing-back-in-court-on-2-rape-charges/",
-       "source": "CBS News"
       }
      ],
      "geo": "EE.UU."
     },
     {
-     "title": "x-men",
+     "title": "khloe kardashian new kittens",
      "traffic": "200+",
-     "url": "https://cosmicbook.news/berry-janssen-doomsday",
+     "url": "https://www.eonline.com/news/1439107/khloe-kardashian-introduces-2-new-family-members-cats-coco-bean-cutie-pie",
      "news": [
       {
-       "title": "The Russos Explain Why Halle Berry And Famke Janssen Are Not In Avengers: Doomsday",
-       "url": "https://cosmicbook.news/berry-janssen-doomsday",
-       "source": "Cosmic Book News"
+       "title": "Khloe Kardashian Introduces 2 New Family Members in Adorable Announcement",
+       "url": "https://www.eonline.com/news/1439107/khloe-kardashian-introduces-2-new-family-members-cats-coco-bean-cutie-pie",
+       "source": "E! News"
       },
       {
-       "title": "Why Halle Berry & Famke Janssen Weren't Involved in 'Avengers: Doomsday' As Storm & Jean Grey",
-       "url": "https://www.justjared.com/2026/12/24/why-halle-berry-famke-janssen-werent-involved-in-avengers-doomsday-as-storm-jean-grey/",
-       "source": "Just Jared"
+       "title": "Khloé Kardashian Welcomes 2 New Members to Her Family",
+       "url": "https://www.tvinsider.com/1346152/khloe-kardashian-welcomes-2-new-members-family-cats/",
+       "source": "TV Insider"
       }
      ],
      "geo": "EE.UU."
     },
     {
-     "title": "noah jupe",
+     "title": "pluto tv",
      "traffic": "200+",
-     "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-secret-wars-leak-confirms-role-of-a-quiet-places-noah-jupe-in-upcoming-sequel/",
+     "url": "https://www.makeuseof.com/i-combined-justwatch-tv-tubi-and-pluto-tv-and-it-let-me-cancel-my-netflix-subscription/",
      "news": [
       {
-       "title": "Avengers: Secret Wars leak confirms A Quiet Place star Noah Jupe's role",
-       "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-secret-wars-leak-confirms-role-of-a-quiet-places-noah-jupe-in-upcoming-sequel/",
-       "source": "GamesRadar+"
+       "title": "I combined JustWatch TV, Tubi, and Pluto TV, and it let me cancel my Netflix subscription",
+       "url": "https://www.makeuseof.com/i-combined-justwatch-tv-tubi-and-pluto-tv-and-it-let-me-cancel-my-netflix-subscription/",
+       "source": "MakeUseOf"
       },
       {
-       "title": "Noah Jupe's Mystery Role in Avengers: Secret Wars Just Leaked",
-       "url": "https://www.imdb.com/news/ni66167542/?ref_=nmnw_art_perm",
-       "source": "IMDb"
+       "title": "I found a free streaming service with more live channels than Tubi or Roku",
+       "url": "https://www.pocket-lint.com/plex-free-live-tv-channels/",
+       "source": "Pocket-lint"
       }
      ],
      "geo": "EE.UU."
     },
     {
-     "title": "christa pike",
+     "title": "club necaxa",
      "traffic": "200+",
-     "url": "https://www.washingtonpost.com/nation/2026/12/23/sister-details-christa-pikes-recovery-after-botched-execution-attempt/",
+     "url": "https://www.mediotiempo.com/futbol/liga-mx/necaxa-anuncia-refuerzos-rumbo-clausura-2027-ficho-bicampeon-america",
      "news": [
       {
-       "title": "Sister details Christa Pike’s recovery after botched execution attempt",
-       "url": "https://www.washingtonpost.com/nation/2026/12/23/sister-details-christa-pikes-recovery-after-botched-execution-attempt/",
-       "source": "The Washington Post"
+       "title": "Necaxa anuncia refuerzos rumbo al Clausura 2027; fichó a bicampeón con el América",
+       "url": "https://www.mediotiempo.com/futbol/liga-mx/necaxa-anuncia-refuerzos-rumbo-clausura-2027-ficho-bicampeon-america",
+       "source": "Mediotiempo"
       },
       {
-       "title": "Tennessee Death Row Inmate Christa Pike Left With ‘Rotten Flesh’ And ‘Constant Pain’ After Botched Execution, Sister Says",
-       "url": "https://www.imdb.com/news/ni66167167/?ref_=nm_nwr_1",
-       "source": "IMDb"
+       "title": "Efraín Contreras y Salvador Reyes reforzarán a Necaxa",
+       "url": "https://www.heraldo.mx/efrain-contreras-y-salvador-reyes-reforzaran-a-necaxa/",
+       "source": "El Heraldo de Aguascalientes"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "jennifer lawrence",
+     "title": "luna de hoy",
      "traffic": "200+",
-     "url": "https://www.bustle.com/style/jennifer-lawrence-boldest-red-carpet-looks",
+     "url": "https://www.bbc.com/mundo/articles/cke88yg2ld7yo",
      "news": [
       {
-       "title": "18 Times Jennifer Lawrence Took A Major Red Carpet Fashion Risk",
-       "url": "https://www.bustle.com/style/jennifer-lawrence-boldest-red-carpet-looks",
-       "source": "Bustle"
+       "title": "Las espectaculares imágenes de la última superluna de 2026 que iluminó el cielo nocturno en todo el mundo",
+       "url": "https://www.bbc.com/mundo/articles/cke88yg2ld7yo",
+       "source": "BBC"
       },
       {
-       "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
-       "url": "https://variety.com/2026/film/news/taylor-sheridan-jennifer-lawrence-acting-lesson-perfect-1236984143/",
-       "source": "Variety"
+       "title": "Luna Llena del 24 de diciembre de 2026: Cómo esta superluna te afectará antes de la llegada de 2027",
+       "url": "https://www.vogue.mx/articulo/luna-llena-el-24-de-diciembre-de-2026-y-afecta-segun-tu-signo",
+       "source": "Vogue México"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "hoy no circula 26 de diciembre 2026",
+     "title": "baskonia - breogán",
      "traffic": "200+",
-     "url": "https://www.eleconomista.com.mx/politica/hoy-circula-sabado-26-diciembre-2026-autos-descansan-cdmx-edomex-20261225-850733.html",
+     "url": "https://gasteizberri.com/2026/12/autobuses-buesa-arena-baskonia-breogan-horarios-27-diciembre/",
      "news": [
       {
-       "title": "Hoy No Circula sábado 26 de diciembre de 2026: ¿qué autos descansan en CDMX y Edomex?",
-       "url": "https://www.eleconomista.com.mx/politica/hoy-circula-sabado-26-diciembre-2026-autos-descansan-cdmx-edomex-20261225-850733.html",
-       "source": "El Economista"
+       "title": "Horarios de los autobuses al Buesa Arena para el Baskonia-Breogán",
+       "url": "https://gasteizberri.com/2026/12/autobuses-buesa-arena-baskonia-breogan-horarios-27-diciembre/",
+       "source": "GasteizBerri.com"
       },
       {
-       "title": "Hoy No Circula, sábado 26 de diciembre: estos autos descansan en CDMX y Edomex",
-       "url": "https://www.unotv.com/estados/ciudad-de-mexico/hoy-no-circula-sabado-26-de-diciembre-estos-autos-descansan-en-cdmx-y-edomex/",
-       "source": "UnoTV"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "aston villa vs leeds",
-     "traffic": "200+",
-     "url": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
-     "news": [
-      {
-       "title": "Premier League: 10 things to look out for this weekend",
-       "url": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
-       "source": "The Guardian"
-      },
-      {
-       "title": "Ethan Ampadu will be sorely missed by Leeds, his stats make it so clear",
-       "url": "https://www.footballinsider247.com/leeds-united/ethan-ampadu-will-be-sorely-missed-by-leeds-his-stats-make-it-so-clear",
-       "source": "Football Insider"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "irina baeva",
-     "traffic": "200+",
-     "url": "https://www.eluniversal.com.mx/espectaculos/irina-baeva-y-sus-vacaciones-decembrinas-pasara-la-navidad-en-la-antartida/",
-     "news": [
-      {
-       "title": "Irina Baeva y sus vacaciones decembrinas; pasará la Navidad en ¡la Antártida!",
-       "url": "https://www.eluniversal.com.mx/espectaculos/irina-baeva-y-sus-vacaciones-decembrinas-pasara-la-navidad-en-la-antartida/",
-       "source": "El Universal"
-      },
-      {
-       "title": "Cambia Irina Baeva reuniones por aventura en la Antártida",
-       "url": "https://www.elhorizonte.mx/escena/cambia-irina-baeva-reuniones-por-aventura-en-la-antartida/3482282794",
-       "source": "El Horizonte"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "el economista",
-     "traffic": "200+",
-     "url": "https://www.eleconomista.es/mercados-cotizaciones/noticias/14039578/12/26/wall-street-solo-logra-batir-al-ibex-en-2027-gracias-al-efecto-divisa.html",
-     "news": [
-      {
-       "title": "Wall Street solo logra batir al Ibex en 2027 gracias al efecto divisa",
-       "url": "https://www.eleconomista.es/mercados-cotizaciones/noticias/14039578/12/26/wall-street-solo-logra-batir-al-ibex-en-2027-gracias-al-efecto-divisa.html",
-       "source": "El Economista"
-      },
-      {
-       "title": "El dólar borra la ventaja del IBEX 35 frente a Wall Street - Revista Inversión",
-       "url": "https://www.finanzas.com/inversion/inversores/ibex-35-frente-wall-street/",
-       "source": "Finanzas.com"
+       "title": "El billete a la Copa del Rey llama a las puertas del Buesa Arena",
+       "url": "https://www.noticiasdealava.eus/baskonia/2026/12/26/billete-copa-rey-llama-puertas-previa-buesa-arena-baskonia-liga-acb-rio-breogan-11893284.html",
+       "source": "Diario de Noticias de Álava"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "voyager",
+     "title": "boeing 737",
      "traffic": "200+",
-     "url": "https://edition.cnn.com/2026/12/23/science/voyager-1-resumes-science-data",
+     "url": "https://www.forbes.com/sites/marisagarcia/2026/12/26/how-the-boeing-737-max-10-will-change-flying-in-2027/",
      "news": [
       {
-       "title": "Voyager 1 is sending science data again, thanks to a 45-year-old fix",
-       "url": "https://edition.cnn.com/2026/12/23/science/voyager-1-resumes-science-data",
-       "source": "CNN"
+       "title": "How The Boeing 737 MAX 10 Will Change Flying In 2027",
+       "url": "https://www.forbes.com/sites/marisagarcia/2026/12/26/how-the-boeing-737-max-10-will-change-flying-in-2027/",
+       "source": "Forbes"
       },
       {
-       "title": "NASA’s Voyager 1 Returns Science Data to Earth Again",
-       "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
-       "source": "NASA Science (.gov)"
+       "title": "Emergencia en un Boeing 737 de Air Europa rumbo a Venecia",
+       "url": "https://www.preferente.com/noticias-de-transportes/noticias-de-aerolineas/emergencia-en-un-boeing-737-de-air-europa-rumbo-a-venecia-353777.html",
+       "source": "Preferente.com"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "maría ángeles lópez de celis",
+     "title": "charlton heston",
      "traffic": "200+",
-     "url": "https://www.vanitatis.elconfidencial.com/famosos/2026-12-25/primeras-damas-ana-botella-sonsoles-espinosa-carmen-romero-moncloa_4493313/",
+     "url": "https://www.esquire.com/es/actualidad/cine/a74699598/charlton-heston-pelicula-fernando-rey-director-actor/",
      "news": [
       {
-       "title": "Cómo vivían las primeras damas en la Moncloa, de Carmen Romero y Ana Botella a Sonsoles Espinosa",
-       "url": "https://www.vanitatis.elconfidencial.com/famosos/2026-12-25/primeras-damas-ana-botella-sonsoles-espinosa-carmen-romero-moncloa_4493313/",
-       "source": "Vanitatis"
+       "title": "Charlton Heston, en 1983, sobre su película con el actor español Fernando Rey: \"Fue una obra terriblemente difícil de hacer, actuar y dirigir\"",
+       "url": "https://www.esquire.com/es/actualidad/cine/a74699598/charlton-heston-pelicula-fernando-rey-director-actor/",
+       "source": "Esquire"
       },
       {
-       "title": "Mari Ángeles López de Celis, exsecretaria de Moncloa: \"La familia Aznar protagonizó la mudanza más compleja. Hicieron cambios en la decoración y se llevaron muchas cosas de casa. No es fácil vivir allí\"",
-       "url": "https://www.semana.es/corazon/mari-angeles-lopez-celis-exsecretaria-moncloa-familia-aznar-protagonizo-mudanza-mas-compleja-hicieron-cambios-decoracion-se-llevaron-muchas-cosas-casa-no-es-facil-vivir-alli_2824286",
-       "source": "Semana"
+       "title": "The Night Clint Eastwood Saved The Oscars From Charlton Heston (Video)",
+       "url": "https://deadline.com/2026/12/clint-eastwood-saved-oscars-charlton-heston-video-1973-1237257553/",
+       "source": "Deadline"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "rockstar",
+     "title": "jugador",
      "traffic": "200+",
-     "url": "https://fanboydestroy.com/games/gta-6-mission-replay-restored-modder-speclizer/",
+     "url": "https://www.elnacional.cat/es/deportes/barca-consigue-no-depender-solo-jugador-marcar_1744848_102.html",
      "news": [
       {
-       "title": "GTA 6 Mission Replay Restored by Modder Speclizer",
-       "url": "https://fanboydestroy.com/games/gta-6-mission-replay-restored-modder-speclizer/",
-       "source": "destroy all fanboys!"
+       "title": "El Barça consigue no depender de un solo jugador para marcar",
+       "url": "https://www.elnacional.cat/es/deportes/barca-consigue-no-depender-solo-jugador-marcar_1744848_102.html",
+       "source": "El Nacional.cat"
       },
       {
-       "title": "GTA 6 Cut Mission Feature Restored by Modder, But Fans Aren't Happy",
-       "url": "https://gamerant.com/gta-6-mission-replay-restored/",
-       "source": "GameRant"
+       "title": "El Betis espera a su jugador número 1.000",
+       "url": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/betis-espera-jugador-numero-1000-20261227075046-nts.html",
+       "source": "ABC"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "comisión nacional de los mercados y la competencia",
+     "title": "santoral 27 diciembre",
      "traffic": "200+",
-     "url": "https://trends.google.com/trending?geo=ES",
-     "news": [],
-     "geo": "España"
-    },
-    {
-     "title": "audiencia provincial de lugo",
-     "traffic": "200+",
-     "url": "https://www.lavozdegalicia.es/noticia/lugo/lugo/2026/12/23/absuelto-conductor-nego-soplar-tras-sufrir-accidente-lugo-condenado-prision-dando-negativo-test-sangre/00031798038345299539124.htm",
+     "url": "https://www.elmundo.es/como/2026/12/27/6b2bf1ccfc6c8344438b456e.html",
      "news": [
       {
-       "title": "Absuelto un conductor que se negó a soplar tras sufrir un accidente en Lugo y que fue condenado a prisión aun dando negativo en el test de sangre",
-       "url": "https://www.lavozdegalicia.es/noticia/lugo/lugo/2026/12/23/absuelto-conductor-nego-soplar-tras-sufrir-accidente-lugo-condenado-prision-dando-negativo-test-sangre/00031798038345299539124.htm",
-       "source": "La Voz de Galicia"
+       "title": "¿Qué santo se celebra hoy? Consulta el santoral del domingo 27 de diciembre",
+       "url": "https://www.elmundo.es/como/2026/12/27/6b2bf1ccfc6c8344438b456e.html",
+       "source": "El Mundo"
       },
       {
-       "title": "La Audiencia Provincial absuelve al conductor que rechazó soplar en Lugo",
-       "url": "https://beritajejaring.co.id/es/audiencia-absuelve-conductor-lugo",
-       "source": "BeritaJejaring.co.id"
+       "title": "Los cultos a San Juan Evangelista, en la agenda de las hermandades de Córdoba",
+       "url": "https://www.abc.es/espana/andalucia/cordoba/semana-santa/cultos-san-juan-evangelista-agenda-hermandades-cordoba-20261227091816-nts.html",
+       "source": "ABC"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "michael douglas",
+     "title": "vôlei",
      "traffic": "200+",
-     "url": "https://cwibc.co.id/en/michael-douglas-kirk-catherine-relationship",
+     "url": "https://noataque.com.br/volei/superliga-masculina-de-volei/noticia/2026/12/26/volei-campeao-olimpico-se-reinventa-e-lidera-2-rankings-da-superliga-ao-fim-do-turno/",
      "news": [
       {
-       "title": "Michael Douglas Reveals Kirk Douglas Admired Catherine Zeta-Jones",
-       "url": "https://cwibc.co.id/en/michael-douglas-kirk-catherine-relationship",
-       "source": "cwibc.co.id"
-      },
-      {
-       "title": "Michael Douglas Reveals Kirk Douglas Admired Catherine Zeta-Jones",
-       "url": "https://beritajejaring.co.id/en/michael-douglas-kirk-catherine-relationship",
-       "source": "BeritaJejaring.co.id"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "mateo cassierra",
-     "traffic": "200+",
-     "url": "https://noataque.com.br/futebol/time/atletico-mg/noticia/2026/12/25/atacante-quer-deixar-o-atletico-e-entra-na-mira-de-clube-europeu-diz-jornalista/",
-     "news": [
-      {
-       "title": "Atacante quer deixar o Atlético e entra na mira de clube europeu, diz jornalista",
-       "url": "https://noataque.com.br/futebol/time/atletico-mg/noticia/2026/12/25/atacante-quer-deixar-o-atletico-e-entra-na-mira-de-clube-europeu-diz-jornalista/",
+       "title": "Vôlei: campeão olímpico se reinventa e lidera 2 rankings da Superliga ao fim do turno",
+       "url": "https://noataque.com.br/volei/superliga-masculina-de-volei/noticia/2026/12/26/volei-campeao-olimpico-se-reinventa-e-lidera-2-rankings-da-superliga-ao-fim-do-turno/",
        "source": "No Ataque"
       },
       {
-       "title": "Atlético-MG e Cruzeiro são os mais valiosos fora do Rio-SP",
-       "url": "https://causaoperaria.org.br/2026/atletico-mg-e-cruzeiro-sao-os-mais-valiosos-fora-do-rio-sp/",
-       "source": "Diário Causa Operária"
+       "title": "Com centrais do Sada Cruzeiro entre destaques, veja os melhores do 1º turno da Superliga Masculina",
+       "url": "https://www.otempo.com.br/sports/volei/2026/12/24/com-centrais-do-sada-cruzeiro-entre-destaques-veja-os-melhores-do-1-turno-da-superliga-masculina",
+       "source": "O Tempo"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "openai",
+     "title": "goleiro",
      "traffic": "200+",
-     "url": "https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai",
+     "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/26/emocionado-tadeu-se-despede-do-goias-o-verde-vai-comigo.ghtml",
      "news": [
       {
-       "title": "‘This is an urgent moment’: OpenAI chief Sam Altman calls for greater AI oversight",
-       "url": "https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai",
-       "source": "The Guardian"
+       "title": "Emocionado, Tadeu se despede do Goiás: 'O verde vai comigo'",
+       "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/26/emocionado-tadeu-se-despede-do-goias-o-verde-vai-comigo.ghtml",
+       "source": "ge"
       },
       {
-       "title": "Sam Altman Wants a Federal Agency to Cap How Smart AI Can Get",
-       "url": "https://finance.yahoo.com/technology/ai/articles/sam-altman-wants-federal-agency-152352387.html",
-       "source": "Yahoo Finance"
+       "title": "Emocionado, reforço do Inter se despede de clube em que é ídolo: \"Essa camisa já era gigante antes de mim\"",
+       "url": "https://gauchazh.clicrbs.com.br/esportes/inter/noticia/2026/12/emocionado-reforco-do-inter-se-despede-de-clube-em-que-e-idolo-essa-camisa-ja-era-gigante-antes-de-mim-cmy4lgkc7012101f9rnxrlv67.html",
+       "source": "GZH"
       }
      ],
      "geo": "Brasil"
     },
     {
-     "title": "estado de inundación cerca de río gualeguay",
+     "title": "militar",
      "traffic": "200+",
-     "url": "https://trends.google.com/trending?geo=AR",
-     "news": [],
-     "geo": "Argentina"
-    },
-    {
-     "title": "perfil",
-     "traffic": "200+",
-     "url": "https://www.clarin.com/sociedad/falsa-entrevista-rosemblat-milei_0_Gnuvg0PtJ7.html",
+     "url": "https://www.cnnbrasil.com.br/internacional/forcas-de-defesa-de-israel-matam-chefe-do-hezbollah-no-libano/",
      "news": [
       {
-       "title": "La falsa entrevista de Rosemblat a Milei",
-       "url": "https://www.clarin.com/sociedad/falsa-entrevista-rosemblat-milei_0_Gnuvg0PtJ7.html",
-       "source": "Clarín"
+       "title": "Forças de Defesa de Israel matam chefe do Hezbollah no Líbano",
+       "url": "https://www.cnnbrasil.com.br/internacional/forcas-de-defesa-de-israel-matam-chefe-do-hezbollah-no-libano/",
+       "source": "CNN Brasil"
       },
       {
-       "title": "Los 15 minutos a solas de Milei con Pedro Rosemblat, el hombre de la CIA que pasó por Buenos Aires y las negociaciones del PJ para 2027",
-       "url": "https://tn.com.ar/politica/2026/12/26/los-15-minutos-a-solas-de-milei-con-rosemblat-el-hombre-de-la-cia-que-paso-por-buenos-aires-y-las-negociaciones-del-pj-para-2027/",
-       "source": "TN"
+       "title": "Comandante do Hezbollah é morto em ataque israelense, afirma grupo",
+       "url": "https://g1.globo.com/globonews/jornal-globonews/video/comandante-do-hezbollah-e-morto-em-ataque-israelense-afirma-grupo-15365855.ghtml",
+       "source": "G1"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "esporte clube vitória",
+     "traffic": "200+",
+     "url": "https://oglobo.globo.com/esportes/futebol/fluminense/noticia/2026/12/26/vitoria-encaminha-contratacao-de-samuel-xavier-do-fluminense.ghtml",
+     "news": [
+      {
+       "title": "Vitória encaminha contratação de Samuel Xavier, do Fluminense",
+       "url": "https://oglobo.globo.com/esportes/futebol/fluminense/noticia/2026/12/26/vitoria-encaminha-contratacao-de-samuel-xavier-do-fluminense.ghtml",
+       "source": "O GLOBO"
+      },
+      {
+       "title": "Vitória supera Botafogo e encaminha contratação de Samuel Xavier, do Fluminense",
+       "url": "https://www.espn.com.br/futebol/fluminense/artigo/_/id/17677513/vitoria-supera-botafogo-e-encaminha-samuel-xavier-do-fluminense",
+       "source": "ESPN Brasil"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "bel powley",
+     "traffic": "200+",
+     "url": "https://www.tvinsider.com/1345878/harry-potter-tv-show-bel-powley-petunia-dursley-interview/",
+     "news": [
+      {
+       "title": "Bel Powley on Petunia's Jealousy of Harry in the 'Harry Potter' Series, Exploring Privet Drive & Filming the Zoo Scene",
+       "url": "https://www.tvinsider.com/1345878/harry-potter-tv-show-bel-powley-petunia-dursley-interview/",
+       "source": "TV Insider"
+      },
+      {
+       "title": "Harry Potter’s New Petunia Confirms Letter Scene Was Zero CG With 3000 Real Letters",
+       "url": "https://fandomwire.com/harry-potter-hbo-petunia-bel-powley-letter-scene/",
+       "source": "FandomWire"
       }
      ],
      "geo": "Argentina"
     },
     {
-     "title": "la gaceta",
+     "title": "donald trump cuba",
      "traffic": "200+",
-     "url": "https://www.lagaceta.com.ar/nota/1168488/opinion/como-podemos-vivir-tan-mal.html",
+     "url": "https://www.bbc.com/news/articles/cmn44xd9ndxzo",
      "news": [
       {
-       "title": "¿Cómo podemos vivir tan mal?",
-       "url": "https://www.lagaceta.com.ar/nota/1168488/opinion/como-podemos-vivir-tan-mal.html",
-       "source": "La Gaceta"
+       "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+       "url": "https://www.bbc.com/news/articles/cmn44xd9ndxzo",
+       "source": "BBC"
       },
       {
-       "title": "El temporal golpea a Tucumán otra vez: reportan calles inundadas, árboles caídos y se mantiene la alerta",
-       "url": "https://www.contextotucuman.com/nota/432495/el-temporal-golpea-a-tucuman-otra-vez-reportan-calles-inundadas-arboles-caidos-y-se-mantiene-la-alerta.html",
-       "source": "Contexto Tucumán"
+       "title": "Trump downplays immediate Cuba operation",
+       "url": "https://www.politico.com/news/2026/12/22/trump-downplays-immediate-cuba-operation-01225535",
+       "source": "Politico"
       }
      ],
      "geo": "Argentina"
+    },
+    {
+     "title": "johnny galecki",
+     "traffic": "200+",
+     "url": "https://people.com/national-lampoons-christmas-vacation-cast-where-are-they-now-12238657",
+     "news": [
+      {
+       "title": "What Happened to the Cast of ‘National Lampoon’s Christmas Vacation’?",
+       "url": "https://people.com/national-lampoons-christmas-vacation-cast-where-are-they-now-12238657",
+       "source": "People.com"
+      },
+      {
+       "title": "17 Christmas Vacation Characters Who Turned The Holidays Upside Down",
+       "url": "https://www.thepinknews.com/2026/12/25/christmas-vacation-characters-griswolds/",
+       "source": "PinkNews"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "man utd transfer news",
+     "traffic": "200+",
+     "url": "https://www.standard.co.uk/sport/football/transfer-news-live-arsenal-fc-man-utd-chelsea-liverpool-nusa-balde-rashford-b1310010.html",
+     "news": [
+      {
+       "title": "Transfer news LIVE: Arsenal step up Nusa talks; Man Utd triple deal",
+       "url": "https://www.standard.co.uk/sport/football/transfer-news-live-arsenal-fc-man-utd-chelsea-liverpool-nusa-balde-rashford-b1310010.html",
+       "source": "London Evening Standard"
+      },
+      {
+       "title": "Arsenal transfer news: Real Madrid forward Vinicius Jr could be targeted again in January window",
+       "url": "https://www.skysports.com/football/news/13627209/arsenal-transfer-news-real-madrid-forward-vinicius-jr-could-be-targeted-again-in-january",
+       "source": "Sky Sports"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "andy woodman",
+     "traffic": "200+",
+     "url": "https://www.bbc.co.uk/sport/football/articles/c6pww29q07x5o",
+     "news": [
+      {
+       "title": "Andy Woodman: Swindon manager says he will leave club if there is not 'change'",
+       "url": "https://www.bbc.co.uk/sport/football/articles/c6pww29q07x5o",
+       "source": "BBC"
+      },
+      {
+       "title": "EFL boss threatens to leave new club after just three games in charge",
+       "url": "https://talksport.com/football/4790283/andy-woodman-swindon-quit-efl-league-two/",
+       "source": "talkSPORT"
+      }
+     ],
+     "geo": "Reino Unido"
     }
    ]
   },
