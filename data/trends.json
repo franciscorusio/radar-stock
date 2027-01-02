@@ -1,178 +1,167 @@
 {
- "updatedAt": "2027-01-01T10:57:23+00:00",
+ "updatedAt": "2027-01-02T10:47:05+00:00",
  "sources": {
   "google_cl": {
    "label": "Google Trends · Chile",
    "url": "https://trends.google.com/trending?geo=CL",
-   "fetchedAt": "2027-01-01T10:57:22+00:00",
+   "fetchedAt": "2027-01-02T10:47:04+00:00",
    "items": [
     {
-     "title": "horario metro",
-     "traffic": "100+",
-     "url": "https://www.latercera.com/servicios/noticia/los-horarios-del-transporte-publico-en-la-rm-para-el-31-de-diciembre/",
+     "title": "jazz - celtics",
+     "traffic": "500+",
+     "url": "https://www.bostonglobe.com/2027/01/01/sports/celtics-jazz-january-1-preview/",
      "news": [
       {
-       "title": "Los horarios del transporte público en la RM para el 31 de diciembre",
-       "url": "https://www.latercera.com/servicios/noticia/los-horarios-del-transporte-publico-en-la-rm-para-el-31-de-diciembre/",
-       "source": "La Tercera"
+       "title": "Celtics at Jazz preview: After red-hot end to 2026, can Boston start New Year in similar form?",
+       "url": "https://www.bostonglobe.com/2027/01/01/sports/celtics-jazz-january-1-preview/",
+       "source": "The Boston Globe"
       },
       {
-       "title": "Red Movilidad reforzará cinco recorridos en Maipú y Metro extenderá horario por Año Nuevo",
-       "url": "https://www.labatalla.cl/maipu-cuatro-recorridos-de-buses-tendran-refuerzos-y-metro-extendera-su-horario-solo-en-dos-lineas/",
-       "source": "Diario La Batalla de Maipú"
+       "title": "NBA: Boston Celtics at Utah Jazz",
+       "url": "https://www.reutersconnect.com/item/nba-boston-celtics-at-utah-jazz/dGFnOnJldXRlcnMuY29tLDIwMjc6bmV3c21sX01UMVVTQVRPREFZMzA2OTkzNDg",
+       "source": "Reuters Connect"
       }
      ]
     },
     {
-     "title": "zac efron",
+     "title": "estados unidos",
      "traffic": "100+",
-     "url": "https://people.com/dylan-efron-shares-rare-family-pic-with-zac-efron-and-their-siblings-12427460",
+     "url": "https://abcnews.com/US/us-state-department-issues-rare-regional-warning-caribbean/story?id=139281803",
      "news": [
       {
-       "title": "Dylan Efron Posts Rare Family Photo with Zac Efron and Their Siblings Celebrating Christmas",
-       "url": "https://people.com/dylan-efron-shares-rare-family-pic-with-zac-efron-and-their-siblings-12427460",
-       "source": "People.com"
+       "title": "US State Department issues rare regional warning for Caribbean after Cuba attack",
+       "url": "https://abcnews.com/US/us-state-department-issues-rare-regional-warning-caribbean/story?id=139281803",
+       "source": "ABC News - Breaking News, Latest News and Videos"
       },
       {
-       "title": "Zac Efron takes Will Ferrell’s TV judge hostage in ‘Judgment Day’ first look (exclusive)",
-       "url": "https://ew.com/will-ferrell-zac-efron-judgment-day-first-look-12328053",
-       "source": "Entertainment Weekly"
+       "title": "Security Alert: U.S. Embassy Havana, Cuba, December 30, 2026",
+       "url": "https://cu.usembassy.gov/security-alert-u-s-embassy-havana-cuba-december-30-2026/",
+       "source": "U.S. Embassy in Cuba (.gov)"
       }
      ]
     },
     {
-     "title": "robert de niro",
-     "traffic": "100+",
-     "url": "https://www.imdb.com/news/ni66172905/?ref_=int_nwr_2",
-     "news": [
-      {
-       "title": "Robert De Niro's 3.5-Hour Gangster Comeback Officially Sets New Release",
-       "url": "https://www.imdb.com/news/ni66172905/?ref_=int_nwr_2",
-       "source": "IMDb"
-      },
-      {
-       "title": "Stream It Or Skip It: ‘Focker In-Law’ on VOD, the inevitable comic reunion of Ben Stiller and Robert De Niro",
-       "url": "https://decider.com/2026/12/29/focker-in-law-review-vod-stream-it-or-skip-it/",
-       "source": "Decider"
-      }
-     ]
-    },
-    {
-     "title": "whisky",
+     "title": "park bo young",
      "traffic": "200+",
-     "url": "https://timesofindia.indiatimes.com/business/india-business/trade-deals-bring-new-year-cheer-swiss-chocolates-scotch-whisky-british-cars-wines-more-to-get-cheaper-from-january-1-2027-check-full-list/articleshow/137200279.cms",
+     "url": "https://www.chosun.com/english/kpop-culture-en/2027/01/02/OVYVQWL2WRFH3G3FMCR4C2RDWU/",
      "news": [
       {
-       "title": "Trade deals bring New Year cheer! Swiss chocolates, Scotch whisky, beer, British cars, wines & more to ge",
-       "url": "https://timesofindia.indiatimes.com/business/india-business/trade-deals-bring-new-year-cheer-swiss-chocolates-scotch-whisky-british-cars-wines-more-to-get-cheaper-from-january-1-2027-check-full-list/articleshow/137200279.cms",
-       "source": "The Times of India"
+       "title": "Park Bo-young Apologizes for Dating Gong Myung, Gong Myung Focuses on Drama Promotion",
+       "url": "https://www.chosun.com/english/kpop-culture-en/2027/01/02/OVYVQWL2WRFH3G3FMCR4C2RDWU/",
+       "source": "조선일보"
       },
       {
-       "title": "New Year to bring import duty relief for 5 FTA partners",
-       "url": "https://m.economictimes.com/news/economy/foreign-trade/india-to-cut-import-duties-for-uk-switzerland-new-zealand-australia-and-norway-from-january-1-2027/articleshow/137214201.cms",
-       "source": "The Economic Times"
+       "title": "Park Bo Young Pens Heartfelt Letter To Fans After Confirming Relationship With Gong Myoung",
+       "url": "https://www.soompi.com/article/1902268wpp/park-bo-young-pens-heartfelt-letter-to-fans-after-confirming-relationship-with-gong-myoung",
+       "source": "Soompi"
       }
      ]
     },
     {
-     "title": "new year's day",
-     "traffic": "1000+",
-     "url": "https://www.gulfcoastnewsnow.com/article/businesses-closed-new-years-day-eve-walmart-hours/74822994",
-     "news": [
-      {
-       "title": "What stores close early on New Year’s Eve? Who’s open on New Year’s Day? - WBBH",
-       "url": "https://www.gulfcoastnewsnow.com/article/businesses-closed-new-years-day-eve-walmart-hours/74822994",
-       "source": "Gulf Coast News and Weather"
-      },
-      {
-       "title": "Three US grocery store chains to close for New Year’s Day",
-       "url": "https://www.independent.co.uk/bulletin/lifestyle/trader-joes-costco-aldi-store-closures-new-years-day-b3110803.html",
-       "source": "The Independent"
-      }
-     ]
-    },
-    {
-     "title": "fraude",
+     "title": "marte",
      "traffic": "200+",
-     "url": "https://www.chanarcillo.cl/corte-suprema-revoca-amparo-y-habilita-a-la-fiscalia-de-atacama-para-desbloquear-celulares-con-face-id-en-causa-por-presunto-fraude-al-fisco-en-la-municipalidad-de-copiapo/",
+     "url": "https://bosoxinjection.com/red-sox-brandon-lowe-prediction-would-force-nonsensical-infield-trade",
      "news": [
       {
-       "title": "Corte Suprema revoca amparo y habilita a la Fiscalía de Atacama para desbloquear celulares con Face ID en causa por presunto fraude al fisco en la Municipalidad de Copiapó",
-       "url": "https://www.chanarcillo.cl/corte-suprema-revoca-amparo-y-habilita-a-la-fiscalia-de-atacama-para-desbloquear-celulares-con-face-id-en-causa-por-presunto-fraude-al-fisco-en-la-municipalidad-de-copiapo/",
-       "source": "Diario Chañarcillo"
+       "title": "Red Sox-Brandon Lowe prediction would force nonsensical infield trade",
+       "url": "https://bosoxinjection.com/red-sox-brandon-lowe-prediction-would-force-nonsensical-infield-trade",
+       "source": "BoSox Injection"
       },
       {
-       "title": "Suprema permite desbloqueo facial de celular del alcalde de Copiapó en investigación por fraude al fisco",
-       "url": "https://www.soychile.cl/copiapo/sociedad/2026/12/29/977805/fraude-alcalde-copiapo.html",
-       "source": "SoyChile.cl"
+       "title": "Red Sox's reported interest in Brandon Lowe exposes uncomfortable reality for Pirates",
+       "url": "https://rumbunter.com/red-sox-s-reported-interest-in-brandon-lowe-exposes-uncomfortable-reality-for-pirates-01mb4pyh8vqf",
+       "source": "Rum Bunter"
       }
      ]
     },
     {
-     "title": "río mapocho",
+     "title": "rockets - mavericks",
+     "traffic": "500+",
+     "url": "https://dallassportsjournal.com/mavericks-rockets-final-injury-report-cooper-flagg-marcus-smart/",
+     "news": [
+      {
+       "title": "Mavericks Without Cooper Flagg, Seven Others Against Rockets",
+       "url": "https://dallassportsjournal.com/mavericks-rockets-final-injury-report-cooper-flagg-marcus-smart/",
+       "source": "Dallas Hoops Journal"
+      },
+      {
+       "title": "Santi Aldama: ‘We’re right where we want to be’ in the West",
+       "url": "https://www.talkbasket.net/237819-santi-aldama-were-right-where-we-want-to-be-in-the-west",
+       "source": "TalkBasket.net"
+      }
+     ]
+    },
+    {
+     "title": "dubai",
+     "traffic": "200+",
+     "url": "https://www.timesofisrael.com/liveblog_entry/uae-condemns-unprovoked-iranian-aggression-after-missile-debris-kills-one/",
+     "news": [
+      {
+       "title": "UAE condemns ‘unprovoked Iranian aggression’ after missile debris kills one",
+       "url": "https://www.timesofisrael.com/liveblog_entry/uae-condemns-unprovoked-iranian-aggression-after-missile-debris-kills-one/",
+       "source": "The Times of Israel"
+      },
+      {
+       "title": "U.A.E. Warns of ‘Missile Threats’ as Explosions Heard",
+       "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/u-a-e-warns-of-missile-threats-as-explosions-heard-fGchv6udNbBIBK7YHovt",
+       "source": "WSJ"
+      }
+     ]
+    },
+    {
+     "title": "raptors - clippers",
+     "traffic": "100+",
+     "url": "https://www.si.com/nba/raptors/onsi/two-things-the-box-score-won-t-tell-you-about-raptors-blowout-win-over-clippers",
+     "news": [
+      {
+       "title": "Two Things the Box Score Won't Tell You About Raptors Blowout Win Over Clippers",
+       "url": "https://www.si.com/nba/raptors/onsi/two-things-the-box-score-won-t-tell-you-about-raptors-blowout-win-over-clippers",
+       "source": "Sports Illustrated"
+      },
+      {
+       "title": "Clippers blown out at Toronto in 5th straight loss",
+       "url": "https://www.dailynews.com/2027/01/01/clippers-blown-out-at-toronto-in-5th-straight-loss/",
+       "source": "Los Angeles Daily News"
+      }
+     ]
+    },
+    {
+     "title": "alcalde",
+     "traffic": "5000+",
+     "url": "https://trends.google.com/trending?geo=CL",
+     "news": []
+    },
+    {
+     "title": "irán",
      "traffic": "2000+",
-     "url": "https://www.ciperchile.cl/2026/12/29/superintendencia-establece-que-episodio-de-contaminacion-del-rio-mapocho-en-2025-tambien-provino-de-anglo-american/",
+     "url": "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
      "news": [
       {
-       "title": "Superintendencia establece que episodio de contaminación del río Mapocho en 2025 también provino de Anglo American",
-       "url": "https://www.ciperchile.cl/2026/12/29/superintendencia-establece-que-episodio-de-contaminacion-del-rio-mapocho-en-2025-tambien-provino-de-anglo-american/",
-       "source": "- CIPER Chile"
+       "title": "New US-Israeli attacks target Iran’s top leaders and suspected chemical weapons sites: Live updates",
+       "url": "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+       "source": "CNN"
       },
       {
-       "title": "SMA formulará cargos por contaminación del Río Mapocho ocurrido en 2025",
-       "url": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/sma-formulara-cargos-por-contaminacion-del-rio-mapocho-ocurrido-en-2025/2026-12-29/142451.html",
-       "source": "Cooperativa"
+       "title": "Iran war live: Trump’s US, Israel launch attacks on Iran; IRGC hits back",
+       "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran",
+       "source": "Al Jazeera"
       }
      ]
     },
     {
-     "title": "happy new year",
+     "title": "bucks - 76ers",
      "traffic": "500+",
-     "url": "https://www.goshennews.com/nappanee-pace/merries-musings-designing-plans-to-ring-in-2027/article_471f5e42-38ae-4aee-b50e-2e50f9c0efde.html",
+     "url": "https://www.reutersconnect.com/item/lebron-reflects-on-historic-triple-double-says-he-always-aimed-to-be-an-all-around-player/dGFnOnJldXRlcnMuY29tLDIwMjc6bmV3c21sX09XRUZWQzU1MDIyMzk0MjgwMDAx",
      "news": [
       {
-       "title": "MERRIE'S MUSINGS: Designing plans to ring in 2027",
-       "url": "https://www.goshennews.com/nappanee-pace/merries-musings-designing-plans-to-ring-in-2027/article_471f5e42-38ae-4aee-b50e-2e50f9c0efde.html",
-       "source": "Goshen News"
+       "title": "Licensable video: LeBron reflects on historic triple-double, says he always aimed to be an all-around player",
+       "url": "https://www.reutersconnect.com/item/lebron-reflects-on-historic-triple-double-says-he-always-aimed-to-be-an-all-around-player/dGFnOnJldXRlcnMuY29tLDIwMjc6bmV3c21sX09XRUZWQzU1MDIyMzk0MjgwMDAx",
+       "source": "Reuters Connect"
       },
       {
-       "title": "Happy New Year 2027: Gearnews Wishes You a Music-Filled Year",
-       "url": "https://www.gearnews.com/happy-new-year-2027-gearnews/",
-       "source": "Gearnews.com"
-      }
-     ]
-    },
-    {
-     "title": "radio bio bio online",
-     "traffic": "500+",
-     "url": "https://www.biobiochile.cl/noticias/deportes/futbol/futbol-nacional/2026/12/29/la-u-y-colo-colo-cuestionan-veto-a-apuestas-y-exigen-regularizacion-nos-interesa-la-ludopatia.shtml",
-     "news": [
-      {
-       "title": "La U y Colo Colo defienden las casas de apuestas ilegales y ahora dicen preocuparse por la ludopatía",
-       "url": "https://www.biobiochile.cl/noticias/deportes/futbol/futbol-nacional/2026/12/29/la-u-y-colo-colo-cuestionan-veto-a-apuestas-y-exigen-regularizacion-nos-interesa-la-ludopatia.shtml",
-       "source": "BioBioChile"
-      },
-      {
-       "title": "Jorge Uauy y la prohibición de los casinos online: “Una cosa es reducir la dependencia y otra muy distinta es perder los recursos antes de tener cómo reemplazarlos”",
-       "url": "https://www.df.cl/empresas/industria/jorge-uauy-y-la-prohibicion-de-los-casinos-online-una-cosa-es-reducir-la",
-       "source": "Diario Financiero"
-      }
-     ]
-    },
-    {
-     "title": "radio concierto",
-     "traffic": "100+",
-     "url": "https://www.concierto.cl/2026/12/concurso-alegria-de-cirque-du-soleil-participa-por-entradas-para-disfrutar-del-regreso-reinventado-del-espectaculo/",
-     "news": [
-      {
-       "title": "CONCURSO \"Alegría\" de Cirque du Soleil: participa por entradas para disfrutar del regreso reinventado del espectáculo",
-       "url": "https://www.concierto.cl/2026/12/concurso-alegria-de-cirque-du-soleil-participa-por-entradas-para-disfrutar-del-regreso-reinventado-del-espectaculo/",
-       "source": "Radio Concierto Chile - Sólo grandes canciones"
-      },
-      {
-       "title": "Más de 60 personas y 100 postes: así se levantó la Gran Carpa que recibirá a Cirque du Soleil en Chile",
-       "url": "https://los40.cl/2026/12/29/mas-de-60-personas-y-100-postes-asi-se-levanto-la-gran-carpa-que-recibira-a-cirque-du-soleil-en-chile/",
-       "source": "LOS40"
+       "title": "76ers pull away late to hand Bucks 13th straight loss",
+       "url": "https://www.thesportsleader.com/2027/01/01/76ers-pull-away-late-to-hand-bucks-13th-straight-loss/",
+       "source": "KNBR"
       }
      ]
     }
@@ -181,711 +170,667 @@
   "google_world": {
    "label": "Google Trends · EE.UU., México, España, Brasil, Argentina, Reino Unido",
    "url": "https://trends.google.com/trending",
-   "fetchedAt": "2027-01-01T10:57:23+00:00",
+   "fetchedAt": "2027-01-02T10:47:05+00:00",
    "items": [
     {
-     "title": "new year's day",
+     "title": "chuck schumer",
      "traffic": "5000+",
-     "url": "https://www.gulfcoastnewsnow.com/article/businesses-closed-new-years-day-eve-walmart-hours/74822994",
+     "url": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-strikes-end-game.html",
      "news": [
       {
-       "title": "What stores close early on New Year’s Eve? Who’s open on New Year’s Day? - WBBH",
-       "url": "https://www.gulfcoastnewsnow.com/article/businesses-closed-new-years-day-eve-walmart-hours/74822994",
-       "source": "Gulf Coast News and Weather"
-      },
-      {
-       "title": "Three US grocery store chains to close for New Year’s Day",
-       "url": "https://www.independent.co.uk/bulletin/lifestyle/trader-joes-costco-aldi-store-closures-new-years-day-b3110803.html",
-       "source": "The Independent"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "copinha",
-     "traffic": "5000+",
-     "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2027/01/01/copinha-estreantes-sedes-novas.ghtm",
-     "news": [
-      {
-       "title": "Copinha tem 11 times estreantes e 6 sedes diferentes em relação a 2026",
-       "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2027/01/01/copinha-estreantes-sedes-novas.ghtm",
-       "source": "UOL"
-      },
-      {
-       "title": "Ao vivo: Cuiabá x Coimbra | Rodada 1 | Copa SP de Futebol Júnior",
-       "url": "https://ge.globo.com/mt/futebol/copa-sp-de-futebol-junior/jogo/03-01-2027/cuiaba-coimbra.ghtml",
-       "source": "ge"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "louie pérez",
-     "traffic": "2000+",
-     "url": "https://www.nytimes.com/2026/12/31/arts/music/louie-perez-dead.html",
-     "news": [
-      {
-       "title": "Louie Pérez, Co-Founder of Los Lobos, Dies at 73",
-       "url": "https://www.nytimes.com/2026/12/31/arts/music/louie-perez-dead.html",
+       "title": "Massive Strikes and an Unclear End Game",
+       "url": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-strikes-end-game.html",
        "source": "The New York Times"
       },
       {
-       "title": "Louie Pérez, co-founder of La Bamba hit makers Los Lobos, dies aged 73",
-       "url": "https://www.theguardian.com/music/2027/jan/01/louie-perez-la-bamba-los-lobos-dies",
-       "source": "The Guardian"
+       "title": "Schumer, Jeffries vow Democrats will use every tool to rein in Trump’s Iran war in coming days",
+       "url": "https://www.cnn.com/2027/01/01/politics/democrats-congress-iran-war-trump",
+       "source": "CNN"
       }
      ],
-     "geo": "España"
+     "geo": "EE.UU."
     },
     {
-     "title": "new year's day",
-     "traffic": "2000+",
-     "url": "https://www.scrippsnews.com/life/holidays-and-celebrations/whats-open-and-closed-on-new-years-eve-and-new-years-day-heres-what-to-know",
-     "news": [
-      {
-       "title": "What's open and closed on New Year's Eve and New Year's Day? Here's what to know",
-       "url": "https://www.scrippsnews.com/life/holidays-and-celebrations/whats-open-and-closed-on-new-years-eve-and-new-years-day-heres-what-to-know",
-       "source": "Scripps News"
-      },
-      {
-       "title": "What's open and closed on New Year's Day 2027? Today's hours for the post office, restaurants, banks and more.",
-       "url": "https://www.cbsnews.com/news/whats-open-closed-new-years-day-2027/",
-       "source": "CBS News"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "2027",
-     "traffic": "2000+",
-     "url": "https://www.bbc.com/news/live/cw4gny1m62y3t",
-     "news": [
-      {
-       "title": "World welcomes new year with spectacular firework displays - follow live",
-       "url": "https://www.bbc.com/news/live/cw4gny1m62y3t",
-       "source": "BBC"
-      },
-      {
-       "title": "Video: Fireworks and Celebrations Welcome in 2027 Across The World",
-       "url": "https://www.nytimes.com/video/world/100000011374645/new-year-2027-fireworks.html",
-       "source": "The New York Times"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "countdown 2027",
-     "traffic": "1000+",
-     "url": "https://www.8newsnow.com/nyecoasttocoast/photos-celebrating-the-countdown-to-2027-from-across-the-country/",
-     "news": [
-      {
-       "title": "Photos: Celebrating the countdown to 2027 from across the country",
-       "url": "https://www.8newsnow.com/nyecoasttocoast/photos-celebrating-the-countdown-to-2027-from-across-the-country/",
-       "source": "KLAS 8 News Now"
-      },
-      {
-       "title": "New Year’s Eve 2027: NewsNation celebrates across 4 time zones",
-       "url": "https://www.newsnationnow.com/entertainment-news/new-years-eve-2027-newsnation-celebrates/",
-       "source": "NewsNation"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "arboleda",
-     "traffic": "1000+",
-     "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2027/01/01/com-rescisao-de-arboleda-sao-paulo-muda-quase-toda-a-zaga-em-seis-meses.ghtm",
-     "news": [
-      {
-       "title": "Com rescisão de Arboleda, São Paulo muda quase toda a zaga em seis meses",
-       "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2027/01/01/com-rescisao-de-arboleda-sao-paulo-muda-quase-toda-a-zaga-em-seis-meses.ghtm",
-       "source": "UOL"
-      },
-      {
-       "title": "São Paulo e Arboleda encaminham decisão definitiva sobre futuro do zagueiro, aponta jornal",
-       "url": "https://www.cartacapital.com.br/esporte/sao-paulo-e-arboleda-encaminham-decisao-definitiva-sobre-futuro-do-zagueiro-aponta-jornal/",
-       "source": "CartaCapital"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "dia",
-     "traffic": "500+",
-     "url": "https://g1.globo.com/se/sergipe/noticia/2026/12/31/confira-o-calendario-de-feriados-e-pontos-facultativos-de-sergipe-em-2027.ghtml",
-     "news": [
-      {
-       "title": "Confira o calendário de feriados e pontos facultativos de Sergipe em 2027",
-       "url": "https://g1.globo.com/se/sergipe/noticia/2026/12/31/confira-o-calendario-de-feriados-e-pontos-facultativos-de-sergipe-em-2027.ghtml",
-       "source": "G1"
-      },
-      {
-       "title": "Hoje é Dia: datas, fatos e feriados de janeiro de 2027",
-       "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/hoje-e-dia-datas-fatos-e-feriados-de-janeiro-de-2027",
-       "source": "Agência Brasil"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "lamine yamal novia",
-     "traffic": "500+",
-     "url": "https://www.elle.com/es/star-style/el-estilo-de/a74808480/ines-garcia-invitada-espanola-mejor-vestida-globe-soccer-awards-dubai/",
-     "news": [
-      {
-       "title": "Inés García es la invitada española mejor vestida de la gala Globe Soccer Awards 2026 celebrada en Dubái",
-       "url": "https://www.elle.com/es/star-style/el-estilo-de/a74808480/ines-garcia-invitada-espanola-mejor-vestida-globe-soccer-awards-dubai/",
-       "source": "ELLE"
-      },
-      {
-       "title": "De encaje floral Ester Expósito, con minifalda y taconazos Georgina Rodríguez... Los looks del día, con sus aciertos y sus extravagancias",
-       "url": "https://www.elmundo.es/album/yodona/moda/2026/12/29/6b337051fdddffc2168b457c.html",
-       "source": "El Mundo"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "las campanadas 2026 cristina pedroche",
-     "traffic": "500+",
-     "url": "https://www.democrata.es/en/current-events/when-do-the-audiences-for-the-2026-campanadas-come-out-the-reason-why-there-is-still-no-winner/",
-     "news": [
-      {
-       "title": "When do the audiences for the 2026 Campanadas come out? The reason why there is still no winner",
-       "url": "https://www.democrata.es/en/current-events/when-do-the-audiences-for-the-2026-campanadas-come-out-the-reason-why-there-is-still-no-winner/",
-       "source": "Demócrata"
-      }
-     ],
-     "geo": "España"
-    },
-    {
-     "title": "china",
-     "traffic": "500+",
-     "url": "https://g1.globo.com/carros/noticia/2027/01/01/china-anuncia-que-tomara-medidas-contra-eua-apos-proibicao-de-carros-chineses-ate-2042.ghtml",
-     "news": [
-      {
-       "title": "China anuncia que tomará medidas contra EUA após proibição de carros chineses até 2042",
-       "url": "https://g1.globo.com/carros/noticia/2027/01/01/china-anuncia-que-tomara-medidas-contra-eua-apos-proibicao-de-carros-chineses-ate-2042.ghtml",
-       "source": "G1"
-      },
-      {
-       "title": "Por que Trump assinou lei que proíbe venda de carros chineses nos EUA até 2042",
-       "url": "https://www.bbc.com/portuguese/articles/cmjeewkpkdd2o",
-       "source": "BBC"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "aposentadoria",
-     "traffic": "500+",
-     "url": "https://www1.folha.uol.com.br/mercado/2027/01/regras-da-aposentadoria-do-inss-mudam-a-partir-desta-sexta-1o-veja-quem-consegue-o-beneficio-em-2027.shtml",
-     "news": [
-      {
-       "title": "Regras da aposentadoria do INSS mudam a partir desta sexta (1º); veja quem consegue o benefício em 2027",
-       "url": "https://www1.folha.uol.com.br/mercado/2027/01/regras-da-aposentadoria-do-inss-mudam-a-partir-desta-sexta-1o-veja-quem-consegue-o-beneficio-em-2027.shtml",
-       "source": "Folha de S.Paulo"
-      },
-      {
-       "title": "Aposentadoria fica mais difícil em 2027? Entenda as novas regras e como calcular o benefício",
-       "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/01/aposentadoria-entenda-como-calcular.ghtml",
-       "source": "G1"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "sabrina sato",
-     "traffic": "500+",
-     "url": "https://revistaquem.globo.com/noticias/filhos-dos-famosos/noticia/2026/12/sabrina-sato-mostra-ordenha-a-vaca-leiteira-nao-tem-reveillon.ghtml",
-     "news": [
-      {
-       "title": "Sabrina Sato mostra ordenha no último dia do ano: 'Vaca leiteira não tem Réveillon'",
-       "url": "https://revistaquem.globo.com/noticias/filhos-dos-famosos/noticia/2026/12/sabrina-sato-mostra-ordenha-a-vaca-leiteira-nao-tem-reveillon.ghtml",
-       "source": "Globo"
-      },
-      {
-       "title": "Sabrina Sato mostra 1º passeio com Rio: 'Carinha de quem não dorme há dias'",
-       "url": "https://www.uol.com.br/splash/noticias/2026/12/29/sabrina-sato-e-nicolas-prattes-levam-rio-ao-1-passeio-no-play-do-predio.ghtm",
-       "source": "UOL"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "hoje é feriado",
-     "traffic": "500+",
-     "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/dia-31-de-dezembro-e-feriado-entenda-o-que-diz-a-lei.ghtml",
-     "news": [
-      {
-       "title": "Dia 31 de dezembro é feriado? Entenda o que diz a lei",
-       "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/dia-31-de-dezembro-e-feriado-entenda-o-que-diz-a-lei.ghtml",
-       "source": "G1"
-      },
-      {
-       "title": "Entenda se dia 31 de dezembro é feriado ou ponto facultativo",
-       "url": "https://diariodonordeste.verdesmares.com.br/ultima-hora/pais/31-de-dezembro-e-feriado-ou-ponto-facultativo-entenda-1.3814936",
-       "source": "Diário do Nordeste"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "inflación",
-     "traffic": "500+",
+     "title": "alcalde",
+     "traffic": "5000+",
      "url": "https://trends.google.com/trending?geo=AR",
      "news": [],
      "geo": "Argentina"
     },
     {
-     "title": "liverpool echo news",
-     "traffic": "500+",
-     "url": "https://www.merseyside.police.uk/news/merseyside/news/2026/december/appeal-for-information-following-firearms-discharge-in-wavertree/",
+     "title": "ricky martin",
+     "traffic": "2000+",
+     "url": "https://ianslive.in/ricky-martin-welcomes-2027-with-a-message-of-gratitude-love-and-letting-go-of-the-past--20270102085525",
      "news": [
       {
-       "title": "Appeal for information following firearms discharge in Wavertree",
-       "url": "https://www.merseyside.police.uk/news/merseyside/news/2026/december/appeal-for-information-following-firearms-discharge-in-wavertree/",
-       "source": "Merseyside Police"
+       "title": "Ricky Martin welcomes 2027 with a message of gratitude, love and letting go of the past",
+       "url": "https://ianslive.in/ricky-martin-welcomes-2027-with-a-message-of-gratitude-love-and-letting-go-of-the-past--20270102085525",
+       "source": "IANS LIVE"
       },
       {
-       "title": "A Liverpool park has been cordoned off following an incident 🚨",
-       "url": "https://www.facebook.com/theliverpoolecho/videos/a-liverpool-park-has-been-cordoned-off-following-an-incident-/4493046060950135/",
-       "source": "Facebook"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "in",
-     "traffic": "200+",
-     "url": "https://www.politico.com/gallery/2027/01/01/the-nations-cartoonists-on-the-week-in-politics-01231920",
-     "news": [
-      {
-       "title": "The nation’s cartoonists on the week in politics",
-       "url": "https://www.politico.com/gallery/2027/01/01/the-nations-cartoonists-on-the-week-in-politics-01231920",
-       "source": "Politico"
-      },
-      {
-       "title": "The Best Political Cartoons on Congress, Cuba and Artificial Intelligence: The Week in Cartoons Dec. 30-Jan. 4",
-       "url": "https://www.usnews.com/cartoons/2026/12/28/the-best-political-cartoons-on-congress-and-artificial-intelligence-the-week-in-cartoons-dec-30-jan-4",
-       "source": "U.S. News & World Report"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "dexter resurrection season 3",
-     "traffic": "200+",
-     "url": "https://screenrant.com/dexter-resurrection-future-seasons-michael-c-hall-update/",
-     "news": [
-      {
-       "title": "Dexter Morgan’s Future Ahead Of Resurrection Season 2's Ending Gets New Update From Michael C. Hall",
-       "url": "https://screenrant.com/dexter-resurrection-future-seasons-michael-c-hall-update/",
-       "source": "ScreenRant"
-      },
-      {
-       "title": "Michael C. Hall reflects on 20 years of Dexter ahead of season finale",
-       "url": "https://www.cbs19.tv/video/news/local/michael-c-hall-reflects-on-20-years-of-dexter-ahead-of-season-finale/501-ff652b60-b25a-4341-80e5-af0a2ae7c973",
-       "source": "cbs19.tv"
-      }
-     ],
-     "geo": "EE.UU."
-    },
-    {
-     "title": "ws wanderers - macarthur football club",
-     "traffic": "200+",
-     "url": "https://news.bet365.com/en-gb/article/football-western-sydney-wanderers-macarthur-prediction-and-tips/2026123107130671080",
-     "news": [
-      {
-       "title": "Western Sydney Wanderers v Macarthur FC Prediction: 4.50 draw on the cards at CommBank",
-       "url": "https://news.bet365.com/en-gb/article/football-western-sydney-wanderers-macarthur-prediction-and-tips/2026123107130671080",
-       "source": "news.bet365.com"
-      },
-      {
-       "title": "Toure relishing Fraser battle ahead of Macarthur clash",
-       "url": "https://sydneyfc.com/news/al-hassan-toure-sydney-fc-a-league-macarthur-ryan-fraser/",
-       "source": "Sydney FC"
+       "title": "Ricky Martin shares rare photo with all four of his children",
+       "url": "https://www.thepinknews.com/2027/01/01/ricky-martin-rare-photo-four-children-2027/",
+       "source": "PinkNews"
       }
      ],
      "geo": "México"
     },
     {
-     "title": "poker",
-     "traffic": "200+",
-     "url": "https://www.bbc.com/news/articles/cxlyyqglyr4jo",
+     "title": "cuanto sube las pensiones 2027",
+     "traffic": "2000+",
+     "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/paginas/2026/171226-revalorizacion-pensiones.aspx",
      "news": [
       {
-       "title": "Poker player, pilot and part-time wrestler among new Traitors contestants",
-       "url": "https://www.bbc.com/news/articles/cxlyyqglyr4jo",
-       "source": "BBC"
+       "title": "Pensiones 2027: subida y revalorización",
+       "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/paginas/2026/171226-revalorizacion-pensiones.aspx",
+       "source": "La Moncloa. Gobierno de España"
       },
       {
-       "title": "New Traitors contestants include professional poker player and wrestler",
-       "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/new-traitors-contestants-include-professional-poker-player-and-wrestler",
-       "source": "The Guardian"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "people",
-     "traffic": "200+",
-     "url": "https://people.com/nick-jonas-shares-2026-recap-with-daughter-malti-marie-wife-priyanka-chopra-12435691",
-     "news": [
-      {
-       "title": "Nick Jonas Shares 2026 Recap with Daughter Malti Marie",
-       "url": "https://people.com/nick-jonas-shares-2026-recap-with-daughter-malti-marie-wife-priyanka-chopra-12435691",
-       "source": "People.com"
-      },
-      {
-       "title": "‘What a year’: Nick Jonas shares 2026 photo dump featuring Priyanka Chopra, daughter Malti and brothers Joe and Kevin",
-       "url": "https://www.thestatesman.com/entertainment/what-a-year-nick-jonas-shares-2026-photo-dump-featuring-priyanka-chopra-daughter-malti-and-brothers-joe-and-kevin-1503681013.html",
-       "source": "The Statesman"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "andrea legarreta",
-     "traffic": "200+",
-     "url": "https://www.univision.com/local/miami-wltv/autoridades-confirman-pablo-lyle-prision-florida-custodia-migratoria",
-     "news": [
-      {
-       "title": "Autoridades confirman que Pablo Lyle salió de prisión en Florida; pasa a custodia migratoria",
-       "url": "https://www.univision.com/local/miami-wltv/autoridades-confirman-pablo-lyle-prision-florida-custodia-migratoria",
-       "source": "Univision"
-      },
-      {
-       "title": "Pablo Lyle cumple su condena este 29 de diciembre: ¿dónde está y qué pasará con el actor?",
-       "url": "https://www.lasestrellas.tv/famosos/pablo-lyle-cumple-su-condena-este-29-de-diciembre-donde-esta-y-que-pasara-con-el-actor",
-       "source": "Las Estrellas"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "hoy",
-     "traffic": "200+",
-     "url": "https://www.hoyfuneral.com/obituaries/bob-jones",
-     "news": [
-      {
-       "title": "Bob Newton Jones Obituary Dec 29, 2026",
-       "url": "https://www.hoyfuneral.com/obituaries/bob-jones",
-       "source": "Hoy- Kilnoski Funeral Home & Crematory"
-      },
-      {
-       "title": "Soutar has dream of being handed Worlds trophy by Sir Chris Hoy",
-       "url": "https://oche180.com/news/soutar-has-dream-of-being-handed-worlds-trophy-by-sir-chris-hoy-5899c5d9-3f8f-4ff1-9125-547dd48bac13",
-       "source": "Oche180"
-      }
-     ],
-     "geo": "México"
-    },
-    {
-     "title": "playstation",
-     "traffic": "200+",
-     "url": "https://blog.playstation.com/2026/12/30/playstation-plus-monthly-games-for-january-ghost-of-yotei-legends-kena-bridge-of-spirits-party-animals-tails-of-iron-2-whiskers-of-winter/",
-     "news": [
-      {
-       "title": "PlayStation Plus Monthly Games for January: Ghost of Yōtei Legends, Kena: Bridge of Spirits, Party Animals, Tails of Iron 2: Whiskers of Winter",
-       "url": "https://blog.playstation.com/2026/12/30/playstation-plus-monthly-games-for-january-ghost-of-yotei-legends-kena-bridge-of-spirits-party-animals-tails-of-iron-2-whiskers-of-winter/",
-       "source": "PlayStation.Blog"
-      },
-      {
-       "title": "Ghost Of Yōtei Legends And Kena: Bridge Of Spirits Lead The January 2027 PlayStation Plus Free Games Drop",
-       "url": "https://gameinformer.com/2026/12/30/ghost-of-yotei-legends-and-kena-bridge-of-spirits-lead-the-january-2027-playstation-plus",
-       "source": "Game Informer"
+       "title": "Cambios en la pensión de viudedad y en lo que se recibe al final de mes: \"Habrá muchas cosas que cambiar\"",
+       "url": "https://www.lne.es/economia/2026/12/29/cambios-pension-viudedad-recibe-final-137917944.html",
+       "source": "LNE"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "estrategias de inversión",
-     "traffic": "200+",
-     "url": "https://www.expansion.com/mercados/cronica-bolsa/2026/12/29/ibex-busca-tregua-ano.html",
+     "title": "motogp marc márquez",
+     "traffic": "2000+",
+     "url": "https://www.crash.net/motogp/news/1112398/1/marc-marquez-details-extremely-difficult-valentino-rossi-trait-he-learned",
      "news": [
       {
-       "title": "El Ibex firma otra tregua antes de final del año",
-       "url": "https://www.expansion.com/mercados/cronica-bolsa/2026/12/29/ibex-busca-tregua-ano.html",
-       "source": "Expansión"
+       "title": "Marc Marquez details “extremely difficult” Valentino Rossi trait he learned from",
+       "url": "https://www.crash.net/motogp/news/1112398/1/marc-marquez-details-extremely-difficult-valentino-rossi-trait-he-learned",
+       "source": "Crash.net"
       },
       {
-       "title": "Bolsa hoy en directo | El Ibex 35 extiende su racha de subidas e intentará asaltar los 19.600 en la última sesión del año",
-       "url": "https://www.estrategiasdeinversion.com/actualidad/la-bolsa-hoy-en-directo/30-12-2026",
-       "source": "Estrategias de Inversión"
+       "title": "Farewell to the great Marc Marquez",
+       "url": "https://www.motorsport.com/motogp/news/farewell-to-the-great-marc-marquez/10885829/",
+       "source": "Motorsport.com"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "sorteo de la once de hoy",
-     "traffic": "200+",
-     "url": "https://www.lavanguardia.com/comprobar-loteria/euromillones/euromillones-20261229/",
+     "title": "carteira de motorista",
+     "traffic": "2000+",
+     "url": "https://quatrorodas.abril.com.br/auto-servico/renovacao-cnh-doenca-cronica/",
      "news": [
       {
-       "title": "Comprobar Euromillones de hoy martes 29 de diciembre de 2026",
-       "url": "https://www.lavanguardia.com/comprobar-loteria/euromillones/euromillones-20261229/",
-       "source": "La Vanguardia"
+       "title": "Renovação da CNH: o que muda para quem tem doença crônica",
+       "url": "https://quatrorodas.abril.com.br/auto-servico/renovacao-cnh-doenca-cronica/",
+       "source": "Quatro Rodas"
       },
       {
-       "title": "Euromillones: comprobar sorteo del martes 29 de diciembre",
-       "url": "https://elpais.com/sorteos/2026-12-29/euromillones-sorteo-del-martes-29-de-diciembre.html",
+       "title": "Detran vai bloquear CNH de motoristas com pendências no CPF em 2027",
+       "url": "https://www.portaltemponovo.com.br/detran-cnh-2027-motoristas-pendencias-no-cpf/",
+       "source": "Portal Tempo Novo"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "rincón de los sauces",
+     "traffic": "2000+",
+     "url": "https://www.rionegro.com.ar/sociedad/el-lado-triste-de-la-navidad-la-pirotecnia-hizo-escapar-a-perros-que-ahora-son-buscados-en-neuquen-y-roca-4848737/",
+     "news": [
+      {
+       "title": "El lado triste de la Navidad: la pirotecnia hizo escapar a perros que ahora son buscados en Neuquén y Roca",
+       "url": "https://www.rionegro.com.ar/sociedad/el-lado-triste-de-la-navidad-la-pirotecnia-hizo-escapar-a-perros-que-ahora-son-buscados-en-neuquen-y-roca-4848737/",
+       "source": "Diario Río Negro"
+      },
+      {
+       "title": "Tuvieron que sacrificar a un perro que se asustó por la pirotecnia, salió corriendo y fue atropellado",
+       "url": "https://www.lmneuquen.com/patagonia/tuvieron-que-sacrificar-un-perro-que-se-asusto-la-pirotecnia-salio-corriendo-y-fue-atropellado-n1266650",
+       "source": "Lmneuquen.com"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "wellington phoenix - newcastle jets",
+     "traffic": "1000+",
+     "url": "https://www.themercury.com.au/sport/football/jale-celebrates-milestone-with-matchwinning-brace/video/cf1803806acac3d9c30c09a3b5abff4f",
+     "news": [
+      {
+       "title": "Jale celebrates milestone with match-winning brace",
+       "url": "https://www.themercury.com.au/sport/football/jale-celebrates-milestone-with-matchwinning-brace/video/cf1803806acac3d9c30c09a3b5abff4f",
+       "source": "The Mercury"
+      },
+      {
+       "title": "ALM MATCH REPORT: Jets begin 2027 in style",
+       "url": "https://newcastlejetsfc.com.au/news/alm-match-report-jets-kick-off-2027-in-style/",
+       "source": "Newcastle Jets"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "dubai",
+     "traffic": "1000+",
+     "url": "https://www.nytimes.com/2027/01/02/business/iran-war-flights-grounded-qatar-uae.html",
+     "news": [
+      {
+       "title": "After New Strikes on Iran, Flights in the Persian Gulf Face Disruptions",
+       "url": "https://www.nytimes.com/2027/01/02/business/iran-war-flights-grounded-qatar-uae.html",
+       "source": "The New York Times"
+      },
+      {
+       "title": "Lufthansa Group suspends flights to several Middle Eastern destinations amid tensions",
+       "url": "https://aa.com.tr/en/middle-east/lufthansa-group-suspends-flights-to-several-middle-eastern-destinations-amid-tensions/4179652",
+       "source": "Anadolu Ajansı"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "h&m",
+     "traffic": "1000+",
+     "url": "https://www.whowhatwear.com/fashion/shopping/hm-new-in-january-2027",
+     "news": [
+      {
+       "title": "H&M’s First Drop of 2027 Has Arrived—21 Impossibly Chic Buys That Could Pass for Designer",
+       "url": "https://www.whowhatwear.com/fashion/shopping/hm-new-in-january-2027",
+       "source": "Who What Wear"
+      },
+      {
+       "title": "Norway’s Consumer Watchdog Called H&M’s 2019 “Conscious” Fashion Marketing Misleading",
+       "url": "https://www.shockya.com/news/2027/01/01/norways-consumer-watchdog-called-hms-2019-conscious-fashion-marketing-misleading/",
+       "source": "Shockya"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "triple-doble",
+     "traffic": "1000+",
+     "url": "https://www.espn.com/nba/story/_/id/50942817/76ers-lebron-james-breaks-own-mark-oldest-triple-double",
+     "news": [
+      {
+       "title": "76ers' LeBron James, two days after turning 42, bags second triple-double in row",
+       "url": "https://www.espn.com/nba/story/_/id/50942817/76ers-lebron-james-breaks-own-mark-oldest-triple-double",
+       "source": "ESPN"
+      },
+      {
+       "title": "Game Recap: 76ers 113, Bucks 101 (Jan. 1)",
+       "url": "https://www.nba.com/watch/video/game-recap-76ers-113-bucks-101-jan-1",
+       "source": "NBA.com"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "baliza",
+     "traffic": "1000+",
+     "url": "https://trends.google.com/trending?geo=ES",
+     "news": [],
+     "geo": "España"
+    },
+    {
+     "title": "parlamento",
+     "traffic": "1000+",
+     "url": "https://ctxt.es/es/20261201/Firmas/56098/Vanessa-Damiano-lenguas-oficiales-Cayetana-Alvarez-de-Toledo-ultraderecha-contra-la-diversidad-idiomas.htm",
+     "news": [
+      {
+       "title": "La engreída grosería",
+       "url": "https://ctxt.es/es/20261201/Firmas/56098/Vanessa-Damiano-lenguas-oficiales-Cayetana-Alvarez-de-Toledo-ultraderecha-contra-la-diversidad-idiomas.htm",
+       "source": "CTXT"
+      },
+      {
+       "title": "Vuelve el choque entre la derecha y el soberanismo",
+       "url": "https://elpais.com/espana/elecciones-generales/2026-12-28/vuelve-el-choque-entre-la-derecha-y-el-soberanismo.html",
        "source": "EL PAÍS"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "maastricht",
-     "traffic": "200+",
-     "url": "https://www.ad.nl/112-nieuws-maastricht/ongeval-met-letsel-op-parallelweg-in-maastricht~a6fe2378/",
+     "title": "jazz - celtics",
+     "traffic": "1000+",
+     "url": "https://www.bostonglobe.com/2027/01/01/sports/celtics-jazz-january-1-preview/",
      "news": [
       {
-       "title": "Ongeval met letsel op Parallelweg in Maastricht",
-       "url": "https://www.ad.nl/112-nieuws-maastricht/ongeval-met-letsel-op-parallelweg-in-maastricht~a6fe2378/",
-       "source": "AD.nl"
+       "title": "Celtics at Jazz preview: After red-hot end to 2026, can Boston start New Year in similar form?",
+       "url": "https://www.bostonglobe.com/2027/01/01/sports/celtics-jazz-january-1-preview/",
+       "source": "The Boston Globe"
       },
       {
-       "title": "Ongeval met letsel in Maastricht",
-       "url": "https://112meldkamer.nl/nieuws/2026/12/30/ongeval-met-letsel-in-maastricht-15",
-       "source": "112Meldkamer.nl"
+       "title": "NBA: Boston Celtics at Utah Jazz",
+       "url": "https://www.reutersconnect.com/item/nba-boston-celtics-at-utah-jazz/dGFnOnJldXRlcnMuY29tLDIwMjc6bmV3c21sX01UMVVTQVRPREFZMzA2OTkzNDg",
+       "source": "Reuters Connect"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "rockets - mavericks",
+     "traffic": "1000+",
+     "url": "https://dallassportsjournal.com/mavericks-rockets-final-injury-report-cooper-flagg-marcus-smart/",
+     "news": [
+      {
+       "title": "Mavericks Without Cooper Flagg, Seven Others Against Rockets",
+       "url": "https://dallassportsjournal.com/mavericks-rockets-final-injury-report-cooper-flagg-marcus-smart/",
+       "source": "Dallas Hoops Journal"
+      },
+      {
+       "title": "Santi Aldama: ‘We’re right where we want to be’ in the West",
+       "url": "https://www.talkbasket.net/237819-santi-aldama-were-right-where-we-want-to-be-in-the-west",
+       "source": "TalkBasket.net"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "mbr acres break in",
+     "traffic": "1000+",
+     "url": "https://www.bbc.co.uk/news/articles/c68jjgx81r8po",
+     "news": [
+      {
+       "title": "Break-in at dog breeding site near Huntingdon sees seven arrested",
+       "url": "https://www.bbc.co.uk/news/articles/c68jjgx81r8po",
+       "source": "BBC"
+      },
+      {
+       "title": "Police hunt 39 beagles stolen from lab breeding facility by activists",
+       "url": "https://www.telegraph.co.uk/news/2027/01/01/police-hunt-beagles-stolen-lab-breeding-facility-activists/",
+       "source": "The Telegraph"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "ai chat",
+     "traffic": "500+",
+     "url": "https://www.wsj.com/tech/ai/ai-companies-face-backlash-over-mishandling-of-user-data-e7187356",
+     "news": [
+      {
+       "title": "AI Companies Face Backlash Over Mishandling of User Data",
+       "url": "https://www.wsj.com/tech/ai/ai-companies-face-backlash-over-mishandling-of-user-data-e7187356",
+       "source": "WSJ"
+      },
+      {
+       "title": "Anthropic's privacy problem just hit Wall Street",
+       "url": "https://finance.yahoo.com/video/anthropics-privacy-problem-just-hit-wall-street-220729280.html",
+       "source": "Yahoo Finance"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "us embassy",
+     "traffic": "500+",
+     "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/u-s-embassy-in-riyadh-is-hit-sxM8WBGNDThKx2aDoOKK",
+     "news": [
+      {
+       "title": "U.S. Embassy in Riyadh Is Hit",
+       "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/u-s-embassy-in-riyadh-is-hit-sxM8WBGNDThKx2aDoOKK",
+       "source": "WSJ"
+      },
+      {
+       "title": "US Embassy in Saudi Arabia Targeted After Attacks on Iran",
+       "url": "https://www.bloomberg.com/news/live-blog/2027-01-01/us-israel-launch-strikes-against-iran",
+       "source": "Bloomberg.com"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "cubanos",
+     "traffic": "500+",
+     "url": "https://elpais.com/internacional/2026-12-29/un-bombardeo-no-tan-pequeno-bajo-la-doctrina-donroe-claves-del-ataque-de-ee-uu-a-cuba.html",
+     "news": [
+      {
+       "title": "Un bombardeo “no tan pequeño” bajo la ‘doctrina Donroe’: claves del ataque de EE UU a Cuba",
+       "url": "https://elpais.com/internacional/2026-12-29/un-bombardeo-no-tan-pequeno-bajo-la-doctrina-donroe-claves-del-ataque-de-ee-uu-a-cuba.html",
+       "source": "EL PAÍS"
+      },
+      {
+       "title": "3 de los momentos más tensos de la turbulenta relación entre Cuba y EE.UU.",
+       "url": "https://www.bbc.com/mundo/articles/cm3vvwz6v4wpo",
+       "source": "BBC"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "bonpreu",
+     "traffic": "500+",
+     "url": "https://infocamp.cat/es/la-grossa-de-cap-dany-el-38065-toca-a-reus/",
+     "news": [
+      {
+       "title": "El Gordo de Fin de Año, el 38065, toca en Reus",
+       "url": "https://infocamp.cat/es/la-grossa-de-cap-dany-el-38065-toca-a-reus/",
+       "source": "Infocamp"
       }
      ],
      "geo": "España"
     },
     {
-     "title": "jon vlogs",
-     "traffic": "200+",
-     "url": "https://gshow.globo.com/cultura-pop/famosos/noticia/ana-castela-posta-foto-aos-beijos-com-jon-vlogs-apos-virada-do-ano-novo-em-florianopolis.ghtml",
+     "title": "uk bank closures 2027 list",
+     "traffic": "500+",
+     "url": "https://www.express.co.uk/news/uk/2278510/bank-branches-uk-close-lloyds-halifax-santander-natwest",
      "news": [
       {
-       "title": "Ana Castela posta foto aos beijos com Jon Vlogs e celebra Ano-Novo com influenciador: 'Feliz 2027'",
-       "url": "https://gshow.globo.com/cultura-pop/famosos/noticia/ana-castela-posta-foto-aos-beijos-com-jon-vlogs-apos-virada-do-ano-novo-em-florianopolis.ghtml",
-       "source": "Gshow"
+       "title": "Lloyds, Halifax, Santander and NatWest to close 26 UK bank branches in 2027 - full list",
+       "url": "https://www.express.co.uk/news/uk/2278510/bank-branches-uk-close-lloyds-halifax-santander-natwest",
+       "source": "Daily Express"
       },
       {
-       "title": "Romances, carrões luxuosos e transformação física: as vezes em que Ana Castela virou assunto neste ano",
-       "url": "https://entretenimento.r7.com/famosos-e-tv/romances-carroes-luxuosos-e-transformacao-fisica-as-vezes-que-ana-castela-virou-assunto-neste-ano-31122026/",
-       "source": "R7 Entretenimento"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "luiz araújo",
-     "traffic": "200+",
-     "url": "https://www.espn.com.br/futebol/mercado-da-bola/artigo/_/id/17683035/gremo-flamengo-tem-negociacao-travada-por-luiz-araujo-veja-bastidores",
-     "news": [
-      {
-       "title": "Gremio e Flamengo mantêm negociações por Luiz Araujo mesmo apos \"entraves\"; veja os bastidores",
-       "url": "https://www.espn.com.br/futebol/mercado-da-bola/artigo/_/id/17683035/gremo-flamengo-tem-negociacao-travada-por-luiz-araujo-veja-bastidores",
-       "source": "ESPN Brasil"
-      },
-      {
-       "title": "Dirigente do Grêmio atualiza situação de Luiz Araújo, do Flamengo: 'Temos conversas'",
-       "url": "https://www.lance.com.br/gremio/dirigente-do-gremio-atualiza-situacao-de-luiz-araujo-do-flamengo-temos-conversas.html",
-       "source": "LANCE!"
-      }
-     ],
-     "geo": "Brasil"
-    },
-    {
-     "title": "guillermo coppola salud",
-     "traffic": "200+",
-     "url": "https://www.ambito.com/espectaculos/guillermo-coppola-fue-internado-urgencia-que-se-sabe-su-salud-n6360474",
-     "news": [
-      {
-       "title": "Guillermo Coppola fue internado de urgencia: qué se sabe sobre su salud",
-       "url": "https://www.ambito.com/espectaculos/guillermo-coppola-fue-internado-urgencia-que-se-sabe-su-salud-n6360474",
-       "source": "Ambito"
-      },
-      {
-       "title": "Coppola rompió el silencio y blanqueó su estado de salud en plena internación",
-       "url": "https://www.elgrafico.com.ar/articulo/la-jornada-esta-aqui/104703/coppola-rompio-el-silencio-y-blanqueo-su-estado-de-salud-en-plena-internacion",
-       "source": "El Gráfico"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "a",
-     "traffic": "200+",
-     "url": "https://www.barchart.com/story/news/9461849/asml-has-more-to-lose-in-china-than-chipmaking-equipment-sales",
-     "news": [
-      {
-       "title": "ASML Has More to Lose in China Than Chipmaking Equipment Sales",
-       "url": "https://www.barchart.com/story/news/9461849/asml-has-more-to-lose-in-china-than-chipmaking-equipment-sales",
-       "source": "Barchart.com"
-      },
-      {
-       "title": "ASML (NasdaqGS:ASML) Stock Looks To Trade At A Premium As Shares Rose 97%",
-       "url": "https://finance.yahoo.com/markets/stocks/articles/asml-nasdaqgs-asml-stock-looks-100652535.html",
-       "source": "Yahoo Finance"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "quinta presidencial de olivos",
-     "traffic": "200+",
-     "url": "https://www.ambito.com/politica/charlas-quincho-regalos-navidenos-olivos-guitarreada-libertaria-y-vacaciones-del-gabinete-n6359829",
-     "news": [
-      {
-       "title": "Charlas de quincho: regalos navideños en Olivos, guitarreada libertaria y vacaciones del Gabinete",
-       "url": "https://www.ambito.com/politica/charlas-quincho-regalos-navidenos-olivos-guitarreada-libertaria-y-vacaciones-del-gabinete-n6359829",
-       "source": "Ambito"
-      },
-      {
-       "title": "El verano del Gobierno: vacaciones de ministros, esquema alternativo y sin reuniones grupales hasta febrero",
-       "url": "https://www.lanacion.com.ar/politica/el-verano-del-gobierno-vacaciones-de-ministros-esquema-alternativo-y-sin-reuniones-grupales-hasta-nid27122026/",
-       "source": "La Nación"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "muñecos en la plata",
-     "traffic": "200+",
-     "url": "https://www.0221.com.ar/la-plata/el-mapa-los-munecos-fin-ano-que-se-preparan-la-plata-recibir-el-2027-n139638",
-     "news": [
-      {
-       "title": "El mapa de los muñecos de fin de año que se preparan en La Plata para recibir el 2027",
-       "url": "https://www.0221.com.ar/la-plata/el-mapa-los-munecos-fin-ano-que-se-preparan-la-plata-recibir-el-2027-n139638",
-       "source": "0221"
-      },
-      {
-       "title": "Fotos | Color, creatividad y tradición: los muñecos empiezan a lucirse en La Plata",
-       "url": "https://www.eldia.com/la-ciudad/fotos-color-creatividad-y-tradicion-los-munecos-empiezan-a-lucirse-en-la-plata-la-ciudad_1798396293",
-       "source": "Diario El Día de La Plata"
-      }
-     ],
-     "geo": "Argentina"
-    },
-    {
-     "title": "liverpool predictions 2027",
-     "traffic": "200+",
-     "url": "https://www.liverpool.com/liverpool-fc-news/features/trent-alexander-arnold-make-emotional-35115626",
-     "news": [
-      {
-       "title": "Trent Alexander-Arnold to make emotional comeback — 4 Liverpool predictions for 2027",
-       "url": "https://www.liverpool.com/liverpool-fc-news/features/trent-alexander-arnold-make-emotional-35115626",
-       "source": "Liverpool.com"
-      },
-      {
-       "title": "Liverpool's dream 2027 includes contract renewal, $86 million sale and blockbuster signing",
-       "url": "https://www.newsbreak.com/liverpool-com-1900785/5091723407690-liverpool-s-dream-2027-includes-contract-renewal-86-million-sale-and-blockbuster-signing",
-       "source": "NewsBreak: Local News & Alerts"
+       "title": "High Streets reeling as banks axe nearly 7,000 branches - wiping out more than seven in 10 sites",
+       "url": "https://www.thisismoney.co.uk/money/markets/article-16406827/High-Streets-reeling-banks-axe-nearly-7-000-branches-wiping-seven-10-sites.html",
+       "source": "This is Money"
       }
      ],
      "geo": "Reino Unido"
     },
     {
-     "title": "vienna new year concert 2027",
+     "title": "coco gauff",
      "traffic": "200+",
-     "url": "https://united24media.com/world/vienna-philharmonic-stands-by-russian-conductor-tugan-sokhiev-as-criticism-over-2027-concert-grows-25708",
+     "url": "https://www.unitedcup.com/en/media/news/united-cup-2027-perth-media-day-2",
      "news": [
       {
-       "title": "Vienna Philharmonic Stands by Russian Conductor Tugan Sokhiev as Criticism Over 2027 Concert Grows",
-       "url": "https://united24media.com/world/vienna-philharmonic-stands-by-russian-conductor-tugan-sokhiev-as-criticism-over-2027-concert-grows-25708",
-       "source": "UNITED24 Media"
+       "title": "United Cup 2027 Perth Media Day 2 | United Cup | Tennis",
+       "url": "https://www.unitedcup.com/en/media/news/united-cup-2027-perth-media-day-2",
+       "source": "United Cup"
       },
       {
-       "title": "NOS to broadcast Vienna New Year's concert despite 4-country ban over Russian conductor",
-       "url": "https://nltimes.nl/2026/12/31/nos-broadcast-vienna-new-years-concert-despite-4-country-ban-russian-conductor",
-       "source": "NL Times"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "ben white",
-     "traffic": "200+",
-     "url": "https://www.football365.com/news/ben-white-will-not-join-man-utd-from-arsenal-in-january",
-     "news": [
-      {
-       "title": "Ben White reaches decision on joining Man Utd from Arsenal in January",
-       "url": "https://www.football365.com/news/ben-white-will-not-join-man-utd-from-arsenal-in-january",
-       "source": "Football365"
-      },
-      {
-       "title": "EXCLUSIVE: Arsenal intensify Ben White contract talks",
-       "url": "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/exclusive-arsenal-ben-white-contract-talks-steve-kay",
-       "source": "FootballTransfers.com"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "tesla",
-     "traffic": "200+",
-     "url": "https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/",
-     "news": [
-      {
-       "title": "Tesla Finally Shows Optimus Gen 3: Soccer, Sofas, And Sorting Groceries",
-       "url": "https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/",
+       "title": "Coco Gauff And Ben Shelton Lead Team USA’s Bid For Third United Cup",
+       "url": "https://www.forbes.com/sites/merlisalawrencecorbett/2026/12/31/coco-gauff-and-ben-shelton-lead-team-usas-bid-for-third-united-cup/",
        "source": "Forbes"
-      },
-      {
-       "title": "Tesla showcases humanoids amid growing fears over AI-related job losseds",
-       "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/tesla-showcases-humanoids-amid-growing-fears-over-ai-related-job-losseds",
-       "source": "Al Jazeera"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "emmerdale tom ankle tag escape",
-     "traffic": "200+",
-     "url": "https://www.digitalspy.com/soaps/emmerdale/a74778908/emmerdale-spoilers-tom-belle-kammy/",
-     "news": [
-      {
-       "title": "11 huge Emmerdale spoilers for next week (4 to 8 January)",
-       "url": "https://www.digitalspy.com/soaps/emmerdale/a74778908/emmerdale-spoilers-tom-belle-kammy/",
-       "source": "Digital Spy"
-      },
-      {
-       "title": "Dark Tom twist and Belle trapped as Emmerdale spoilers reveal what happens next",
-       "url": "https://metro.co.uk/2026/12/31/dark-tom-twist-belle-trapped-emmerdale-spoilers-reveal-happens-next-29867143/",
-       "source": "Metro.co.uk"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "trafford centre",
-     "traffic": "200+",
-     "url": "https://www.facebook.com/ManchesterEveningNews/posts/just-in-drivers-face-long-queues-after-crash-near-trafford-centre/1716043103891381/",
-     "news": [
-      {
-       "title": "JUST IN | Drivers face long queues after crash near Trafford Centre 🚨",
-       "url": "https://www.facebook.com/ManchesterEveningNews/posts/just-in-drivers-face-long-queues-after-crash-near-trafford-centre/1716043103891381/",
-       "source": "Facebook"
-      },
-      {
-       "title": "M60 traffic RECAP as drivers face long queues after crash near Trafford Centre",
-       "url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/m60-traffic-live-drivers-face-35117630",
-       "source": "Manchester Evening News"
-      }
-     ],
-     "geo": "Reino Unido"
-    },
-    {
-     "title": "the twin netflix",
-     "traffic": "100+",
-     "url": "https://www.nytimes.com/2026/12/28/arts/television/the-twin-new-years-eve-tv-this-week.html",
-     "news": [
-      {
-       "title": "‘The Twin,’ and 5 More Things to Watch on TV This Week",
-       "url": "https://www.nytimes.com/2026/12/28/arts/television/the-twin-new-years-eve-tv-this-week.html",
-       "source": "The New York Times"
-      },
-      {
-       "title": "The Twin review – double Jamie Dornan makes for irresistible fun",
-       "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/the-twin-review-double-jamie-dornan-makes-for-irresistible-fun",
-       "source": "The Guardian"
       }
      ],
      "geo": "EE.UU."
+    },
+    {
+     "title": "newark liberty international airport",
+     "traffic": "200+",
+     "url": "https://simpleflying.com/newark-liberty-transformation-advances-approval-new-terminal-b-plans/",
+     "news": [
+      {
+       "title": "$230 Million: Newark Liberty’s Transformation Advances With Approval Of New Terminal B Plans",
+       "url": "https://simpleflying.com/newark-liberty-transformation-advances-approval-new-terminal-b-plans/",
+       "source": "Simple Flying"
+      },
+      {
+       "title": "Newark Airport: $230 Million for a New Terminal B",
+       "url": "https://karlobag.eu/en/travel/newark-airport-approves-230-million-for-new-terminal-b-and-major-international-a-aqetx/",
+       "source": "KarloBag.eu"
+      }
+     ],
+     "geo": "EE.UU."
+    },
+    {
+     "title": "aramco",
+     "traffic": "200+",
+     "url": "https://in.investing.com/news/stock-market-news/saudi-aramco-cuts-january-propane-butane-prices-after-five-months-of-increases-5776940",
+     "news": [
+      {
+       "title": "Saudi Aramco cuts January propane, butane prices after five months of increases",
+       "url": "https://in.investing.com/news/stock-market-news/saudi-aramco-cuts-january-propane-butane-prices-after-five-months-of-increases-5776940",
+       "source": "Investing.com India"
+      },
+      {
+       "title": "Saudi Aramco cuts LPG prices as cooking gas bills rise in Vietnam",
+       "url": "https://houseofsaud.com/saudi-aramco-january-2027-lpg-prices-vietnam-cooking-gas/",
+       "source": "https://houseofsaud.com/"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "brighton vs manchester united",
+     "traffic": "200+",
+     "url": "https://bolavip.com/en/premier-league/lineups-for-brighton-vs-manchester-united-today-in-2026-27-premier-league-on-january-2",
+     "news": [
+      {
+       "title": "Predicted lineups for Brighton vs Manchester United today in 2026-27 Premier League on January 2",
+       "url": "https://bolavip.com/en/premier-league/lineups-for-brighton-vs-manchester-united-today-in-2026-27-premier-league-on-january-2",
+       "source": "Bolavip US"
+      },
+      {
+       "title": "'They don't deserve to be there!' - Fabian Hurzeler defends 15th-placed Man Utd and praises Mauricio Pochettino before Amex clash",
+       "url": "https://www.goal.com/en/news/fabian-hurzeler-defends-man-utd-praises-mauricio-pochettino-brighton/bltc4d8b9ce8957a92f",
+       "source": "Goal.com"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "dallas mavericks",
+     "traffic": "200+",
+     "url": "https://bleacherreport.com/articles/25549686-new-kyrie-irving-blockbuster-nba-trade-idea",
+     "news": [
+      {
+       "title": "A New Kyrie Irving Blockbuster NBA Trade Idea",
+       "url": "https://bleacherreport.com/articles/25549686-new-kyrie-irving-blockbuster-nba-trade-idea",
+       "source": "Bleacher Report"
+      },
+      {
+       "title": "Tim MacMahon on why the Mavericks should actually extend Kyrie Irving instead of trading him: \"It's like the window has opened\"",
+       "url": "https://sports.yahoo.com/nba/articles/tim-macmahon-why-mavericks-actually-072400297.html",
+       "source": "Yahoo Sports"
+      }
+     ],
+     "geo": "México"
+    },
+    {
+     "title": "eclipse solar",
+     "traffic": "200+",
+     "url": "https://www.bbc.com/weather/articles/cj7520xvewpwo",
+     "news": [
+      {
+       "title": "Solar eclipse and shooting stars: Celestial highlights for 2027",
+       "url": "https://www.bbc.com/weather/articles/cj7520xvewpwo",
+       "source": "BBC"
+      },
+      {
+       "title": "Most Notable 2027 Astronomical Events: Your Yearlong Guide to the Night Sky",
+       "url": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/31/most-notable-2027-astronomical-events-your-yearlong-guide-to-the-night-sky/",
+       "source": "NASA (.gov)"
+      }
+     ],
+     "geo": "España"
+    },
+    {
+     "title": "estación de esquí",
+     "traffic": "200+",
+     "url": "https://trends.google.com/trending?geo=ES",
+     "news": [],
+     "geo": "España"
+    },
+    {
+     "title": "inmigración en españa",
+     "traffic": "200+",
+     "url": "https://trends.google.com/trending?geo=ES",
+     "news": [],
+     "geo": "España"
+    },
+    {
+     "title": "reveillon pco",
+     "traffic": "200+",
+     "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2027/01/01/por-r-400-reveillon-do-pco-brinda-com-espumante-internacional-e-bee-gees.htm",
+     "news": [
+      {
+       "title": "Por R$ 400, Réveillon do PCO brinda com espumante, Internacional e Bee Gees",
+       "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2027/01/01/por-r-400-reveillon-do-pco-brinda-com-espumante-internacional-e-bee-gees.htm",
+       "source": "UOL Notícias"
+      },
+      {
+       "title": "PCO celebra a chegada de 2027",
+       "url": "https://causaoperaria.org.br/2027/pco-celebra-a-chegada-de-2027-em-sao-paulo/",
+       "source": "Diário Causa Operária"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "previsão do tempo hoje",
+     "traffic": "200+",
+     "url": "https://g1.globo.com/to/tocantins/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-palmeiropolis-to-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-poucas-nuvens.ghtml",
+     "news": [
+      {
+       "title": "Previsão do tempo hoje para Palmeirópolis (TO): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com poucas nuvens",
+       "url": "https://g1.globo.com/to/tocantins/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-palmeiropolis-to-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-poucas-nuvens.ghtml",
+       "source": "G1"
+      },
+      {
+       "title": "Previsão do tempo hoje para Mateiros (TO): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+       "url": "https://g1.globo.com/to/tocantins/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-mateiros-to-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+       "source": "G1"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "previsão do tempo são paulo",
+     "traffic": "200+",
+     "url": "https://www1.folha.uol.com.br/cotidiano/2027/01/apos-recordes-de-calor-sao-paulo-deve-ter-temperatura-abaixo-de-30c-nos-proximos-dias.shtml",
+     "news": [
+      {
+       "title": "Após recordes de calor, São Paulo deve ter temperatura abaixo de 30°C nos próximos dias",
+       "url": "https://www1.folha.uol.com.br/cotidiano/2027/01/apos-recordes-de-calor-sao-paulo-deve-ter-temperatura-abaixo-de-30c-nos-proximos-dias.shtml",
+       "source": "Folha de S.Paulo"
+      },
+      {
+       "title": "Frente fria aumenta risco de temporais",
+       "url": "https://g1.globo.com/pr/parana/videos-bom-dia-parana/video/frente-fria-aumenta-risco-de-temporais-15372176.ghtml",
+       "source": "G1"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "previsão do tempo praia grande",
+     "traffic": "200+",
+     "url": "https://g1.globo.com/am/amazonas/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-itamarati-am-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+     "news": [
+      {
+       "title": "Previsão do tempo hoje para Itamarati (AM): Sol com algumas nuvens; chove rápido durante o dia e à noite",
+       "url": "https://g1.globo.com/am/amazonas/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-itamarati-am-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+       "source": "G1"
+      },
+      {
+       "title": "Previsão do tempo hoje para São Vicente (SP): Sol com algumas nuvens; chove rápido durante o dia e à noite",
+       "url": "https://g1.globo.com/sp/santos-regiao/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-sao-vicente-sp-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+       "source": "G1"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "fórmula 1",
+     "traffic": "200+",
+     "url": "https://motorsport.uol.com.br/f1/news/f1-entenda-novo-acordo-de-camara-com-ferrari-apos-saida-da-academia/10885743/",
+     "news": [
+      {
+       "title": "F1: Entenda novo acordo de Câmara com Ferrari após saída da Academia",
+       "url": "https://motorsport.uol.com.br/f1/news/f1-entenda-novo-acordo-de-camara-com-ferrari-apos-saida-da-academia/10885743/",
+       "source": "Motorsport.com - Fórmula 1, NASCAR, MotoGP, Fórmula Indy"
+      },
+      {
+       "title": "Rafael Câmara supera desafios de estreia e vive ano de ascensão como joia da Haas na F1",
+       "url": "https://ge.globo.com/motor/formula-1/noticia/2026/12/28/rafael-camara-supera-desafios-de-estreia-e-vive-ano-de-ascensao-como-joia-da-haas-na-f1.ghtml",
+       "source": "ge"
+      }
+     ],
+     "geo": "Brasil"
+    },
+    {
+     "title": "eeuu ataque iran",
+     "traffic": "200+",
+     "url": "https://www.lanacion.com.ar/estados-unidos/eric-hershberg-estados-unidos-tiene-la-capacidad-de-incinerar-la-isla-entera-pero-no-la-van-a-ocupar-nid29122026/",
+     "news": [
+      {
+       "title": "Eric Hershberg: “Estados Unidos tiene la capacidad de incinerar la isla entera, pero no la van a ocupar militarmente”",
+       "url": "https://www.lanacion.com.ar/estados-unidos/eric-hershberg-estados-unidos-tiene-la-capacidad-de-incinerar-la-isla-entera-pero-no-la-van-a-ocupar-nid29122026/",
+       "source": "La Nación"
+      },
+      {
+       "title": "3 de los momentos más tensos de la turbulenta relación entre Cuba y EE.UU.",
+       "url": "https://www.bbc.com/mundo/articles/cm3vvwz6v4wpo",
+       "source": "BBC"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "colapinto",
+     "traffic": "200+",
+     "url": "https://trends.google.com/trending?geo=AR",
+     "news": [],
+     "geo": "Argentina"
+    },
+    {
+     "title": "aeropuerto internacional de fort lauderdale-hollywood",
+     "traffic": "200+",
+     "url": "https://www.nbcmiami.com/news/local/video-jetblue-plane-crash-land-fort-lauderdale-airport/3906440/",
+     "news": [
+      {
+       "title": "Video shows JetBlue plane's crash-landing at Fort Lauderdale-Hollywood International Airport",
+       "url": "https://www.nbcmiami.com/news/local/video-jetblue-plane-crash-land-fort-lauderdale-airport/3906440/",
+       "source": "NBC 6 South Florida"
+      },
+      {
+       "title": "1 runway reopens at FLL after JetBlue flight’s nose gear collapsed during landing",
+       "url": "https://wsvn.com/news/local/broward/jetblue-landing-gear-collapse-fll/",
+       "source": "WSVN"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "artemis ii",
+     "traffic": "200+",
+     "url": "https://www.tampabay.com/news/florida/2027/01/01/year-in-space-artemis-nasa-blue-origin-explosion-new-glenn/",
+     "news": [
+      {
+       "title": "Florida’s year in space marked by thrill of Artemis II, agony of big explosion",
+       "url": "https://www.tampabay.com/news/florida/2027/01/01/year-in-space-artemis-nasa-blue-origin-explosion-new-glenn/",
+       "source": "Tampa Bay Times"
+      },
+      {
+       "title": "Monday’s Afternoon Update",
+       "url": "https://www.floridatrend.com/news/2026/12/28/mondays-afternoon-update/",
+       "source": "Florida Trend"
+      }
+     ],
+     "geo": "Argentina"
+    },
+    {
+     "title": "ayr racecourse",
+     "traffic": "200+",
+     "url": "https://www.racingpost.com/news/jump-racing/saturday-blog-latest-weather-drama-sees-ayr-face-10am-inspectionclerk-of-course-hopeful-racing-will-go-ahead-rpzwp2d2HwRY/",
+     "news": [
+      {
+       "title": "Saturday blog: latest weather drama sees Ayr face 10am inspection│clerk of course 'hopeful' racing will go ahead",
+       "url": "https://www.racingpost.com/news/jump-racing/saturday-blog-latest-weather-drama-sees-ayr-face-10am-inspectionclerk-of-course-hopeful-racing-will-go-ahead-rpzwp2d2HwRY/",
+       "source": "Racing Post"
+      },
+      {
+       "title": "Latest weather news, inspections and abandonments: Ayr and Fakenham inspect",
+       "url": "https://www.sportinglife.com/racing/news/latest-weather-news-inspections-and-abandonments-ayr-and-fakenham-inspect/236371",
+       "source": "Sporting Life"
+      }
+     ],
+     "geo": "Reino Unido"
+    },
+    {
+     "title": "pat lam",
+     "traffic": "200+",
+     "url": "https://www.tntsports.co.uk/rugby/prem/2026-2027/people-throwing-ice-at-the-players-pat-lam-discusses-decision-to-let-gloucester-against-bristol-bears-to-go-ahead_vid60113336/video.shtml",
+     "news": [
+      {
+       "title": "'People throwing ice at the players' - Lam reflects on decision to let game go ahead",
+       "url": "https://www.tntsports.co.uk/rugby/prem/2026-2027/people-throwing-ice-at-the-players-pat-lam-discusses-decision-to-let-gloucester-against-bristol-bears-to-go-ahead_vid60113336/video.shtml",
+       "source": "TNT Sports"
+      },
+      {
+       "title": "Bristol players pelted with ice by fans as Pat Lam in tense warning to referee",
+       "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/bristol-players-pelted-ice-fans-35127826",
+       "source": "Wales Online"
+      }
+     ],
+     "geo": "Reino Unido"
     }
    ]
   },
